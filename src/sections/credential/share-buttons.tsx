@@ -23,13 +23,51 @@ export function ShareButtons({ data, frontRef, backRef }: Props) {
 
   const waitForRender = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-  const captureElement = async (el: HTMLElement, scale = 3): Promise<string> => {
+  /**
+   * Captura un elemento del DOM real (no clonado).
+   * Mueve el elemento a una posición visible temporalmente si está oculto.
+   */
+  const captureRealElement = async (
+    el: HTMLElement,
+    options?: { scale?: number; bg?: string }
+  ): Promise<string> => {
+    const scale = options?.scale ?? 3;
+    const bg = options?.bg ?? "#000";
+
+    // Buscar el contenedor oculto (left: -99999px)
+    const hiddenContainer = document.querySelector('[style*="-99999"]') as HTMLElement | null;
+
+    if (hiddenContainer) {
+      // Reposicionar el contenedor a posición visible
+      const origLeft = hiddenContainer.style.left;
+      hiddenContainer.style.left = "0";
+
+      await waitForRender(600);
+
+      try {
+        const dataUrl = await toPng(el, {
+          quality: 1,
+          pixelRatio: scale,
+          cacheBust: true,
+          backgroundColor: bg,
+          width: el.offsetWidth,
+          height: el.offsetHeight,
+        });
+        return dataUrl;
+      } finally {
+        hiddenContainer.style.left = origLeft;
+      }
+    }
+
+    // Si no hay contenedor oculto, capturar directamente
     await waitForRender(300);
     return toPng(el, {
       quality: 1,
       pixelRatio: scale,
       cacheBust: true,
-      backgroundColor: "#000",
+      backgroundColor: bg,
+      width: el.offsetWidth,
+      height: el.offsetHeight,
     });
   };
 
@@ -37,76 +75,91 @@ export function ShareButtons({ data, frontRef, backRef }: Props) {
     setExporting(format);
     vibrate(20);
     try {
-      if (!frontRef.current) throw new Error("No card found");
+      // Buscar los elementos de credencial en la sección oculta de exportación
+      const hiddenContainer = document.querySelector('[style*="-99999"]');
+      if (!hiddenContainer) {
+        toast.error("No se encontró la credencial");
+        return;
+      }
+
+      // El primer div con width:340px es el frente, el segundo es el dorso
+      const cards = hiddenContainer.querySelectorAll('div[style*="340"]');
+      const frontEl = cards[0] as HTMLElement;
+      const backEl = cards[1] as HTMLElement;
+
+      if (!frontEl) {
+        toast.error("No se encontró el frente de la credencial");
+        return;
+      }
+
+      toast.info("Generando imagen...", { description: format });
 
       let dataUrl: string;
       let filename: string;
 
+
       if (format === "front") {
-        dataUrl = await captureElement(frontRef.current);
+        dataUrl = await captureRealElement(frontEl, { bg: "#000" });
         filename = `credencial-${data.firstName || "voluntarix"}-frente.png`;
       } else if (format === "both") {
-        // Crear contenedor temporal con ambas tarjetas
-        const container = document.createElement("div");
-        container.style.cssText = `position:fixed;left:-99999px;top:0;display:flex;gap:24px;padding:24px;background:#000;`;
-        document.body.appendChild(container);
-
-        // Clonar frente
-        const frontClone = frontRef.current.cloneNode(true) as HTMLElement;
-        frontClone.style.transform = "none";
-        frontClone.style.margin = "0";
-        container.appendChild(frontClone);
-
-        // Clonar dorso si existe
-        if (backRef.current) {
-          const backClone = backRef.current.cloneNode(true) as HTMLElement;
-          backClone.style.transform = "none";
-          backClone.style.margin = "0";
-          container.appendChild(backClone);
+        if (!backEl) {
+          toast.error("No se encontró el dorso");
+          return;
         }
 
-        await waitForRender(400);
-        dataUrl = await toPng(container, {
-          quality: 1,
-          pixelRatio: 3,
-          cacheBust: true,
-          backgroundColor: "#000",
-        });
-        document.body.removeChild(container);
+        const frontUrl = await captureRealElement(frontEl, { bg: "#000" });
+        const backUrl = await captureRealElement(backEl, { bg: "#000" });
+
+        const frontImg = await loadImage(frontUrl);
+        const backImg = await loadImage(backUrl);
+
+        const gap = 24;
+        const padding = 24;
+        const canvas = document.createElement("canvas");
+        canvas.width = frontImg.width + backImg.width + gap + padding * 2;
+        canvas.height = Math.max(frontImg.height, backImg.height) + padding * 2;
+        const ctx = canvas.getContext("2d")!;
+
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(frontImg, padding, padding);
+        ctx.drawImage(backImg, frontImg.width + gap + padding, padding);
+
+        dataUrl = canvas.toDataURL("image/png");
         filename = `credencial-${data.firstName || "voluntarix"}-completa.png`;
       } else {
-        // Instagram story 1080x1920
-        const container = document.createElement("div");
-        container.style.cssText = `position:fixed;left:-99999px;top:0;width:1080px;height:1920px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:60px;background:linear-gradient(180deg,#0E1B3A 0%,#1B3A8C 100%);padding:80px;box-sizing:border-box;`;
-        document.body.appendChild(container);
+        // Historia Instagram 1080x1920
+        const frontUrl = await captureRealElement(frontEl, { bg: "#000" });
+        const frontImg = await loadImage(frontUrl);
 
-        // Título
-        const title = document.createElement("p");
-        title.textContent = "Listx para Las Lagunas";
-        title.style.cssText = `color:#F5B800;font-family:Arial,sans-serif;font-size:64px;font-weight:900;text-transform:uppercase;text-align:center;letter-spacing:2px;margin:0;`;
-        container.appendChild(title);
+        const storyW = 1080;
+        const storyH = 1920;
+        const credW = 440;
+        const credH = Math.round((frontImg.height / frontImg.width) * credW);
 
-        // Clonar frente
-        const frontClone = frontRef.current.cloneNode(true) as HTMLElement;
-        frontClone.style.transform = "none";
-        frontClone.style.width = "440px";
-        frontClone.style.height = "700px";
-        container.appendChild(frontClone);
+        const canvas = document.createElement("canvas");
+        canvas.width = storyW;
+        canvas.height = storyH;
+        const ctx = canvas.getContext("2d")!;
 
-        // Footer
-        const footer = document.createElement("p");
-        footer.textContent = "TECHO Argentina · Salta · 2026";
-        footer.style.cssText = `color:rgba(255,255,255,0.7);font-family:Arial,sans-serif;font-size:28px;text-align:center;margin:0;`;
-        container.appendChild(footer);
+        const grad = ctx.createLinearGradient(0, 0, 0, storyH);
+        grad.addColorStop(0, "#0E1B3A");
+        grad.addColorStop(1, "#1B3A8C");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, storyW, storyH);
 
-        await waitForRender(500);
-        dataUrl = await toPng(container, {
-          quality: 1,
-          pixelRatio: 2,
-          cacheBust: true,
-          backgroundColor: "#0E1B3A",
-        });
-        document.body.removeChild(container);
+        ctx.fillStyle = "#F5B800";
+        ctx.font = "900 64px Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("LISTX PARA LAS LAGUNAS", storyW / 2, 200);
+
+        ctx.drawImage(frontImg, (storyW - credW) / 2, (storyH - credH) / 2, credW, credH);
+
+        ctx.fillStyle = "rgba(255,255,255,0.7)";
+        ctx.font = "400 28px Arial, sans-serif";
+        ctx.fillText("TECHO Argentina · Salta · 2026", storyW / 2, storyH - 120);
+
+        dataUrl = canvas.toDataURL("image/png");
         filename = `historia-${data.firstName || "voluntarix"}-las-lagunas.png`;
       }
 
@@ -123,11 +176,19 @@ export function ShareButtons({ data, frontRef, backRef }: Props) {
     }
   };
 
+  const getFrontElement = (): HTMLElement | null => {
+    const hiddenContainer = document.querySelector('[style*="-99999"]');
+    if (!hiddenContainer) return null;
+    const cards = hiddenContainer.querySelectorAll('div[style*="340"]');
+    return (cards[0] as HTMLElement) || null;
+  };
+
   const handleWhatsApp = async () => {
     vibrate(15);
     try {
-      if (!frontRef.current) return;
-      const dataUrl = await captureElement(frontRef.current);
+      const frontEl = getFrontElement();
+      if (!frontEl) { toast.error("No se encontró la credencial"); return; }
+      const dataUrl = await captureRealElement(frontEl, { bg: "#000" });
       const blob = await (await fetch(dataUrl)).blob();
       const file = new File([blob], `credencial-${data.firstName || "voluntarix"}.png`, { type: "image/png" });
 
@@ -149,8 +210,9 @@ export function ShareButtons({ data, frontRef, backRef }: Props) {
   const handleCopyImage = async () => {
     vibrate(15);
     try {
-      if (!frontRef.current) return;
-      const dataUrl = await captureElement(frontRef.current);
+      const frontEl = getFrontElement();
+      if (!frontEl) { toast.error("No se encontró la credencial"); return; }
+      const dataUrl = await captureRealElement(frontEl, { bg: "#000" });
       const blob = await (await fetch(dataUrl)).blob();
       if (navigator.clipboard && window.ClipboardItem) {
         await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
@@ -168,8 +230,9 @@ export function ShareButtons({ data, frontRef, backRef }: Props) {
   const handleWebShare = async () => {
     vibrate(15);
     try {
-      if (!frontRef.current) return;
-      const dataUrl = await captureElement(frontRef.current);
+      const frontEl = getFrontElement();
+      if (!frontEl) { toast.error("No se encontró la credencial"); return; }
+      const dataUrl = await captureRealElement(frontEl, { bg: "#000" });
       const blob = await (await fetch(dataUrl)).blob();
       const file = new File([blob], `credencial-${data.firstName || "voluntarix"}.png`, { type: "image/png" });
 
@@ -187,67 +250,65 @@ export function ShareButtons({ data, frontRef, backRef }: Props) {
     }
   };
 
-  const btnClass = "h-10 px-2 text-xs sm:h-12 sm:px-4 sm:text-sm";
-
   return (
     <div className="space-y-3">
-      {/* Export buttons */}
+      {/* Export buttons — 1 columna en móvil, 3 en desktop */}
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         <Button
           onClick={() => handleDownloadPNG("front")}
           disabled={exporting !== null}
-          className={`${btnClass} bg-accent text-black hover:bg-accent/90`}
+          className="h-12 bg-accent text-black hover:bg-accent/90"
         >
-          <Download className="mr-1.5 h-4 w-4 shrink-0" />
+          <Download className="mr-2 h-4 w-4 shrink-0" />
           <span className="truncate">Frente</span>
         </Button>
         <Button
           onClick={() => handleDownloadPNG("both")}
           disabled={exporting !== null}
           variant="outline"
-          className={`${btnClass} border-white/30 bg-white/5 text-white hover:bg-white/15`}
+          className="h-12 border-white/30 bg-white/5 text-white hover:bg-white/15"
         >
-          <Download className="mr-1.5 h-4 w-4 shrink-0" />
+          <Download className="mr-2 h-4 w-4 shrink-0" />
           <span className="truncate">Completa</span>
         </Button>
         <Button
           onClick={() => handleDownloadPNG("story")}
           disabled={exporting !== null}
           variant="outline"
-          className={`${btnClass} border-white/30 bg-white/5 text-white hover:bg-white/15`}
+          className="h-12 border-white/30 bg-white/5 text-white hover:bg-white/15"
         >
-          <Instagram className="mr-1.5 h-4 w-4 shrink-0" />
+          <Instagram className="mr-2 h-4 w-4 shrink-0" />
           <span className="truncate">Historia</span>
         </Button>
       </div>
 
-      {/* Share buttons */}
+      {/* Share buttons — 1 columna en móvil, 3 en desktop */}
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         <Button
           onClick={handleWhatsApp}
           disabled={exporting !== null}
           variant="outline"
-          className={`${btnClass} border-green-600/40 text-green-700 dark:text-green-400 hover:bg-green-600/10`}
+          className="h-11 border-green-600/40 text-green-700 dark:text-green-400 hover:bg-green-600/10"
         >
-          <MessageCircle className="mr-1.5 h-4 w-4 shrink-0" />
+          <MessageCircle className="mr-2 h-4 w-4 shrink-0" />
           <span className="truncate">WhatsApp</span>
         </Button>
         <Button
           onClick={handleCopyImage}
           disabled={exporting !== null}
           variant="outline"
-          className={`${btnClass} border-white/30 text-white hover:bg-white/15`}
+          className="h-11 border-white/30 text-white hover:bg-white/15"
         >
-          {copied ? <Check className="mr-1.5 h-4 w-4 text-green-500 shrink-0" /> : <Copy className="mr-1.5 h-4 w-4 shrink-0" />}
+          {copied ? <Check className="mr-2 h-4 w-4 text-green-500 shrink-0" /> : <Copy className="mr-2 h-4 w-4 shrink-0" />}
           <span className="truncate">{copied ? "Copiado" : "Copiar"}</span>
         </Button>
         <Button
           onClick={handleWebShare}
           disabled={exporting !== null}
           variant="outline"
-          className={`${btnClass} border-white/30 text-white hover:bg-white/15`}
+          className="h-11 border-white/30 text-white hover:bg-white/15"
         >
-          <Share2 className="mr-1.5 h-4 w-4 shrink-0" />
+          <Share2 className="mr-2 h-4 w-4 shrink-0" />
           <span className="truncate">Compartir</span>
         </Button>
       </div>
@@ -258,4 +319,13 @@ export function ShareButtons({ data, frontRef, backRef }: Props) {
       </p>
     </div>
   );
+}
+
+function loadImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
 }

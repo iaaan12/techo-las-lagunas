@@ -27,18 +27,22 @@ export function CredentialFront({ data, ref }: Props) {
         width: 340,
         height: 540,
         borderRadius: 20,
-        overflow: "hidden",
       }}
     >
-      {/* Foto de fondo */}
+      {/* Foto de fondo — sutil, con overlay del color de la tarjeta */}
       <div
-        className="absolute inset-0 opacity-15"
+        className="absolute inset-0"
         style={{
           backgroundImage: `url(/images/vivienda-ejemplo.webp)`,
           backgroundSize: "cover",
           backgroundPosition: "center",
-          filter: "grayscale(1)",
+          filter: "grayscale(1) opacity(0.12)",
         }}
+      />
+      {/* Overlay del color de tarjeta para asegurar legibilidad */}
+      <div
+        className="absolute inset-0"
+        style={{ backgroundColor: s.cardBg, opacity: 0.85 }}
       />
 
       {/* Header */}

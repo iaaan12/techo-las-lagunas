@@ -153,7 +153,6 @@ export function CredentialSection() {
           left: "-99999px",
           top: "0",
           pointerEvents: "none",
-          opacity: 0,
         }}
       >
         <CredentialFront data={data} ref={frontRef} />

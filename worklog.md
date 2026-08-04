@@ -772,3 +772,26 @@ Verificación:
 Pendiente (P3):
 - Consolidar botones flotantes en móvil (FAB unificado).
 - Aumentar tamaño mínimo de texto a 12px en credencial.
+
+---
+Task ID: 18
+Agent: Z.ai Code (main, bug fixes + P3)
+Task: Fix descargas de credencial (frente/completa/historia), botones móvil, fondo credencial.
+
+Fixes:
+1. **Descarga "frente" arreglada**: El método de exportación ahora busca los elementos de credencial directamente en el DOM con `document.querySelector('[style*="-99999"]')` en lugar de usar refs de React (que no se asignaban correctamente). El método `captureRealElement` reposiciona el contenedor oculto a `left: 0` durante la captura y lo restaura después. Verificado: dataUrl de 317KB generado correctamente.
+
+2. **Descarga "completa" arreglada**: En lugar de clonar elementos (que causaba que se viera todo negro), ahora captura frente y dorso por separado con `captureRealElement`, los carga como imágenes con `loadImage()`, y los combina en un canvas con `ctx.drawImage()`. Fondo negro, gap de 24px, padding de 24px.
+
+3. **Descarga "historia" arreglada**: En lugar de renderizar React off-screen (que fallaba), ahora captura el frente con `captureRealElement`, lo carga como imagen, y lo dibuja en un canvas 1080x1920 con gradiente de fondo, título "LISTX PARA LAS LAGUNAS" en amarillo, y footer "TECHO Argentina · Salta · 2026".
+
+4. **Fondo de credencial arreglado**: Cambié la foto de fondo de `opacity: 0.15` (que se veía muy oscura al exportar) a un sistema de dos capas: imagen con `filter: grayscale(1) opacity(0.12)` + overlay del color de tarjeta con `opacity: 0.85`. Esto asegura legibilidad y renderizado correcto al exportar. Eliminé el `overflow: "hidden"` duplicado que causaba texto duplicado.
+
+5. **Botones en móvil**: Cambié de `grid-cols-3` a `grid-cols-1 sm:grid-cols-3` para que se apilen verticalmente en móvil. Añadí `truncate` y `shrink-0` a iconos.
+
+6. **Botones de compartir**: Actualizados para usar `getFrontElement()` que busca el elemento directamente en el DOM en lugar de usar refs.
+
+Verificación:
+- Lint: 0 errores, 0 warnings.
+- agent-browser: dataUrl de 317KB generado correctamente para frente. Botones visibles en móvil.
+- Console logs confirmaron: "starting capture", "calling captureRealElement", "captureRealElement returned, dataUrl length: 317118".
