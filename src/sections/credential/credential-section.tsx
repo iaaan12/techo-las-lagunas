@@ -7,6 +7,8 @@ import { SectionShell } from "@/components/section-block";
 import { CredentialMockup3D } from "./credential-mockup-3d";
 import { CredentialEditor } from "./credential-editor";
 import { ShareButtons } from "./share-buttons";
+import { CredentialFront } from "./credential-front";
+import { CredentialBack } from "./credential-back";
 import { DEFAULT_DATA, STORAGE_KEY, type CredentialData, type CredentialSide } from "./types";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { usePackingChecklist } from "@/hooks/use-packing-checklist";
@@ -20,9 +22,17 @@ export function CredentialSection() {
   const [side, setSide] = React.useState<CredentialSide>("front");
   const vibrate = useVibrate();
 
-  // Sincronizar progreso del checklist
+  // Refs para captura de imagen
+  const frontRef = React.useRef<HTMLDivElement>(null);
+  const backRef = React.useRef<HTMLDivElement>(null);
+
+  // Sincronizar progreso del checklist — solo cuando cambia el progreso real
+  const lastProgressRef = React.useRef(0);
   React.useEffect(() => {
-    setData((prev) => ({ ...prev, checklistProgress: progress }));
+    if (progress !== lastProgressRef.current) {
+      lastProgressRef.current = progress;
+      setData((prev) => ({ ...prev, checklistProgress: progress }));
+    }
   }, [progress, setData]);
 
   // Animación de entrada
@@ -122,17 +132,32 @@ export function CredentialSection() {
                   </AnimatePresence>
 
                   {/* Share buttons */}
-                  <div className="rounded-2xl border-2 border-white/10 bg-white/5 p-5 backdrop-blur-sm">
+                  <div className="rounded-2xl border-2 border-white/10 bg-white/5 p-4 backdrop-blur-sm sm:p-5">
                     <h3 className="mb-3 font-display text-sm uppercase tracking-wider text-white">
                       Descargar y compartir
                     </h3>
-                    <ShareButtons data={data} />
+                    <ShareButtons data={data} frontRef={frontRef} backRef={backRef} />
                   </div>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
         </div>
+      </div>
+
+      {/* Render oculto de tarjetas para exportación (sin transforms 3D) */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "fixed",
+          left: "-99999px",
+          top: "0",
+          pointerEvents: "none",
+          opacity: 0,
+        }}
+      >
+        <CredentialFront data={data} ref={frontRef} />
+        <CredentialBack data={data} ref={backRef} />
       </div>
     </SectionShell>
   );

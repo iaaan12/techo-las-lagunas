@@ -24,9 +24,6 @@ export function CredentialMockup3D({ data, side, onSideChange, introComplete }: 
   const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [12, -12]), { damping: 25, stiffness: 300 });
   const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [-12, 12]), { damping: 25, stiffness: 300 });
 
-  // Oscilación natural
-  const [swinging, setSwinging] = React.useState(true);
-
   const onMouseMove = (e: React.MouseEvent) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
@@ -57,17 +54,13 @@ export function CredentialMockup3D({ data, side, onSideChange, introComplete }: 
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       >
         <svg width="90" height="70" viewBox="0 0 90 70" fill="none" className="drop-shadow-lg">
-          {/* Cinta textil */}
           <path d="M20 0 Q15 25 28 45 L62 45 Q75 25 70 0" fill={s.headerBg} opacity="0.9" />
           <path d="M20 0 Q15 25 28 45 L62 45 Q75 25 70 0" stroke={s.border} strokeWidth="1" opacity="0.3" />
-          {/* Textura de cinta */}
           <path d="M22 5 Q17 28 29 45" stroke="rgba(255,255,255,0.15)" strokeWidth="0.5" fill="none" />
           <path d="M25 5 Q20 28 31 45" stroke="rgba(255,255,255,0.1)" strokeWidth="0.5" fill="none" />
           <path d="M68 5 Q73 28 61 45" stroke="rgba(0,0,0,0.1)" strokeWidth="0.5" fill="none" />
-          {/* Gancho metálico */}
           <rect x="38" y="42" width="14" height="8" rx="2" fill="url(#metalGrad)" />
           <path d="M36 48 Q36 56 45 56 Q54 56 54 48" stroke="url(#metalGrad)" strokeWidth="3" fill="none" />
-          {/* Argolla */}
           <ellipse cx="45" cy="56" rx="5" ry="2" fill="none" stroke="url(#metalGrad)" strokeWidth="2" />
           <defs>
             <linearGradient id="metalGrad" x1="0" y1="0" x2="0" y2="1">
@@ -87,18 +80,17 @@ export function CredentialMockup3D({ data, side, onSideChange, introComplete }: 
           rotateX,
           transformStyle: "preserve-3d",
         }}
-        initial={{ y: 80, opacity: 0, rotateY: 180, scale: 0.8 }}
+        initial={{ y: 80, opacity: 0, scale: 0.8 }}
         animate={introComplete ? {
           y: 0,
           opacity: 1,
-          rotateY: 0,
           scale: 1,
         } : {}}
         transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
       >
         {/* Oscilación natural superpuesta */}
         <motion.div
-          animate={swinging && introComplete ? {
+          animate={introComplete ? {
             rotate: [-1.5, 1.5, -1.5],
           } : {}}
           transition={{
@@ -107,12 +99,11 @@ export function CredentialMockup3D({ data, side, onSideChange, introComplete }: 
             ease: "easeInOut",
           }}
           style={{ transformOrigin: "top center" }}
-          onAnimationStart={() => setSwinging(true)}
         >
           {/* Glow detrás */}
           <div
-            className="absolute inset-0 -z-10 rounded-2xl blur-3xl"
-            style={{ backgroundColor: s.accent + "30", transform: "scale(1.2)" }}
+            className="absolute inset-0 -z-10 blur-3xl"
+            style={{ backgroundColor: s.accent + "30", transform: "scale(1.2)", borderRadius: 30 }}
           />
 
           {/* Inner container with flip */}
@@ -125,7 +116,7 @@ export function CredentialMockup3D({ data, side, onSideChange, introComplete }: 
           >
             {/* Frente */}
             <div
-              className="relative rounded-2xl shadow-2xl"
+              className="relative shadow-2xl"
               style={{
                 backfaceVisibility: "hidden",
                 transformStyle: "preserve-3d",
@@ -134,18 +125,17 @@ export function CredentialMockup3D({ data, side, onSideChange, introComplete }: 
               <CredentialFront data={data} />
               {/* Reflejo especular */}
               <div
-                className="pointer-events-none absolute inset-0 rounded-2xl"
+                className="pointer-events-none absolute inset-0"
                 style={{
+                  borderRadius: 20,
                   background: "linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 30%, transparent 70%, rgba(255,255,255,0.08) 100%)",
                 }}
               />
-              {/* Borde brillante */}
-              <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-white/20" />
             </div>
 
             {/* Dorso */}
             <div
-              className="absolute inset-0 rounded-2xl shadow-2xl"
+              className="absolute inset-0 shadow-2xl"
               style={{
                 backfaceVisibility: "hidden",
                 transform: "rotateY(180deg)",
@@ -154,12 +144,12 @@ export function CredentialMockup3D({ data, side, onSideChange, introComplete }: 
             >
               <CredentialBack data={data} />
               <div
-                className="pointer-events-none absolute inset-0 rounded-2xl"
+                className="pointer-events-none absolute inset-0"
                 style={{
+                  borderRadius: 20,
                   background: "linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 30%, transparent 70%, rgba(255,255,255,0.08) 100%)",
                 }}
               />
-              <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-white/20" />
             </div>
           </motion.div>
         </motion.div>
@@ -173,7 +163,7 @@ export function CredentialMockup3D({ data, side, onSideChange, introComplete }: 
         animate={introComplete ? { opacity: 1 } : {}}
         transition={{ delay: 1.2 }}
       >
-        {side === "front" ? "Ver dorso →" : "← Ver frente"}
+        {side === "front" ? "↻ Ver dorso" : "↺ Ver frente"}
       </motion.button>
     </div>
   );

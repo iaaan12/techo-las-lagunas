@@ -4,7 +4,6 @@ import * as React from "react";
 import { QRCodeSVG } from "qrcode.react";
 import type { CredentialData } from "./types";
 import { VARIANT_STYLES } from "./variants";
-import { TechoLogo } from "@/components/techo-logo";
 import { constructionConfig } from "@/data/constructionConfig";
 
 interface Props {
@@ -21,29 +20,37 @@ export function CredentialFront({ data, ref }: Props) {
   return (
     <div
       ref={ref}
-      className="flex h-full w-full flex-col overflow-hidden"
+      className="relative flex flex-col overflow-hidden"
       style={{
         backgroundColor: s.cardBg,
         color: s.text,
-        aspectRatio: "0.63",
         width: 340,
         height: 540,
+        borderRadius: 20,
+        overflow: "hidden",
       }}
     >
+      {/* Foto de fondo */}
+      <div
+        className="absolute inset-0 opacity-15"
+        style={{
+          backgroundImage: `url(/images/vivienda-ejemplo.webp)`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          filter: "grayscale(1)",
+        }}
+      />
+
       {/* Header */}
       <div
-        className="flex items-center justify-between px-5 py-3"
-        style={{ backgroundColor: s.headerBg }}
+        className="relative flex items-center justify-between px-5 py-3"
+        style={{ backgroundColor: s.headerBg, borderRadius: "18px 18px 0 0" }}
       >
-        <div className="flex items-center gap-2">
-          {data.variant === "obra" ? (
-            <span className="font-display text-lg font-black uppercase text-black">TECHO</span>
-          ) : data.variant === "editorial" ? (
-            <span className="font-display text-lg font-black uppercase text-white">TECHO</span>
-          ) : (
-            <span className="font-display text-lg font-black uppercase text-white">TECHO</span>
-          )}
-        </div>
+        <img
+          src="/techo-logo.svg"
+          alt="TECHO"
+          style={{ height: 16, width: "auto", filter: data.variant === "obra" ? "brightness(0)" : "brightness(0) invert(1)" }}
+        />
         <div className="text-right">
           <p className="text-[8px] font-bold uppercase tracking-widest opacity-70" style={{ color: data.variant === "obra" ? "#000" : "#fff" }}>
             CCAGO26
@@ -57,7 +64,7 @@ export function CredentialFront({ data, ref }: Props) {
       </div>
 
       {/* Sub-header: construction info */}
-      <div className="px-5 pt-3">
+      <div className="relative px-5 pt-3">
         <p className="text-[8px] font-bold uppercase tracking-[0.25em]" style={{ color: s.textSecondary }}>
           Construcción Colectiva
         </p>
@@ -70,13 +77,13 @@ export function CredentialFront({ data, ref }: Props) {
       </div>
 
       {/* Photo area */}
-      <div className="flex items-center gap-4 px-5 py-4">
+      <div className="relative flex items-center gap-4 px-5 py-4">
         <div
-          className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-xl border-2"
-          style={{ borderColor: s.photoRing, backgroundColor: s.photoRing + "20" }}
+          className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden border-2"
+          style={{ borderColor: s.photoRing, backgroundColor: s.photoRing + "20", borderRadius: 12 }}
         >
           {data.photo ? (
-            <img src={data.photo} alt={fullName} className="h-full w-full object-cover grayscale" />
+            <img src={data.photo} alt={fullName} className="h-full w-full object-cover" style={{ filter: "grayscale(1)" }} />
           ) : (
             <span className="font-display text-2xl font-black" style={{ color: s.accent }}>
               {initials}
@@ -103,7 +110,7 @@ export function CredentialFront({ data, ref }: Props) {
 
       {/* Extra info */}
       {(data.company || data.cuadrilla) && (
-        <div className="px-5 pb-2">
+        <div className="relative px-5 pb-2">
           {data.company && (
             <p className="text-[9px]" style={{ color: s.textSecondary }}>
               <span className="font-bold uppercase tracking-wide">Empresa:</span> {data.company}
@@ -119,7 +126,7 @@ export function CredentialFront({ data, ref }: Props) {
 
       {/* Phrase */}
       {data.phrase && (
-        <div className="mx-5 mb-3 rounded-lg px-3 py-2" style={{ backgroundColor: s.accent + "15" }}>
+        <div className="relative mx-5 mb-3 px-3 py-2" style={{ backgroundColor: s.accent + "15", borderRadius: 8 }}>
           <p className="text-[10px] italic" style={{ color: s.text }}>
             &ldquo;{data.phrase}&rdquo;
           </p>
@@ -130,7 +137,7 @@ export function CredentialFront({ data, ref }: Props) {
       <div className="flex-1" />
 
       {/* QR + footer */}
-      <div className="flex items-end justify-between px-5 pb-3">
+      <div className="relative flex items-end justify-between px-5 pb-3">
         <div className="flex-1 pr-3">
           <p className="text-[7px] font-bold uppercase tracking-[0.2em]" style={{ color: s.textSecondary }}>
             Progreso de preparación
@@ -146,8 +153,8 @@ export function CredentialFront({ data, ref }: Props) {
           </p>
         </div>
         <div
-          className="grid h-14 w-14 shrink-0 place-items-center rounded-lg border p-1"
-          style={{ borderColor: s.border, backgroundColor: "#fff" }}
+          className="grid h-14 w-14 shrink-0 place-items-center border p-1"
+          style={{ borderColor: s.border, backgroundColor: "#fff", borderRadius: 8 }}
         >
           <QRCodeSVG
             value={`https://argentina.techo.org/`}
@@ -161,8 +168,8 @@ export function CredentialFront({ data, ref }: Props) {
 
       {/* Footer bar */}
       <div
-        className="flex items-center justify-between px-5 py-2"
-        style={{ backgroundColor: s.footerBg }}
+        className="relative flex items-center justify-between px-5 py-2"
+        style={{ backgroundColor: s.footerBg, borderRadius: "0 0 18px 18px" }}
       >
         <p className="text-[7px] font-bold uppercase tracking-[0.2em]" style={{ color: data.variant === "obra" ? "#000" : "#fff" }}>
           Construyendo dignidad

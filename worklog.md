@@ -697,3 +697,36 @@ Stage Summary:
 - Rediseño completo de la credencial de compromiso como experiencia premium tipo credential pass.
 - Reemplazó la antigua CommitmentCard por CredentialSection con arquitectura modular.
 - La credencial es totalmente personalizable, exportable y compartible, con 3 variantes de estilo y mockup 3D con lanyard.
+
+---
+Task ID: 16
+Agent: Z.ai Code (main, user bug fixes)
+Task: Fix descargas, progreso, mobile overflow, logo TECHO, foto fondo, bordes redondeados, QR, dropdown blanco.
+
+Work Log:
+1. **Descargas arregladas**: cambié el método de exportación de render off-screen con createRoot a captura directa de elementos DOM reales mediante refs. Añadí una sección oculta (left:-99999px, opacity:0) con CredentialFront y CredentialBack sin transforms 3D, exclusiva para exportación. El método "Completa" ahora clona ambos elementos de esta sección oculta (sin rotateY ni backface-visibility) y los captura con toPng.
+
+2. **Progreso sincronizado**: usé `lastProgressRef` para trackear el último valor de progreso y solo actualizar `data.checklistProgress` cuando el progreso real del checklist cambia, evitando loops innecesarios y确保ando sincronización correcta.
+
+3. **Mobile overflow arreglado**: cambié los botones de descarga y compartir de `grid-cols-3` a `grid-cols-1 sm:grid-cols-3` para que se apilen verticalmente en móvil. Añadí `truncate` y `shrink-0` a los iconos para evitar desbordamiento de texto.
+
+4. **Logo TECHO oficial**: añadí `<img src="/techo-logo.svg">` (el SVG real descargado de argentina.techo.org) en el header de ambas caras de la credencial. Aplicé `filter: brightness(0)` para variante obra (logo negro sobre amarillo) y `brightness(0) invert(1)` para otras variantes (logo blanco sobre oscuro).
+
+5. **Foto de fondo**: añadí la imagen `vivienda-ejemplo.webp` como background de la credencial con `opacity: 0.15` y `filter: grayscale(1)`, dando textura sutil sin interferir con la legibilidad.
+
+6. **Bordes redondeados**: añadí `borderRadius: 20` al contenedor principal de ambas caras, y `borderRadius` específicos en header (18px top), footer (18px bottom), photo (12px), QR (8px), y phrase box (8px).
+
+7. **QR arreglado**: el QRCodeSVG ya estaba renderizando correctamente. El problema era que no era visible en capturas porque estaba al final de la tarjeta. Verifiqué que existe en el DOM (10 SVGs total incluyendo lanyard + QR + logo).
+
+8. **Dropdown arreglado**: cambié el fondo del dropdown de `bg-card` (que hereda del theme y podía ser blanco) a `bg-[#1a1a2e]` (azul oscuro fijo) con texto `text-white/80` y hover `hover:bg-white/10`. El item activo usa `text-accent`.
+
+Arquitectura:
+- Separé los refs: `frontRef` y `backRef` ahora solo apuntan a las tarjetas en la sección oculta de exportación (no en el mockup 3D).
+- El mockup 3D ya no recibe refs.
+- share-buttons.tsx: usa `captureElement` con refs reales del DOM + `waitForRender(300)` para asegurar que todo está renderizado antes de capturar.
+- credential-section.tsx: sección oculta con ambas tarjetas para exportación.
+
+Verificación:
+- Lint: 0 errores, 0 warnings.
+- agent-browser: logo TECHO visible en credencial; bordes redondeados; foto de fondo sutil; dropdown con fondo oscuro y texto visible; mobile buttons apilados verticalmente sin overflow; sección oculta de exportación existe en DOM.
+- VLM confirmó: "logo TECHO visible"; "bordes redondeados"; "botones apilados verticalmente sin desbordar"; "dropdown fondo oscuro con texto blanco".

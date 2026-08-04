@@ -29,13 +29,13 @@ export function RoleSelector({ value, onChange }: Props) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex h-12 w-full items-center justify-between rounded-xl border-2 border-white/20 bg-white/5 px-4 text-left text-white placeholder:text-white/40 backdrop-blur-sm transition-colors hover:border-white/30"
+        className="flex h-12 w-full items-center justify-between rounded-xl border-2 border-white/20 bg-white/5 px-4 text-left text-white backdrop-blur-sm transition-colors hover:border-white/30"
       >
         <span className="text-sm font-medium">{value}</span>
         <ChevronDown className={cn("h-4 w-4 text-white/60 transition-transform", open && "rotate-180")} />
       </button>
       {open && (
-        <div className="absolute z-50 mt-2 w-full overflow-hidden rounded-xl border-2 border-primary bg-card shadow-2xl">
+        <div className="absolute z-50 mt-2 max-h-64 w-full overflow-y-auto rounded-xl border-2 border-white/20 bg-[#1a1a2e] shadow-2xl">
           {ROLES.map((role) => (
             <button
               key={role}
@@ -45,12 +45,12 @@ export function RoleSelector({ value, onChange }: Props) {
                 setOpen(false);
               }}
               className={cn(
-                "flex w-full items-center justify-between px-4 py-2.5 text-left text-sm transition-colors hover:bg-muted",
-                value === role && "bg-primary/10 font-bold text-primary"
+                "flex w-full items-center justify-between px-4 py-2.5 text-left text-sm transition-colors hover:bg-white/10",
+                value === role ? "font-bold text-accent" : "text-white/80"
               )}
             >
               {role}
-              {value === role && <Check className="h-4 w-4 text-primary" />}
+              {value === role && <Check className="h-4 w-4 text-accent" />}
             </button>
           ))}
         </div>
