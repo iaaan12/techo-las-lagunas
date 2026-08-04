@@ -2,11 +2,12 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Menu, X, Moon, Sun, Search, ChevronDown } from "lucide-react";
+import { Menu, Moon, Sun, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useScrollProgress, useActiveSection } from "@/hooks/use-scroll-progress";
 import { usePackingChecklist } from "@/hooks/use-packing-checklist";
+import { GlobalSearch } from "@/components/global-search";
 import { TechoLogo } from "@/components/techo-logo";
 import { NAV_ITEMS, NAV_IDS } from "@/data/nav-items";
 import { useTheme } from "next-themes";
@@ -107,15 +108,16 @@ export function SiteNav() {
 
             <div className="flex items-center gap-1">
               <ChecklistProgressBadge />
+              <GlobalSearch />
               <ThemeToggle />
-              {/* Menú móvil unificado: navegación + búsqueda */}
+              {/* Menú móvil — hamburguesa */}
               <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
                 <button
                   onClick={() => setMobileOpen(true)}
                   className="grid h-9 w-9 place-items-center rounded-lg text-foreground hover:bg-muted lg:hidden"
-                  aria-label="Abrir menú y búsqueda"
+                  aria-label="Abrir menú de navegación"
                 >
-                  <Search className="h-5 w-5" />
+                  <Menu className="h-5 w-5" />
                 </button>
                 <SheetContent side="right" className="w-[300px] sm:w-[340px]">
                   <SheetHeader>
@@ -123,10 +125,6 @@ export function SiteNav() {
                       Navegación
                     </SheetTitle>
                   </SheetHeader>
-
-                  {/* Buscador integrado */}
-                  <MobileSearch onNavigate={() => setMobileOpen(false)} />
-
                   <nav className="mt-4 flex flex-col gap-1">
                     {NAV_ITEMS.map((item) => (
                       <Link
@@ -157,47 +155,6 @@ export function SiteNav() {
         </div>
       </header>
     </>
-  );
-}
-
-/** Buscador simple para móvil dentro del Sheet. */
-function MobileSearch({ onNavigate }: { onNavigate: () => void }) {
-  const [query, setQuery] = React.useState("");
-  const results = React.useMemo(() => {
-    if (!query.trim()) return [];
-    const q = query.toLowerCase();
-    return NAV_ITEMS.filter(
-      (item) => item.label.toLowerCase().includes(q) || item.id.includes(q)
-    ).slice(0, 6);
-  }, [query]);
-
-  return (
-    <div className="mt-4">
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Buscar sección..."
-          className="h-11 w-full rounded-xl border-2 border-border bg-muted/50 pl-10 pr-4 text-sm outline-none focus:border-primary"
-        />
-      </div>
-      {results.length > 0 && (
-        <div className="mt-2 space-y-1">
-          {results.map((item) => (
-            <Link
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={onNavigate}
-              className="block rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-      )}
-    </div>
   );
 }
 
