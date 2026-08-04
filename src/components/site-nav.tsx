@@ -2,9 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Menu, Moon, Sun, ChevronDown } from "lucide-react";
+import { Moon, Sun, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useScrollProgress, useActiveSection } from "@/hooks/use-scroll-progress";
 import { usePackingChecklist } from "@/hooks/use-packing-checklist";
 import { GlobalSearch } from "@/components/global-search";
@@ -36,7 +35,6 @@ function ThemeToggle() {
 export function SiteNav() {
   const progress = useScrollProgress();
   const [scrolled, setScrolled] = React.useState(false);
-  const [mobileOpen, setMobileOpen] = React.useState(false);
   const active = useActiveSection(NAV_IDS);
 
   React.useEffect(() => {
@@ -110,46 +108,6 @@ export function SiteNav() {
               <ChecklistProgressBadge />
               <GlobalSearch />
               <ThemeToggle />
-              {/* Menú móvil — hamburguesa */}
-              <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-                <button
-                  onClick={() => setMobileOpen(true)}
-                  className="grid h-9 w-9 place-items-center rounded-lg text-foreground hover:bg-muted lg:hidden"
-                  aria-label="Abrir menú de navegación"
-                >
-                  <Menu className="h-5 w-5" />
-                </button>
-                <SheetContent side="right" className="w-[300px] sm:w-[340px]">
-                  <SheetHeader>
-                    <SheetTitle className="text-left font-display text-2xl uppercase">
-                      Navegación
-                    </SheetTitle>
-                  </SheetHeader>
-                  <nav className="mt-4 flex flex-col gap-1">
-                    {NAV_ITEMS.map((item) => (
-                      <Link
-                        key={item.id}
-                        href={`#${item.id}`}
-                        onClick={() => setMobileOpen(false)}
-                        className={cn(
-                          "flex items-center gap-3 rounded-xl px-4 py-3 text-base font-medium transition-colors",
-                          active === item.id
-                            ? "bg-primary text-primary-foreground"
-                            : "text-foreground hover:bg-muted"
-                        )}
-                      >
-                        <span
-                          className={cn(
-                            "h-2 w-2 rounded-full",
-                            active === item.id ? "bg-accent" : "bg-muted-foreground/40"
-                          )}
-                        />
-                        {item.label}
-                      </Link>
-                    ))}
-                  </nav>
-                </SheetContent>
-              </Sheet>
             </div>
           </div>
         </div>
