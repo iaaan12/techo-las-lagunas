@@ -302,4 +302,118 @@ export const QUICK_EVENTS: GameEvent[] = [
     ],
     once: true,
   },
+
+  /* ===== EVENTOS ESPECÍFICOS POR ROL ===== */
+
+  /* --- Construcción --- */
+  {
+    id: "q-constr-marco",
+    chapter: 0,
+    title: "Armar el marco de madera",
+    description: "Tu cuadrilla tiene que armar el marco base de la vivienda. Hay que medir, cortar y atornillar. ¿Qué hacés?",
+    role: "construccion-voluntarix",
+    options: [
+      { id: "medir", label: "Medir y marcar con tiza antes de cortar", effects: { stats: { organizacion: 8, experiencia: 5 } }, outcome: { type: "positive", text: "Mediste perfecto. Cero desperdicio de madera." } },
+      { id: "cortar", label: "Cortar los listones con la sierra", effects: { stats: { experiencia: 7, energia: -5 }, achievements: ["mano-a-mano"] }, outcome: { type: "positive", text: "Cortaste 12 listones. El Monitorx aprobó cada corte." } },
+      { id: "atornillar", label: "Atornillar el marco ya armado", effects: { stats: { trabajoEquipo: 6, experiencia: 4 } }, outcome: { type: "neutral", text: "Atornillaste el marco al piso. Firme y nivelado." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-constr-chapa",
+    chapter: 0,
+    title: "Colocar las chapas del techo",
+    description: "Llegó el momento de subir las chapas al techo. Están calientes por el sol. ¿Qué hacés?",
+    role: "construccion-voluntarix",
+    options: [
+      { id: "subir", label: "Subir las chapas con cuidado", effects: { stats: { trabajoEquipo: 7, energia: -8, experiencia: 5 } }, outcome: { type: "positive", text: "Subiste 8 chapas sin doblar ninguna. Pro." } },
+      { id: "pasar", label: "Pasar chapas desde abajo", effects: { stats: { trabajoEquipo: 6, comunicacion: 4 } }, outcome: { type: "neutral", text: "Coordinaste el pasamano. Trabajo de equipo." } },
+      { id: "fijar", label: "Fijar las chapas con tornillos", effects: { stats: { experiencia: 6, organizacion: 4 } }, outcome: { type: "positive", text: "Atornillaste cada chapa. Techo seguro contra el viento." } },
+    ],
+    once: true,
+  },
+
+  /* --- Logística --- */
+  {
+    id: "q-logistica-descarga",
+    chapter: 0,
+    title: "Descarga de madera",
+    description: "Llegó el camión con los listones de madera. Hay que descargar rápido. ¿Cómo lo organizás?",
+    role: "logistica-voluntarix",
+    options: [
+      { id: "cadena", label: "Armar cadena humana para descargar", effects: { stats: { trabajoEquipo: 9, organizacion: 6, energia: -5 }, achievements: ["organizacion-total"] }, outcome: { type: "positive", text: "Cadena humana perfecta. 80 listones en 15 minutos." } },
+      { id: "grupos", label: "Dividir en grupos de descarga", effects: { stats: { organizacion: 8, liderazgo: 5 } }, outcome: { type: "positive", text: "Tres grupos, cada uno con su zona. Eficiente." } },
+      { id: "solo", label: "Descargar vos solx lo que podés", effects: { stats: { energia: -10, organizacion: -3 } }, outcome: { type: "negative", text: "Cansancio innecesario. Logística es coordinar, no cargar todo solx." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-logistica-stock",
+    chapter: 0,
+    title: "Controlar el stock de herramientas",
+    description: "Cada cuadrilla pide herramientas y hay que llevar registro. ¿Cómo lo hacés?",
+    role: "logistica-voluntarix",
+    options: [
+      { id: "planilla", label: "Llevar planilla de préstamos", effects: { stats: { organizacion: 9, comunicacion: 4 }, achievements: ["organizacion-total"] }, outcome: { type: "positive", text: "Planilla impecable. Cero herramientas perdidas." } },
+      { id: "memoria", label: "Llevarlo de memoria", effects: { stats: { organizacion: -5, experiencia: 3 } }, outcome: { type: "negative", text: "Se perdieron 2 martillos. El JE no estaba feliz." } },
+      { id: "etiquetas", label: "Etiquetar cada herramienta por cuadrilla", effects: { stats: { organizacion: 8, trabajoEquipo: 4 } }, outcome: { type: "positive", text: "Cada caja con su número. Devolución rápida." } },
+    ],
+    once: true,
+  },
+
+  /* --- Intendencia --- */
+  {
+    id: "q-intend-comida",
+    chapter: 0,
+    title: "Preparar el almuerzo para 40",
+    description: "Hay que alimentar a 40 voluntarixs. Hay arroz, pollo y ensalada. ¿Cómo lo organizás?",
+    role: "intendencia-voluntarix",
+    options: [
+      { id: "estaciones", label: "Armar estaciones de servido", effects: { stats: { organizacion: 9, liderazgo: 5 }, achievements: ["organizacion-total"] }, outcome: { type: "positive", text: "3 estaciones: arroz, pollo, ensalada. Fluido en 20 min." } },
+      { id: "platos", label: "Armar platos individuales", effects: { stats: { trabajoEquipo: 7, energia: -6 } }, outcome: { type: "neutral", text: "Serviste platos uno por uno. Tardó 45 minutos." } },
+      { id: "delegar", label: "Pedir ayuda a 3 voluntarixs", effects: { stats: { liderazgo: 8, comunicacion: 5, trabajoEquipo: 6 }, achievements: ["motor-del-equipo"] }, outcome: { type: "positive", text: "3 ayudantes, 3 tareas. Almuerzo servido en 15 min." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-intend-limpieza",
+    chapter: 0,
+    title: "Limpieza de la escuela",
+    description: "Después del almuerzo, la escuela queda hecha un desastre. Hay que limpiar antes de volver al barrio. ¿Qué proponés?",
+    role: "intendencia-voluntarix",
+    options: [
+      { id: "cuadrillas", label: "Asignar zonas de limpieza por cuadrilla", effects: { stats: { organizacion: 8, liderazgo: 6, trabajoEquipo: 5 } }, outcome: { type: "positive", text: "Cada cuadrilla una zona. Escuela impecable en 10 min." } },
+      { id: "intendencia-sola", label: "Hacerlo entre Intendencia", effects: { stats: { trabajoEquipo: 5, energia: -8 } }, outcome: { type: "neutral", text: "Tardaron 25 minutos. Cansancio extra pero cumplen." } },
+      { id: "voluntarixs", label: "Pedir voluntarixs que ayuden", effects: { stats: { comunicacion: 7, trabajoEquipo: 6 } }, outcome: { type: "positive", text: "5 voluntarixs se sumaron. Trabajo en equipo." } },
+    ],
+    once: true,
+  },
+
+  /* --- Territorial --- */
+  {
+    id: "q-territorial-visita",
+    chapter: 0,
+    title: "Primera visita a una familia",
+    description: "Tenés que acompañar al Implementadorx a visitar a una familia del barrio. ¿Cómo te preparás?",
+    role: "territorial-voluntarix-relevamiento",
+    options: [
+      { id: "escuchar", label: "Escuchar más que hablar", effects: { stats: { vinculoTerritorial: 10, comunicacion: 5 }, achievements: ["escucha-activa", "vinculo-familia"] }, outcome: { type: "positive", text: "La familia se abrió. Escuchar es la mejor herramienta." } },
+      { id: "presentarte", label: "Presentarte y contar tu rol", effects: { stats: { comunicacion: 7, confianzaEquipo: 4 } }, outcome: { type: "positive", text: "La familia te recibió con mate. Buena primera impresión." } },
+      { id: "observar", label: "Observar el entorno del barrio", effects: { stats: { vinculoTerritorial: 6, experiencia: 5 } }, outcome: { type: "neutral", text: "Anotaste referencias del barrio. Info útil para Logística." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-territorial-mapa",
+    chapter: 0,
+    title: "Mapear el barrio",
+    description: "El Implementadorx te pide que ayudes a mapear las viviendas del barrio. ¿Cómo lo hacés?",
+    role: "territorial-voluntarix-relevamiento",
+    options: [
+      { id: "caminar", label: "Caminar el barrio con la familia", effects: { stats: { vinculoTerritorial: 9, energia: -5, experiencia: 4 } }, outcome: { type: "positive", text: "Caminaron juntos. La familia mostró cada esquina." } },
+      { id: "anotar", label: "Anotar direcciones y referencias", effects: { stats: { organizacion: 8, comunicacion: 4 } }, outcome: { type: "positive", text: "Mapa mental completo. Cada casa con su referencia." } },
+      { id: "fotos", label: "Tomar fotos del barrio (con permiso)", effects: { stats: { comunicacion: 6, organizacion: 5 }, achievements: ["vinculo-familia"] }, outcome: { type: "positive", text: "La familia autorizó. Fotos útiles para coordinación." } },
+    ],
+    once: true,
+  },
 ];

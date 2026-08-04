@@ -44,8 +44,9 @@ import { CHAPTER_LABELS, STAT_LABELS, STAT_ORDER } from "./constants";
 
 const ALL_EVENTS = [...QUICK_EVENTS, ...CAREER_EVENTS];
 
+/** Quick mode: 8 eventos aleatorios de los 25 disponibles. Career: los 30. */
 const TOTAL_EVENTS_BY_MODE: Record<"quick" | "career", number> = {
-  quick: QUICK_EVENTS.length,
+  quick: 8,
   career: CAREER_EVENTS.length,
 };
 
@@ -115,10 +116,9 @@ export function GameDashboard({
 
   const isFinalOutcome = React.useMemo(() => {
     if (!session || !currentOutcome) return false;
-    // Quick mode: check if we've played all quick events
+    // Quick mode: 8 eventos y termina
     if (session.mode === "quick") {
-      const quickPlayed = session.player.history.length;
-      return quickPlayed >= QUICK_EVENTS.length;
+      return session.player.history.length >= TOTAL_EVENTS_BY_MODE.quick;
     }
     // Career mode: check available events + chapter advancement
     const available = getAvailableEvents(session, ALL_EVENTS);
