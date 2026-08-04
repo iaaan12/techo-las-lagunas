@@ -45,6 +45,7 @@ function buildIndex(): SearchEntry[] {
       simulador: <Hammer className="h-4 w-4" />,
       voces: <Heart className="h-4 w-4" />,
       logros: <Shield className="h-4 w-4" />,
+      minijuego: <Shield className="h-4 w-4" />,
       compromiso: <Heart className="h-4 w-4" />,
     };
     entries.push({

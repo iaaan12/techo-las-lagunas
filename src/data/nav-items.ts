@@ -15,6 +15,7 @@ export const NAV_ITEMS = [
   { id: "acudir", label: "A quién acudir" },
   { id: "simulador", label: "Simulador" },
   { id: "logros", label: "Logros" },
+  { id: "minijuego", label: "Minijuego" },
   { id: "compromiso", label: "Compromiso" },
 ] as const;
 
