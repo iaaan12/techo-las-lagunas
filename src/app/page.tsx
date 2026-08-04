@@ -8,6 +8,7 @@ import { WelcomeModal } from "@/components/welcome-modal";
 import { CustomCursor } from "@/components/custom-cursor";
 import { SectionCheckpoints } from "@/components/section-checkpoints";
 import { QuickAccessWidget } from "@/components/quick-access-widget";
+import { NotesWidget } from "@/components/notes-widget";
 import { Hero } from "@/sections/hero";
 import { WhatYouWillLive } from "@/sections/what-you-will-live";
 import { WeekendTimeline } from "@/sections/weekend-timeline";
@@ -56,6 +57,7 @@ export default function Home() {
       <FloatingActions />
       <SectionCheckpoints />
       <QuickAccessWidget />
+      <NotesWidget />
       <WelcomeModal />
       <ServiceWorkerRegister />
     </div>

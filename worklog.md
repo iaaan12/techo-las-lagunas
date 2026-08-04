@@ -288,3 +288,65 @@ Unresolved issues / next steps:
 - Se podría agregar un mini-juego visual de armado de mochila (drag & drop).
 - Se podría agregar un sistema de notas personales por sección.
 - El buscador global podría tener historial de búsquedas recientes.
+
+---
+Task ID: 7
+Agent: Z.ai Code (cron webDevReview)
+Task: QA + sistema de notas personales por sección + dashboard de progreso general.
+
+Work Log:
+- Revisé worklog.md previo (rondas 1-6): proyecto con 18 secciones, error 500 corregido, sección Antes de venir, efecto máquina de escribir.
+- QA con agent-browser: proyecto estable, sin errores de runtime, lint 0/0.
+
+Nuevas features (FEAT):
+1. **Sistema de notas personales por sección** (use-section-notes.ts + notes-widget.tsx): hook `useSectionNotes` con persistencia en localStorage, permite guardar una nota de texto (hasta 500 caracteres) por cada sección. Widget flotante (botón StickyNote con badge de contador) que abre un modal con:
+   - Textarea para escribir la nota de la sección activa
+   - Contador de caracteres (0/500)
+   - Botón Guardar / Limpiar
+   - Botón Eliminar (si hay nota existente)
+   - Lista de notas existentes (clickeable para navegar a esa sección)
+   - Indicador visual de nota existente (punto amarillo en el botón flotante)
+   - Detección automática de sección activa vía useActiveSection
+   - El draft se carga automáticamente al cambiar de sección
+
+2. **Dashboard de progreso general** (progress-dashboard.tsx): modal que muestra todo el progreso del voluntariado en un solo lugar. Se abre al hacer clic en el círculo de progreso de lectura (checkpoint). Incluye:
+   - Progreso general (promedio ponderado de 6 métricas) con barra gradiente animada
+   - Grid de 6 stats con iconos, valores, y barras de progreso individuales:
+     - Checklist (X/32 items)
+     - Lectura (X/18 secciones)
+     - Logros (X/8 desbloqueados)
+     - Quiz seguridad (X/5 correctas)
+     - Antes de venir (X/10 tareas)
+     - Compromiso (Asumido/Pendiente)
+   - Cada stat es clickeable y navega a su sección
+   - Lista de logros con estado (desbloqueado/bloqueado)
+   - Lista de secciones visitadas (clickeables)
+   - CTA "Seguir preparándome" si progreso < 100%
+   - Header con bg-blueprint (identidad TECHO)
+   - Componente controlado (props open/onOpenChange) para integración con checkpoint
+
+Arquitectura:
+- Nuevo hook: `src/hooks/use-section-notes.ts` (useSectionNotes: getNote, setNote, deleteNote, notesCount, sectionsWithNotes).
+- Nuevo componente: `src/components/notes-widget.tsx` (botón flotante + modal).
+- Nuevo componente: `src/components/progress-dashboard.tsx` (modal controlado).
+- section-checkpoints.tsx: integrado ProgressDashboard con estado dashboardOpen.
+- page.tsx: agregado NotesWidget.
+- ProgressDashboard refactorizado a componente controlado (open/onOpenChange props).
+
+Verificación:
+- Lint: 0 errores, 0 warnings.
+- Dev server: sin errores de runtime.
+- agent-browser: dashboard abre desde checkpoint circle, muestra progreso general 1% con 6 stats y barras; widget de notas abre, permite escribir y guardar (verificado: nota guardada en localStorage como {"inicio":{"text":"Mi nota de prueba...","updatedAt":...}}); mobile responsive (390px) confirmado.
+- VLM confirmó: "progreso general con %, stats con barras de progreso, logros listados"; "textarea con contador de caracteres, botón guardar, sección activa visible"; "mobile responsivo sin overflow".
+
+Stage Summary:
+- Ronda 7 completada: 2 nuevas features (notas personales + dashboard de progreso).
+- Proyecto ahora tiene sistema completo de productividad: el voluntariado puede anotar dudas/datos por sección y ver todo su progreso en un dashboard unificado.
+- Experiencia más completa: no solo lee, sino que puede personalizar su preparación con notas y trackear todo su avance en un solo lugar.
+
+Unresolved issues / next steps:
+- Reemplazar placeholders de datos logísticos con datos reales.
+- Se podría agregar un mini-juego visual de armado de mochila (drag & drop).
+- El dashboard podría tener un modo "compartir progreso" por WhatsApp.
+- Las notas podrían exportarse todas juntas (backup).
+- Se podría agregar un indicador de nota en cada sección (icono pequeño).

@@ -8,6 +8,7 @@ import { useVisitedSections } from "@/hooks/use-visited-sections";
 import { NAV_ITEMS } from "@/data/nav-items";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { useVibrate } from "@/hooks/use-vibrate";
+import { ProgressDashboard } from "@/components/progress-dashboard";
 
 const SECTION_IDS = NAV_ITEMS.map((n) => n.id);
 const CELEBRATION_KEY = "techo-las-lagunas-read-celebrated-v1";
@@ -17,6 +18,7 @@ export function SectionCheckpoints() {
     useVisitedSections(SECTION_IDS);
   const [celebrated, setCelebrated] = useLocalStorage<boolean>(CELEBRATION_KEY, false);
   const [showCelebration, setShowCelebration] = React.useState(false);
+  const [dashboardOpen, setDashboardOpen] = React.useState(false);
   const vibrate = useVibrate();
 
   // Mostrar celebración cuando se completa por primera vez
@@ -32,20 +34,16 @@ export function SectionCheckpoints() {
 
   return (
     <div className="fixed bottom-4 left-4 z-40 hidden sm:block">
-      {/* Mini progress circle */}
-      <button
-        onClick={() => {
-          vibrate(10);
-          // Scroll a la primera sección no visitada
-          const next = SECTION_IDS.find((id) => {
-            // necesitamos acceder a visited; lo hacemos via data attribute
-            return true;
-          });
-          document.getElementById(next || "inicio")?.scrollIntoView({ behavior: "smooth" });
-        }}
-        aria-label={`Progreso de lectura: ${visitedCount} de ${totalCount} secciones (${progress}%)`}
-        className="group relative grid h-14 w-14 place-items-center rounded-full border-2 border-primary bg-card shadow-lg transition-transform hover:scale-105"
-      >
+      {/* Mini progress circle — abre dashboard */}
+      <div className="relative">
+        <button
+          onClick={() => {
+            vibrate(15);
+            setDashboardOpen(true);
+          }}
+          aria-label={`Progreso de lectura: ${visitedCount} de ${totalCount} secciones (${progress}%). Clic para ver dashboard.`}
+          className="group relative grid h-14 w-14 place-items-center rounded-full border-2 border-primary bg-card shadow-lg transition-transform hover:scale-105"
+        >
         <svg className="absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 56 56">
           <circle
             cx="28"
@@ -74,9 +72,10 @@ export function SectionCheckpoints() {
         </span>
         {/* Tooltip */}
         <div className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-foreground px-2 py-1 text-xs text-background opacity-0 transition-opacity group-hover:opacity-100">
-          {visitedCount}/{totalCount} secciones leídas
+          {visitedCount}/{totalCount} secciones leídas · Clic para ver dashboard
         </div>
-      </button>
+        </button>
+      </div>
 
       {/* Celebración al completar lectura */}
       <AnimatePresence>
@@ -130,6 +129,9 @@ export function SectionCheckpoints() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Dashboard modal */}
+      <ProgressDashboard open={dashboardOpen} onOpenChange={setDashboardOpen} />
     </div>
   );
 }
