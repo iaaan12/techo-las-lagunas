@@ -17,7 +17,7 @@ import { useMinigameStore } from "@/store/minigameStore";
 import type { CareerTrack, FinalSummary as FinalSummaryData, Pronouns } from "@/types/minigame";
 import { CharacterCreation } from "./CharacterCreation";
 import { GameDashboard } from "./GameDashboard";
-import { FinalSummary } from "./FinalSummary";
+import { CompetitiveResults } from "./competitive-results";
 
 type Phase = "creation" | "playing" | "summary";
 
@@ -132,11 +132,10 @@ export function QuickGame({
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
             transition={{ duration: 0.25 }}
           >
-            <FinalSummary
+            <CompetitiveResults
               summary={summary}
               session={session}
-              onReset={handleReset}
-              onBackToGuide={onBackToGuide}
+              onPlayAgain={handleReset}
             />
           </motion.div>
         )}
