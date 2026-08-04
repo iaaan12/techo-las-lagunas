@@ -1,975 +1,283 @@
-/**
- * Eventos de carrera del minijuego — Construcción Colectiva Las Lagunas
- *
- * 20 eventos distribuidos en 4 capítulos del modo "career".
- * Tonos ligeros y cotidianos, sin temas sensibles.
- * Lenguaje: voseo argentino + lenguaje inclusivo con "x".
- *
- * Capítulo 1 — Primer acercamiento (5 eventos)
- * Capítulo 2 — Preparación (5 eventos)
- * Capítulo 3 — Construcción (6 eventos)
- * Capítulo 4 — Seguimiento (4 eventos)
- *
- * Algunos eventos tienen `conditions` (requieren stat mínimo, rol o flag),
- * algunos son `once` (una sola vez por partida),
- * y algunas opciones usan `WeightedOutcome[]` para aleatorizar el resultado.
- */
-
 import type { GameEvent } from "@/types/minigame";
 
+/** 30 eventos de carrera — madera, chapa, tirantería. SIN cemento/ladrillos. */
 export const CAREER_EVENTS: GameEvent[] = [
-  /* ============================================================
-   * CAPÍTULO 1 — PRIMER ACERCAMIENTO (5 eventos)
-   * ============================================================ */
+  /* ===== CAPÍTULO 1 — PRIMER ACERCAMIENTO (7) ===== */
   {
-    id: "c1-presentacion",
-    chapter: 1,
-    title: "Presentación del voluntariado",
-    description:
-      "Llegaste al primer encuentro. Hay caras nuevas por todos lados y un equipo de coordinación que arranca con la presentación. ¿Cómo te sumás?",
+    id: "c1-presentacion", chapter: 1, title: "Presentación del voluntariado",
+    description: "Llegaste al primer encuentro. Hay caras nuevas por todos lados. ¿Cómo te sumás?",
     options: [
-      {
-        id: "escuchar",
-        label: "Escuchar antes de hablar",
-        description: "Prestás atención a las presentaciones.",
-        effects: {
-          stats: { comunicacion: 6, vinculoTerritorial: 4, experiencia: 3 },
-          achievements: ["escucha-activa"],
-        },
-        outcome: {
-          type: "positive",
-          text: "Anotaste nombres y roles. La primera impresión fue impecable.",
-        },
-      },
-      {
-        id: "presentarte-primero",
-        label: "Presentarte vos primerx",
-        description: "Rompés el hielo en tu mesa.",
-        effects: { stats: { comunicacion: 8, liderazgo: 5, confianzaEquipo: 4 } },
-        outcome: {
-          type: "positive",
-          text: "Te seguían tres personas más. Buena onda para arrancar.",
-        },
-      },
-      {
-        id: "observar",
-        label: "Observar las dinámicas",
-        description: "Identificás roles y agrupamientos.",
-        effects: { stats: { organizacion: 6, experiencia: 5, trabajoEquipo: 3 } },
-        outcome: {
-          type: "neutral",
-          text: "Mapeaste mentalmente a quién acudir para qué. Info valiosa.",
-        },
-      },
-    ],
-    once: true,
+      { id: "escuchar", label: "Escuchar antes de hablar", effects: { stats: { comunicacion: 6, vinculoTerritorial: 4, experiencia: 3 }, achievements: ["escucha-activa"] }, outcome: { type: "positive", text: "Anotaste nombres y roles. La primera impresión fue impecable." } },
+      { id: "presentarte", label: "Presentarte vos primerx", effects: { stats: { comunicacion: 8, liderazgo: 5, confianzaEquipo: 4 } }, outcome: { type: "positive", text: "Te seguían tres personas más. Buena onda para arrancar." } },
+      { id: "observar", label: "Observar las dinámicas", effects: { stats: { organizacion: 6, experiencia: 5, trabajoEquipo: 3 } }, outcome: { type: "neutral", text: "Mapeaste mentalmente a quién acudir para qué. Info valiosa." } },
+    ], once: true,
+  },
+  {
+    id: "c1-motivacion", chapter: 1, title: "¿Por qué estás acá?",
+    description: "Una coordinadora te pregunta: '¿Qué te trae a esta construcción?'. ¿Cómo respondés?",
+    options: [
+      { id: "motivo", label: "Contar un motivo personal", effects: { stats: { vinculoTerritorial: 8, comunicacion: 6, experiencia: 4 } }, outcome: { type: "positive", text: "Tu respuesta fue honesta. La coordinadora te agradeció la sinceridad." } },
+      { id: "aprender", label: "Aprender a construir con madera", effects: { stats: { experiencia: 7, organizacion: 4 } }, outcome: { type: "neutral", text: "Buena motivación. 'Acá se aprende haciendo', te dijeron." } },
+      { id: "aportar", label: "Aportar algo al barrio", effects: { stats: { vinculoTerritorial: 9, liderazgo: 4 } }, outcome: { type: "positive", text: "Tu respuesta conectó con el espíritu de la construcción colectiva." } },
+    ], once: true,
+  },
+  {
+    id: "c1-area", chapter: 1, title: "Elección de área",
+    description: "Te preguntan en qué área querés participar: Construcción, Logística, Intendencia o Territorial.",
+    options: [
+      { id: "construccion", label: "Construcción (cortar madera, armar paneles)", effects: { stats: { experiencia: 5, trabajoEquipo: 4, energia: -3 }, unlockRoles: ["construccion-voluntarix"] }, outcome: { type: "positive", text: "Te asignaron a una cuadrilla de construcción. Martillo en mano." } },
+      { id: "logistica", label: "Logística (mover materiales y herramientas)", effects: { stats: { organizacion: 7, trabajoEquipo: 5 }, unlockRoles: ["logistica-voluntarix"] }, outcome: { type: "positive", text: "Vas a coordinar que cada cuadrilla tenga lo que necesita." } },
+      { id: "intendencia", label: "Intendencia (comida y escuela)", effects: { stats: { organizacion: 6, comunicacion: 4 }, unlockRoles: ["intendencia-voluntarix"] }, outcome: { type: "positive", text: "Vas a mantener la escuela sede funcionando. Clave." } },
+      { id: "territorial", label: "Territorial (vínculo con familias)", effects: { stats: { vinculoTerritorial: 10, comunicacion: 5 }, unlockRoles: ["territorial-voluntarix-relevamiento"] }, outcome: { type: "positive", text: "Vas a acompañar el vínculo con las familias del barrio." } },
+    ], once: true,
+  },
+  {
+    id: "c1-rompehielo", chapter: 1, title: "Dinámica de integración",
+    description: "Proponen un juego para que la cuadrilla se conozca. ¿Participás?",
+    options: [
+      { id: "participar", label: "Participar con todo", effects: { stats: { confianzaEquipo: 8, comunicacion: 5, energia: 3 }, achievements: ["clima-ganado"] }, outcome: { type: "positive", text: "Te diste a conocer y conociste a todes. El equipo te adoptó." } },
+      { id: "observar", label: "Observar desde el lado", effects: { stats: { experiencia: 3, comunicacion: -2 } }, outcome: { type: "neutral", text: "Miraste, tomaste nota mental. Pero perdiste algo de conexión." } },
+      { id: "coordinar", label: "Ofrecerte a coordinar la dinámica", effects: { stats: { liderazgo: 8, comunicacion: 6, confianzaEquipo: 5 } }, outcome: { type: "positive", text: "La dinámica fue un éxito. Te consolidaste como referente." } },
+    ], once: true,
+  },
+  {
+    id: "c1-normas", chapter: 1, title: "Repaso de normas de seguridad",
+    description: "El JC repasa las normas: guantes, calzado cerrado, no usar herramientas eléctricas. ¿Qué hacés?",
+    options: [
+      { id: "atender", label: "Atender y anotar", effects: { stats: { organizacion: 7, experiencia: 5 }, achievements: ["escucha-activa"] }, outcome: { type: "positive", text: "Anotaste las normas clave. Volver a casa enterx es prioridad." } },
+      { id: "preguntar", label: "Preguntar sobre herramientas manuales", effects: { stats: { comunicacion: 6, experiencia: 6 } }, outcome: { type: "positive", text: "Preguntaste sobre el uso seguro de la sierra. Buena iniciativa." } },
+      { id: "distraer", label: "Distraerte mirando el celular", effects: { stats: { comunicacion: -4, organizacion: -3 } }, outcome: { type: "negative", text: "El JC te llamó la atención. Mañana no sabrás cómo usar el nivel." } },
+    ], once: true,
+  },
+  {
+    id: "c1-expectativas", chapter: 1, title: "Expectativas del fin de semana",
+    description: "El JC pregunta: '¿Qué esperan de este fin de semana?'. ¿Qué respondés?",
+    options: [
+      { id: "aprender", label: "Aprender a construir una vivienda de madera", effects: { stats: { experiencia: 6, vinculoTerritorial: 4 } }, outcome: { type: "positive", text: "Tu respuesta fue honesta. 'Acá se aprende haciendo', te dijo el JC." } },
+      { id: "conocer", label: "Conocer gente y compartir con el barrio", effects: { stats: { comunicacion: 7, confianzaEquipo: 5, vinculoTerritorial: 5 } }, outcome: { type: "positive", text: "El JC asintió: 'El vínculo es tan importante como la obra'." } },
+      { id: "aportar", label: "Aportar lo que pueda", effects: { stats: { liderazgo: 5, trabajoEquipo: 5 } }, outcome: { type: "neutral", text: "Respuesta genérica pero válida. El JC te observó." } },
+    ], once: true,
+  },
+  {
+    id: "c1-cena", chapter: 1, title: "Cena del viernes",
+    description: "La primera noche en la escuela sede. Hay cena compartida. ¿Dónde te sentás?",
+    options: [
+      { id: "mesa-nueva", label: "Con personas que no conocés", effects: { stats: { comunicacion: 7, confianzaEquipo: 6 }, achievements: ["fin-de-semana-inolvidable"] }, outcome: { type: "positive", text: "Conociste a tres voluntarixs de otra sede. Cena hilarious." } },
+      { id: "mesa-conocidxs", label: "Con gente que ya conocés", effects: { stats: { confianzaEquipo: 3, energia: 5 } }, outcome: { type: "neutral", text: "Cena tranquila pero perdiste la oportunidad de conocer gente nueva." } },
+      { id: "ayudar", label: "Ayudar a Intendencia a servir", effects: { stats: { trabajoEquipo: 6, organizacion: 4, energia: -3 } }, outcome: { type: "positive", text: "Serviste la cena a todes. El equipo de Intendencia te lo agradeció." } },
+    ], once: true,
   },
 
+  /* ===== CAPÍTULO 2 — PREPARACIÓN (7) ===== */
   {
-    id: "c1-motivacion",
-    chapter: 1,
-    title: "¿Por qué estás acá?",
-    description:
-      "Una coordinadora te pregunta: '¿Qué te trae a esta construcción?'. Es una pregunta simple pero clave. ¿Cómo respondés?",
+    id: "c2-materiales", chapter: 2, title: "Inventario de madera",
+    description: "Llegaron los listones de madera y las chapas. Hay que contar y verificar. ¿Qué hacés?",
     options: [
-      {
-        id: "motivo-concreto",
-        label: "Contar un motivo concreto",
-        description: "Algo que viviste o te mobilizó.",
-        effects: { stats: { vinculoTerritorial: 8, comunicacion: 6, experiencia: 4 } },
-        outcome: {
-          type: "positive",
-          text: "Tu respuesta fue honesta y breve. La coordinadora asintió con respeto.",
-        },
-      },
-      {
-        id: "motivo-aprender",
-        label: "Decir que querés aprender",
-        description: "Abrirte a lo nuevo.",
-        effects: { stats: { experiencia: 8, trabajoEquipo: 4, comunicacion: 3 } },
-        outcome: {
-          type: "positive",
-          text: "Te dijeron 'vas a aprender un montón'. Sonrisa de oreja a oreja.",
-        },
-      },
-      {
-        id: "motivo-amigxs",
-        label: "Aclarar que viniste por amigxs",
-        description: "No tenés muy claro aún el motivo.",
-        effects: { stats: { confianzaEquipo: 6, comunicacion: 3, vinculoTerritorial: -2 } },
-        outcome: {
-          type: "mixed",
-          text: "Estuvo bien decirlo. Te invitaron a charlar con un referente para conocer la propuesta.",
-        },
-      },
-    ],
+      { id: "contar", label: "Contar todo detalladamente", effects: { stats: { organizacion: 9, trabajoEquipo: 4 }, achievements: ["organizacion-total"] }, outcome: { type: "positive", text: "Contaste 120 listones y 40 chapas. Faltaban 5 listones. Buen catch." } },
+      { id: "rapido", label: "Contar rápido a ojo", effects: { stats: { organizacion: -4, energia: 3 } }, outcome: { type: "negative", text: "A mitad de mañana faltaron listones. Tu conteo fue impreciso." } },
+      { id: "organizar", label: "Organizar por tamaño y tipo", effects: { stats: { organizacion: 8, liderazgo: 5 } }, outcome: { type: "positive", text: "Separaste listones largos, cortos y chapas. Todo a mano." } },
+    ], once: true,
+  },
+  {
+    id: "c2-herramientas", chapter: 2, title: "Caja de herramientas",
+    description: "Hay que repartir las cajas de herramientas entre las cuadrillas. ¿Cómo lo organizás?",
+    options: [
+      { id: "inventario", label: "Hacer inventario antes de repartir", effects: { stats: { organizacion: 8, experiencia: 4 }, achievements: ["organizacion-total"] }, outcome: { type: "positive", text: "Cada caja con su sierra, martillo, cinta métrica, nivel y tiza. Todo completo." } },
+      { id: "repartir-rapido", label: "Repartir rápido y arrancar", effects: { stats: { organizacion: -3, energia: 5 } }, outcome: { type: "negative", text: "A tu cuadrilla le faltó un nivel. Tuviste que pedir prestado." } },
+      { id: "etiquetar", label: "Etiquetar cada caja por cuadrilla", effects: { stats: { organizacion: 7, comunicacion: 4 } }, outcome: { type: "positive", text: "Cada caja con su número. Cero confusiones en todo el finde." } },
+    ], once: true,
+  },
+  {
+    id: "c2-transporte", chapter: 2, title: "Coordinar el transporte al barrio",
+    description: "Hay que mover a 40 voluntarixs + herramientas + madera desde la escuela hasta el barrio. ¿Qué proponés?",
+    options: [
+      { id: "planificar", label: "Planificar turnos de salida", effects: { stats: { organizacion: 9, liderazgo: 6 }, achievements: ["plan-b"] }, outcome: { type: "positive", text: "Tres viajes coordinados. Todos llegaron a tiempo al barrio." } },
+      { id: "todos-juntos", label: "Ir todos juntos en un viaje", effects: { stats: { trabajoEquipo: 5, organizacion: -4 } }, outcome: { type: "mixed", text: "Viaje apretado pero divertido. Las herramientas fueron arriba." } },
+      { id: "delegar", label: "Delegar en Logística", effects: { stats: { comunicacion: 5, liderazgo: 4 } }, outcome: { type: "neutral", text: "Logística lo resolvió. Tuviste tiempo de preparar otra cosa." } },
+    ], once: true,
+  },
+  {
+    id: "c2-clima", chapter: 2, title: "Pronóstico del clima",
+    description: "El pronóstico dice que puede llover el sábado a la tarde. ¿Qué hacés?",
+    options: [
+      { id: "lonas", label: "Asegurar lonas para cubrir madera", effects: { stats: { organizacion: 8, trabajoEquipo: 5 }, achievements: ["plan-b"] }, outcome: { type: "positive", text: "A las 3 de la tarde llovió. La madera estaba cubierta. Cero pérdida." } },
+      { id: "ignorar", label: "No preocuparte, ya verán", effects: { stats: { organizacion: -6, experiencia: 2 } }, outcome: { type: "negative", text: "Llovió y se mojó la madera sin tratar. El JC tuvo que replanificar." } },
+      { id: "reorganizar", label: "Reorganizar el cronograma de tareas", effects: { stats: { organizacion: 10, liderazgo: 6 } }, outcome: { type: "positive", text: "Moviste el armado de paneles para la mañana y techado para después." } },
+    ], once: true,
+  },
+  {
+    id: "c2-seguridad", chapter: 2, title: "Briefing de seguridad",
+    description: "El Monitorx da el briefing: guantes, calzado cerrado, no colgar herramientas de la tirantería. ¿Qué hacés?",
+    options: [
+      { id: "atender", label: "Atender y preguntar dudas", effects: { stats: { experiencia: 6, comunicacion: 4 }, achievements: ["escucha-activa"] }, outcome: { type: "positive", text: "Preguntaste sobre el uso seguro de la sierra. Buena pregunta." } },
+      { id: "anotar", label: "Anotar las normas clave", effects: { stats: { organizacion: 7, experiencia: 5 } }, outcome: { type: "positive", text: "Tenés las normas anotadas. Las vas a revisar en cada pausa." } },
+      { id: "distraer", label: "Distraerte", effects: { stats: { comunicacion: -5, organizacion: -4 } }, outcome: { type: "negative", text: "No prestaste atención. Más tarde no supiste dónde colgar el martillo." } },
+    ], once: true,
+  },
+  {
+    id: "c2-cuadrilla", chapter: 2, title: "Asignación de cuadrillas",
+    description: "El JC te asigna a una cuadrilla. No conocés a nadie. ¿Cómo arrancás?",
+    options: [
+      { id: "presentarte", label: "Presentarte y preguntar nombres", effects: { stats: { comunicacion: 7, confianzaEquipo: 6 } }, outcome: { type: "positive", text: "Conociste a tu cuadrilla en 5 minutos. Buen comienzo." } },
+      { id: "esperar", label: "Esperar que te presenten", effects: { stats: { comunicacion: -2, experiencia: 2 } }, outcome: { type: "neutral", text: "El JC te presentó. Funcionó pero tardaste más en integrarte." } },
+      { id: "proponer", label: "Proponer una dinámica rápida", effects: { stats: { liderazgo: 8, confianzaEquipo: 7 }, achievements: ["clima-ganado"] }, outcome: { type: "positive", text: "Cada unx dijo su nombre y una cosa que sabe hacer. Ice breaker perfecto." } },
+    ], once: true,
+  },
+  {
+    id: "c2-asignacion-tareas", chapter: 2, title: "Distribución de tareas",
+    description: "El JC reparte tareas: cortar madera, armar paneles, preparar chapas. ¿Qué pedís?",
+    options: [
+      { id: "cortar", label: "Cortar listones de madera", effects: { stats: { experiencia: 7, energia: -5, trabajoEquipo: 4 }, achievements: ["mano-a-mano"] }, outcome: { type: "positive", text: "Aprendiste a usar la sierra. El Monitorx te enseñó las medidas." } },
+      { id: "armar", label: "Armar paneles con listones", effects: { stats: { trabajoEquipo: 8, organizacion: 5, energia: -3 } }, outcome: { type: "positive", text: "Armaste 3 paneles. El equipo funcionó como reloj." } },
+      { id: "medir", label: "Medir y marcar con tiza", effects: { stats: { organizacion: 9, experiencia: 4 } }, outcome: { type: "neutral", text: "Mediste y marcaste. Trabajo de precisión, poco desgaste físico." } },
+    ], once: true,
   },
 
+  /* ===== CAPÍTULO 3 — CONSTRUCCIÓN (10) ===== */
   {
-    id: "c1-eleccion-area",
-    chapter: 1,
-    title: "Elección de área",
-    description:
-      "Llegó el momento de elegir en qué área querés participar este fin de semana. ¿Por dónde arrancás?",
+    id: "c3-llegada", chapter: 3, title: "Llegada al barrio",
+    description: "Llegaron al barrio Las Lagunas. Las familias los esperan. ¿Qué hacés primero?",
     options: [
-      {
-        id: "construccion",
-        label: "Construcción",
-        description: "Pared, mezcla, ladrillos.",
-        effects: {
-          stats: { experiencia: 5, energia: -3 },
-          unlockRoles: ["construccion-voluntarix"],
-          achievements: ["primera-actividad"],
-          flags: { areaElegida: true, trackConstruccion: true },
-        },
-        outcome: {
-          type: "positive",
-          text: "Te asignaron a la cuadrilla de construcción. Manos a la obra.",
-        },
-      },
-      {
-        id: "logistica",
-        label: "Logística",
-        description: "Herramientas, materiales y distribución.",
-        effects: {
-          stats: { organizacion: 8, experiencia: 3 },
-          unlockRoles: ["logistica-voluntarix"],
-          achievements: ["primera-actividad"],
-          flags: { areaElegida: true, trackLogistica: true },
-        },
-        outcome: {
-          type: "positive",
-          text: "Te sumaste al equipo de logística. El motor invisible.",
-        },
-      },
-      {
-        id: "intendencia",
-        label: "Intendencia",
-        description: "Alimentación y cuidado del espacio.",
-        effects: {
-          stats: { trabajoEquipo: 8, organizacion: 5 },
-          unlockRoles: ["intendencia-voluntarix"],
-          achievements: ["primera-actividad"],
-          flags: { areaElegida: true, trackIntendencia: true },
-        },
-        outcome: {
-          type: "positive",
-          text: "Pasaste a intendencia. Sostenés la energía del voluntariado.",
-        },
-      },
-      {
-        id: "territorial",
-        label: "Territorial",
-        description: "Vínculo con familias y barrio.",
-        effects: {
-          stats: { vinculoTerritorial: 8, comunicacion: 5 },
-          unlockRoles: ["territorial-voluntarix-relevamiento"],
-          achievements: ["primera-actividad"],
-          flags: { areaElegida: true, trackTerritorial: true },
-        },
-        outcome: {
-          type: "positive",
-          text: "Te sumaste al equipo territorial. A escuchar y acompañar.",
-        },
-      },
-    ],
-    once: true,
+      { id: "saludar", label: "Ir a saludar a las familias", effects: { stats: { vinculoTerritorial: 10, comunicacion: 5, confianzaEquipo: 4 }, achievements: ["vinculo-familia"] }, outcome: { type: "positive", text: "Las familias te recibieron con mate. Conexión inmediata." } },
+      { id: "descargar", label: "Empezar a descargar la madera", effects: { stats: { trabajoEquipo: 7, energia: -5, organizacion: 4 } }, outcome: { type: "neutral", text: "Descargaste todo rápido. Las familias saludaron desde sus puertas." } },
+      { id: "organizar", label: "Organizar las herramientas por cuadrilla", effects: { stats: { organizacion: 8, liderazgo: 4 } }, outcome: { type: "positive", text: "Cada cuadrilla con su caja. Listos para arrancar." } },
+    ], once: true,
+  },
+  {
+    id: "c3-corte-madera", chapter: 3, title: "Corte de listones",
+    description: "Hay que cortar 40 listones de madera a distintas medidas. El Monitorx te enseña. ¿Cómo arrancás?",
+    options: [
+      { id: "aprender", label: "Pedir que te enseñen y practicar", effects: { stats: { experiencia: 8, comunicacion: 5, energia: -5 }, achievements: ["mano-a-mano"] }, outcome: { type: "positive", text: "Después de 3 listones le agarraste la mano. Cortabas preciso." } },
+      { id: "medir", label: "Encargarte de medir y marcar", effects: { stats: { organizacion: 9, trabajoEquipo: 5 } }, outcome: { type: "positive", text: "Mediste y marcaste con tiza. Otro cortaba. Dúo dinámico." } },
+      { id: "solo", label: "Intentar solx sin preguntar", effects: { stats: { experiencia: 3, organizacion: -5, energia: -8 } }, outcome: { type: "negative", text: "Cortaste 2 listones mal. El Monitorx te corrigió con paciencia." } },
+    ], once: true,
+  },
+  {
+    id: "c3-armado-paneles", chapter: 3, title: "Armado de paneles",
+    description: "Con los listones cortados, hay que armar los paneles de las paredes. ¿Qué rol tomás?",
+    options: [
+      { id: "clavar", label: "Clavar los listones al marco", effects: { stats: { trabajoEquipo: 8, energia: -5, experiencia: 6 } }, outcome: { type: "positive", text: "Clavaste 20 listones. El panel quedó firme y nivelado." } },
+      { id: "sostener", label: "Sostener los listones mientras otrx clava", effects: { stats: { trabajoEquipo: 7, comunicacion: 4 } }, outcome: { type: "neutral", text: "Sostuviste todo el panel. Trabajo invisible pero esencial." } },
+      { id: "coordinar", label: "Coordinar el armado de varios paneles", effects: { stats: { liderazgo: 8, organizacion: 7, trabajoEquipo: 5 } }, outcome: { type: "positive", text: "Organizaste 3 paneles en paralelo. Eficiencia máxima." } },
+    ], once: true,
+  },
+  {
+    id: "c3-levantar-paredes", chapter: 3, title: "Levantar las paredes",
+    description: "Los paneles están listos. Hay que levantarlos y fijarlos al piso. Necesitan varias personas. ¿Qué hacés?",
+    options: [
+      { id: "coordinar", label: "Coordinar el levantamiento entre 4", effects: { stats: { liderazgo: 7, trabajoEquipo: 8, comunicacion: 5 } }, outcome: { type: "positive", text: "A la cuenta de tres, pared levantada. Trabajo en equipo puro." } },
+      { id: "sostener", label: "Sostener la pared mientras la fijan", effects: { stats: { trabajoEquipo: 7, energia: -6 } }, outcome: { type: "positive", text: "La sostuviste firme mientras clavaban la base. Esencial." } },
+      { id: "fijar", label: "Fijar la base con tornillos", effects: { stats: { experiencia: 6, organizacion: 4, energia: -4 } }, outcome: { type: "positive", text: "Atornillaste la base al piso de madera. Pared firme." } },
+    ], once: true,
+  },
+  {
+    id: "c3-techo", chapter: 3, title: "Instalación del techo",
+    description: "Hay que subir las chapas al techo. Es trabajo en altura. ¿Qué hacés?",
+    options: [
+      { id: "subir", label: "Subir las chapas al techo", effects: { stats: { energia: -8, trabajoEquipo: 7, experiencia: 5 }, achievements: ["primera-pared"] }, outcome: { type: "positive", text: "Subiste 10 chapas. El JC verificó que estuvieran bien fijadas." } },
+      { id: "pasar", label: "Pasar las chapas desde abajo", effects: { stats: { trabajoEquipo: 6, comunicacion: 4 } }, outcome: { type: "neutral", text: "Pasaste chapas a los que estaban arriba. Coordinación clave." } },
+      { id: "asegurar", label: "Asegurar las chapas con tornillos desde abajo", effects: { stats: { experiencia: 4, organizacion: 5 } }, outcome: { type: "positive", text: "Fijaste las chapas desde la estructura interior. Trabajo seguro." } },
+    ], once: true,
+  },
+  {
+    id: "c3-aislante", chapter: 3, title: "Colocación del aislante",
+    description: "Entre la chapa y la estructura de madera hay que colocar el aislante térmico. ¿Cómo lo hacés?",
+    options: [
+      { id: "cuidadoso", label: "Colocarlo con cuidado, sin huecos", effects: { stats: { organizacion: 8, experiencia: 6, trabajoEquipo: 4 } }, outcome: { type: "positive", text: "Aislante bien puesto, sin huecos. La familia va a sentir la diferencia." } },
+      { id: "rapido", label: "Hacerlo rápido para avanzar", effects: { stats: { organizacion: -4, energia: 3 } }, outcome: { type: "negative", text: "Quedaron huecos. El Monitorx te hizo rehacer dos paneles." } },
+      { id: "enserrar", label: "Enserrar el perímetro antes", effects: { stats: { organizacion: 7, liderazgo: 4 } }, outcome: { type: "positive", text: "Marcaste el perímetro con tiza antes de colocar. Precisión." } },
+    ], once: true,
+  },
+  {
+    id: "c3-piso", chapter: 3, title: "Colocación del piso de madera",
+    description: "Hay que instalar el piso de madera sobre las vigas. ¿Qué hacés?",
+    options: [
+      { id: "clavar", label: "Clavar las tablas de piso", effects: { stats: { experiencia: 7, trabajoEquipo: 5, energia: -6 } }, outcome: { type: "positive", text: "Piso firme y nivelado. Caminó la familia encima y sonrió." } },
+      { id: "nivelar", label: "Verificar el nivel antes de clavar", effects: { stats: { organizacion: 9, experiencia: 4 } }, outcome: { type: "positive", text: "Encontraste 2 vigas desleveladas. Las ajustaste antes de clavar." } },
+      { id: "cortar", label: "Cortar las tablas a medida", effects: { stats: { experiencia: 6, organizacion: 5 } }, outcome: { type: "neutral", text: "Cortaste las tablas a la medida justa. Trabajo de precisión." } },
+    ], once: true,
+  },
+  {
+    id: "c3-imprevisto", chapter: 3, title: "Faltan listones",
+    description: "A mitad de la tarde se acabaron los listones largos. Hay que conseguir más. ¿Qué hacés?",
+    options: [
+      { id: "logistica", label: "Pedir a Logística más listones", effects: { stats: { comunicacion: 6, organizacion: 5 }, achievements: ["plan-b"] }, outcome: { type: "positive", text: "Logística trajo 20 listones en 30 minutos. Vuelta al trabajo." } },
+      { id: "otra-cuadrilla", label: "Pedir prestados a otra cuadrilla", effects: { stats: { comunicacion: 7, trabajoEquipo: 5 } }, outcome: { type: "neutral", text: "Te prestaron 10. Después les devolviste el favor con chapas." } },
+      { id: "reusar", label: "Reusar listones de recortes", effects: { stats: { organizacion: 8, experiencia: 6 }, achievements: ["plan-b"] }, outcome: { type: "positive", text: "Uniste recortes con empalmes. El Monitorx aprobó la solución." } },
+    ], once: true,
+  },
+  {
+    id: "c3-almuerzo-familia", chapter: 3, title: "Almuerzo con la familia",
+    description: "La familia que recibirá la vivienda los invita a almorzar. ¿Qué hacés?",
+    options: [
+      { id: "aceptar", label: "Aceptar y compartir la mesa", effects: { stats: { vinculoTerritorial: 12, confianzaEquipo: 6, energia: 8 }, achievements: ["vinculo-familia", "fin-de-semana-inolvidable"] }, outcome: { type: "positive", text: "Compartieron el almuerzo. La familia contó historias del barrio. Momento único." } },
+      { id: "agradecer", label: "Agradecer pero almorzar con la cuadrilla", effects: { stats: { comunicacion: 4, trabajoEquipo: 5 } }, outcome: { type: "neutral", text: "Agradeciste pero preferiste almorzar con el equipo. Respetuoso." } },
+      { id: "trabajar", label: "Seguir trabajando mientras almuerzan", effects: { stats: { experiencia: 4, vinculoTerritorial: -6 } }, outcome: { type: "negative", text: "La familia se sintió ignorada. El JC te llamó la atención." } },
+    ], once: true,
+  },
+  {
+    id: "c3-cierre-dia", chapter: 3, title: "Cierre del día de construcción",
+    description: "El sol baja y hay que ordenar herramientas antes de volver a la escuela. ¿Qué hacés?",
+    options: [
+      { id: "ordenar", label: "Ordenar y contar herramientas", effects: { stats: { organizacion: 8, trabajoEquipo: 5 }, achievements: ["organizacion-total"] }, outcome: { type: "positive", text: "Todo contado y guardado. Sierra, martillos, nivel, cinta. Completo." } },
+      { id: "cubrir", label: "Asegurar que la madera quede cubierta", effects: { stats: { organizacion: 7, experiencia: 4 } }, outcome: { type: "positive", text: "Cubriste todo con lonas. Si llueve esta noche, no pasa nada." } },
+      { id: "dejar", label: "Dejar todo y volver rápido", effects: { stats: { organizacion: -5, energia: 5 } }, outcome: { type: "negative", text: "Mañana faltó un martillo. El JC no estaba feliz." } },
+    ], once: true,
   },
 
+  /* ===== CAPÍTULO 4 — SEGUIMIENTO (6) ===== */
   {
-    id: "c1-primera-reunion",
-    chapter: 1,
-    title: "Primera reunión de cuadrilla",
-    description:
-      "Tu referente de cuadrilla cita a todo el equipo por primera vez. Hay que ponerse de acuerdo en cómo va a funcionar el finde. ¿Cómo participás?",
+    id: "c4-evaluacion", chapter: 4, title: "Evaluación del fin de semana",
+    description: "De vuelta en la escuela, el JC propone una ronda de evaluación. ¿Qué compartís?",
     options: [
-      {
-        id: "proponer-acuerdos",
-        label: "Proponer acuerdos claros",
-        description: "Horarios, roles, comunicación.",
-        effects: { stats: { organizacion: 10, liderazgo: 6, trabajoEquipo: 5 } },
-        outcome: {
-          type: "positive",
-          text: "El equipo se llevó los acuerdos. Quedó claro quién hace qué.",
-        },
-      },
-      {
-        id: "preguntar-dudas",
-        label: "Hacer preguntas sobre dudas",
-        description: "No quedarte con nada.",
-        effects: { stats: { comunicacion: 8, experiencia: 6, trabajoEquipo: 4 } },
-        outcome: {
-          type: "positive",
-          text: "Tres personas te agradecieron la pregunta. Dudas que todos tenían.",
-        },
-      },
-      {
-        id: "ofrecer-ayuda",
-        label: "Ofrecerte para ayudar con la logística",
-        description: "Cargar agua, acomodar sillas, lo que haga falta.",
-        effects: { stats: { trabajoEquipo: 8, energia: -4, confianzaEquipo: 5 } },
-        outcome: {
-          type: "positive",
-          text: "El referente te anotó mentalmente como 'alguien que se ofrece'.",
-        },
-      },
-    ],
-    once: true,
+      { id: "aprendizaje", label: "Compartir un aprendizaje concreto", effects: { stats: { comunicacion: 7, experiencia: 5, vinculoTerritorial: 4 } }, outcome: { type: "positive", text: "Contaste que aprendiste a nivelar paredes. El JC valoró la honestidad." } },
+      { id: "agradecer", label: "Agradecer al equipo", effects: { stats: { confianzaEquipo: 8, comunicacion: 5 } }, outcome: { type: "positive", text: "Agradeciste a tu cuadrilla. El equipo se sintió reconocido." } },
+      { id: "critica", label: "Hacer una crítica constructiva", effects: { stats: { liderazgo: 6, comunicacion: 4 }, achievements: ["gran-resolucion-conflicto"] }, outcome: { type: "mixed", text: "Sugeriste mejorar la distribución de herramientas. El JC tomó nota." } },
+    ], once: true,
   },
-
   {
-    id: "c1-expectativas",
-    chapter: 1,
-    title: "Expectativas para el fin de semana",
-    description:
-      "Antes de cerrar el primer encuentro, cada persona comparte una expectativa. ¿Cuál es la tuya?",
+    id: "c4-feedback", chapter: 4, title: "Devolución del equipo",
+    description: "El JC te da feedback sobre tu desempeño. Dice que tenés potencial para más. ¿Qué respondés?",
     options: [
-      {
-        id: "aprender-hacer",
-        label: "Aprender a hacer algo concreto",
-        description: "Una pared, una mezcla, una visita.",
-        effects: { stats: { experiencia: 8, comunicacion: 4 } },
-        outcome: {
-          type: "positive",
-          text: "Tu expectativa es clarísima. El finde te va a alcanzar para eso y más.",
-        },
-      },
-      {
-        id: "conocer-gente",
-        label: "Conocer gente y hacer vínculos",
-        description: "Sumar amistades del voluntariado.",
-        effects: { stats: { confianzaEquipo: 8, comunicacion: 5, trabajoEquipo: 4 } },
-        outcome: {
-          type: "positive",
-          text: "Esas expectativas suelen cumplirse con creces en TECHO.",
-        },
-      },
-      {
-        id: "aportar-algo",
-        label: "Aportar algo concreto al barrio",
-        description: "Dejar una huella útil.",
-        effects: { stats: { vinculoTerritorial: 8, liderazgo: 4, experiencia: 4 } },
-        outcome: {
-          type: "positive",
-          text: "Tu mirada está puesta en el colectivo. Eso se nota.",
-        },
-      },
-    ],
+      { id: "aceptar", label: "Aceptar el nuevo desafío", effects: { stats: { liderazgo: 10, confianzaEquipo: 6 }, unlockRoles: ["construccion-referente-cuadrilla"], achievements: ["referente-emergente"] }, outcome: { type: "positive", text: "Aceptaste ser referente de cuadrilla. Nuevo rol, nueva responsabilidad." } },
+      { id: "pedir-tiempo", label: "Pedir tiempo para pensarlo", effects: { stats: { comunicacion: 5, organizacion: 3 } }, outcome: { type: "neutral", text: "El JC respetó tu decisión. Te dio tiempo hasta la próxima construcción." } },
+      { id: "seguir", label: "Preferir seguir como voluntarix", effects: { stats: { experiencia: 4, confianzaEquipo: 3 } }, outcome: { type: "neutral", text: "Decidiste seguir aprendiendo. No hay apuro, cada unx tiene su tiempo." } },
+    ], once: true,
   },
-
-  /* ============================================================
-   * CAPÍTULO 2 — PREPARACIÓN (5 eventos)
-   * ============================================================ */
   {
-    id: "c2-armado-equipo",
-    chapter: 2,
-    title: "Armado de equipo",
-    description:
-      "Hay que distribuir roles y responsabilidades para el finde. Tu referente pregunta quién quiere coordinar una tarea específica. ¿Te ofrecés?",
+    id: "c4-despedida", chapter: 4, title: "Despedida del barrio",
+    description: "Es hora de irse del barrio. Las familias los despiden. ¿Cómo te despedís?",
     options: [
-      {
-        id: "coordinar-pequeno",
-        label: "Coordinar una pequeña tarea",
-        description: "Algo acotado pero con responsabilidad.",
-        effects: {
-          stats: { liderazgo: 8, organizacion: 6, trabajoEquipo: 5 },
-          energy: -3,
-        },
-        outcome: {
-          type: "positive",
-          text: "Tomaste la responsabilidad de una tarea. Empezás a perfilarte como referente.",
-        },
-      },
-      {
-        id: "apoyo-otrx",
-        label: "Apoyar a otrx que se ofrezca",
-        description: "Segundar a quien coordina.",
-        effects: { stats: { trabajoEquipo: 8, comunicacion: 4, confianzaEquipo: 5 } },
-        outcome: {
-          type: "positive",
-          text: "Ser el segundo de a bordo tiene su arte. Aprendiste mucho.",
-        },
-      },
-      {
-        id: "esperar-asignacion",
-        label: "Esperar que te asignen algo",
-        description: "Ir con la corriente.",
-        effects: { stats: { experiencia: 3, organizacion: -2 } },
-        outcome: {
-          type: "neutral",
-          text: "Te asignaron una tarea menor. La próxima, te animás a proponer.",
-        },
-      },
-    ],
+      { id: "abrazo", label: "Ir a saludar a la familia de tu vivienda", effects: { stats: { vinculoTerritorial: 12, comunicacion: 6, confianzaEquipo: 5 }, achievements: ["vinculo-familia", "fin-de-semana-inolvidable"] }, outcome: { type: "positive", text: "La familia te abrazó y te dijo 'gracias'. Momento que no se olvida." } },
+      { id: "grupal", label: "Participar en la despedida grupal", effects: { stats: { confianzaEquipo: 7, comunicacion: 4 } }, outcome: { type: "positive", text: "Foto grupal (con permiso) y aplausos. Cierre emocionante." } },
+      { id: "rapido", label: "Despedirte rápido y subir al colectivo", effects: { stats: { energia: 5, vinculoTerritorial: -4 } }, outcome: { type: "negative", text: "Te fuiste rápido. Perdiste el momento más emocional del finde." } },
+    ], once: true,
   },
-
   {
-    id: "c2-materiales",
-    chapter: 2,
-    title: "Revisión de materiales",
-    description:
-      "Antes de salir al barrio, hay que revisar la lista de materiales. Faltan dos cosas y hay que decidir. ¿Qué hacés?",
+    id: "c4-fotos", chapter: 4, title: "Compartir fotos del finde",
+    description: "Alguien crea un grupo de WhatsApp para compartir fotos del finde. ¿Qué hacés?",
     options: [
-      {
-        id: "completar-lista",
-        label: "Completar la lista en el momento",
-        description: "Ir a buscar lo que falta.",
-        effects: {
-          stats: { organizacion: 10, comunicacion: 5, trabajoEquipo: 4 },
-          energy: -4,
-          achievements: ["checklist-completo"],
-          flags: { materialesCompletos: true },
-        },
-        outcome: {
-          type: "positive",
-          text: "Saliste con todo. La obra arrancó sin sobresaltos por falta de materiales.",
-        },
-      },
-      {
-        id: "delegar-compras",
-        label: "Delegar las compras en logística",
-        description: "Avisar al equipo de logística.",
-        effects: { stats: { comunicacion: 6, organizacion: 4, trabajoEquipo: 4 } },
-        outcome: {
-          type: "positive",
-          text: "Logística lo resolvió. Buena coordinación entre áreas.",
-        },
-      },
-      {
-        id: "improvisar-obra",
-        label: "Improvisar en obra con lo que haya",
-        description: "Adaptarse después.",
-        effects: { stats: { experiencia: 3, organizacion: -3 } },
-        outcome: [
-          {
-            outcome: {
-              type: "positive",
-              text: "Resultado sorprendente: el equipo de obra improvisó bien y todo fluyó.",
-            },
-            weight: 2,
-          },
-          {
-            outcome: {
-              type: "negative",
-              text: "Faltó cemento a mitad de mañana y hubo que ir a buscar. Tiempo perdido.",
-            },
-            weight: 4,
-          },
-        ],
-      },
-    ],
-    once: true,
+      { id: "compartir", label: "Compartir fotos del equipo (sin familias)", effects: { stats: { confianzaEquipo: 6, comunicacion: 4 } }, outcome: { type: "positive", text: "Compartiste fotos de la cuadrilla trabajando. Buenos recuerdos." } },
+      { id: "pedir-permiso", label: "Pedir permiso antes de subir fotos con familias", effects: { stats: { vinculoTerritorial: 8, comunicacion: 5 }, achievements: ["vinculo-familia"] }, outcome: { type: "positive", text: "La familia dijo que sí. Respeto primero, siempre." } },
+      { id: "no-subir", label: "No subir fotos de personas, solo de la obra", effects: { stats: { organizacion: 5, comunicacion: 3 } }, outcome: { type: "neutral", text: "Subiste fotos de la vivienda terminada. Sin rostros, sin problemas." } },
+    ], once: true,
   },
-
   {
-    id: "c2-transporte",
-    chapter: 2,
-    title: "Coordinación de transporte",
-    description:
-      "Hay que definir cómo viaja el voluntariado al barrio. Hay un colectivo grande, pero no alcanza para todxs. ¿Cómo lo resolvés?",
+    id: "c4-proximo-paso", chapter: 4, title: "Próximos pasos",
+    description: "El JC pregunta quién quiere participar de la próxima construcción. ¿Qué decís?",
     options: [
-      {
-        id: "lista-viaje",
-        label: "Armar una lista de viaje",
-        description: "Confirmar quién viaja en qué.",
-        effects: { stats: { organizacion: 10, liderazgo: 5, comunicacion: 4 } },
-        outcome: {
-          type: "positive",
-          text: "La lista evitó el caos. Todo el mundo sabía dónde subirse.",
-        },
-      },
-      {
-        id: "pedir-autos",
-        label: "Pedir autos a voluntarixs con vehículo",
-        description: "Completar cupo con autos particulares.",
-        effects: { stats: { comunicacion: 8, organizacion: 6, trabajoEquipo: 5 } },
-        outcome: {
-          type: "positive",
-          text: "Tres personas se ofrecieron con sus autos. La logística se multiplicó.",
-        },
-      },
-      {
-        id: "dejar-que-cada-quien",
-        label: "Dejar que cada unx se arregle",
-        description: "Sin coordinación central.",
-        effects: { stats: { organizacion: -4, comunicacion: -3 } },
-        outcome: [
-          {
-            outcome: {
-              type: "negative",
-              text: "Tres personas llegaron tarde al barrio. Lección de coordinación.",
-            },
-            weight: 4,
-          },
-          {
-            outcome: {
-              type: "neutral",
-              text: "Milagrosamente llegaron todos. Pero fue una lotería.",
-            },
-            weight: 1,
-          },
-        ],
-      },
-    ],
+      { id: "anotarte", label: "Anotarte ya", effects: { stats: { experiencia: 5, liderazgo: 4, confianzaEquipo: 5 }, achievements: ["primera-actividad"] }, outcome: { type: "positive", text: "Te anotaste. El JC te puso en la lista de la próxima construcción." } },
+      { id: "referente", label: "Ofrecerte como referente", effects: { stats: { liderazgo: 9, confianzaEquipo: 6 }, unlockRoles: ["construccion-referente-cuadrilla"], achievements: ["referente-emergente"] }, outcome: { type: "positive", text: "Vas a ser referente de cuadrilla la próxima. Crecimiento." } },
+      { id: "pensar", label: "Decir que lo vas a pensar", effects: { stats: { comunicacion: 3 } }, outcome: { type: "neutral", text: "Sin compromiso. El JC lo entendió pero te perdiste la oportunidad." } },
+    ], once: true,
   },
-
   {
-    id: "c2-presupuesto",
-    chapter: 2,
-    title: "Presupuesto ajustado",
-    description:
-      "El responsable de logística te comenta que el presupuesto para el fin de semana está ajustado. Hay que decidir en qué ahorrar. ¿Qué sugerís?",
+    id: "c4-cierre-emocional", chapter: 4, title: "Cierre emocional",
+    description: "Antes de irse, el equipo hace una ronda final. Cada unx dice una palabra que resume el finde. ¿Cuál es la tuya?",
     options: [
-      {
-        id: "ahorrar-comida",
-        label: "Ahorrar en comida (más simple, menos variedad)",
-        description: "Menús más económicos.",
-        effects: { stats: { organizacion: 6, comunicacion: 3, confianzaEquipo: -3 } },
-        outcome: {
-          type: "mixed",
-          text: "El presupuesto cerró, pero algunes voluntarixs quedaron con hambre. Habrá que equilibrar.",
-        },
-      },
-      {
-        id: "ahorrar-materiales",
-        label: "Ahorrar en materiales reutilizando",
-        description: "Aprovechar lo que ya hay.",
-        effects: { stats: { organizacion: 8, experiencia: 6, vinculoTerritorial: 3 } },
-        outcome: {
-          type: "positive",
-          text: "Reutilizaron materiales y el presupuesto respiró. Además, más sustentable.",
-        },
-      },
-      {
-        id: "proponer-colecta",
-        label: "Proponer una colecta entre el equipo",
-        description: "Cada unx aporta lo que pueda.",
-        effects: { stats: { liderazgo: 8, trabajoEquipo: 8, comunicacion: 5 } },
-        outcome: {
-          type: "positive",
-          text: "La colecta sumó un montón. El equipo se sintió parte de la solución.",
-        },
-      },
-    ],
-    conditions: [{ type: "has_flag", flag: "areaElegida" }],
-  },
-
-  {
-    id: "c2-pronostico-clima",
-    chapter: 2,
-    title: "Pronóstico del clima",
-    description:
-      "El pronóstico para el sábado dice 'posibles lluvias aisladas'. No es seguro, pero hay que prever. ¿Qué sugerís?",
-    options: [
-      {
-        id: "plan-contingencia",
-        label: "Armar un plan de contingencia",
-        description: "Tareas bajo techo por si llueve.",
-        effects: {
-          stats: { organizacion: 10, liderazgo: 6, experiencia: 5 },
-          flags: { planContingencia: true },
-        },
-        outcome: {
-          type: "positive",
-          text: "El plan B quedó armado. Si llueve, no se pierde tiempo.",
-        },
-      },
-      {
-        id: "cubrir-materiales",
-        label: "Solo asegurar materiales",
-        description: "Cobertores para cemento y herramientas.",
-        effects: { stats: { organizacion: 6, experiencia: 4 } },
-        outcome: {
-          type: "neutral",
-          text: "Materiales cubiertos. Tareas bajo techo no, pero al menos lo esencial está a salvo.",
-        },
-      },
-      {
-        id: "ignorar-pronostico",
-        label: "Ignorar el pronóstico",
-        description: "Si llueve, se ve en el momento.",
-        effects: { stats: { organizacion: -4, experiencia: -2 } },
-        outcome: {
-          type: "negative",
-          text: "Si llueve, va a ser caos. Jugada de riesgo.",
-        },
-      },
-    ],
-    once: true,
-  },
-
-  /* ============================================================
-   * CAPÍTULO 3 — CONSTRUCCIÓN (6 eventos)
-   * ============================================================ */
-  {
-    id: "c3-llegada-barrio",
-    chapter: 3,
-    title: "Llegada al barrio",
-    description:
-      "El colectivo llega al barrio. Hay familias esperando, otros grupos de voluntarixs y una escuela como base. ¿Cómo hacés el ingreso?",
-    options: [
-      {
-        id: "saludar-familias",
-        label: "Saludar a las familias",
-        description: "Acercarte con respeto.",
-        effects: {
-          stats: { vinculoTerritorial: 10, comunicacion: 5, confianzaEquipo: 4 },
-          achievements: ["mano-a-mano"],
-        },
-        outcome: {
-          type: "positive",
-          text: "Una familia te recibió con un café. El vínculo arrancó bien.",
-        },
-      },
-      {
-        id: "ubicar-obra",
-        label: "Ubicar la obra y tu cuadrilla",
-        description: "Reconocé el terreno.",
-        effects: { stats: { organizacion: 8, experiencia: 6, trabajoEquipo: 4 } },
-        outcome: {
-          type: "positive",
-          text: "Mapeaste la obra, los baños, la escuela y el punto de agua. Buena orientación.",
-        },
-      },
-      {
-        id: "ayudar-descarga",
-        label: "Ayudar a descargar el colectivo",
-        description: "Manos a la masa desde el minuto cero.",
-        effects: { stats: { trabajoEquipo: 8, energia: -8, confianzaEquipo: 5 } },
-        outcome: {
-          type: "positive",
-          text: "Descargaron todo en 15 minutos. Buena energía colectiva.",
-        },
-      },
-    ],
-    once: true,
-  },
-
-  {
-    id: "c3-distribucion-tareas",
-    chapter: 3,
-    title: "Distribución de tareas",
-    description:
-      "El jefx de escuela convoca a cada cuadrilla para distribuir tareas del día. ¿Cómo te ubicás?",
-    options: [
-      {
-        id: "pedir-tarea-desafiante",
-        label: "Pedir una tarea desafiante",
-        description: "Salir de la zona de comfort.",
-        effects: {
-          stats: { experiencia: 10, liderazgo: 5, energia: -6 },
-          achievements: ["primera-pared"],
-        },
-        outcome: {
-          type: "positive",
-          text: "Te asignaron levantar una pared. Aprendiste un montón.",
-        },
-      },
-      {
-        id: "tarea-conocida",
-        label: "Elegir una tarea que ya conocés",
-        description: "Jugar seguro.",
-        effects: { stats: { experiencia: 4, trabajoEquipo: 5, organizacion: 4 } },
-        outcome: {
-          type: "neutral",
-          text: "Hiciste bien lo que ya sabías. Próxima vez, animate a más.",
-        },
-      },
-      {
-        id: "tarea-apoyo",
-        label: "Elegir tarea de apoyo",
-        description: "Asistir a quien coordina.",
-        effects: { stats: { trabajoEquipo: 8, comunicacion: 5, confianzaEquipo: 6 } },
-        outcome: {
-          type: "positive",
-          text: "Fuiste el segundo de cuadrilla. El referente te agradeció la proactividad.",
-        },
-      },
-    ],
-  },
-
-  {
-    id: "c3-progreso-obra",
-    chapter: 3,
-    title: "Progreso de obra",
-    description:
-      "Es mediodía y la pared va por la tercera hilada. El equipo está rindiendo. ¿Cómo capitalizás el buen momento?",
-    options: [
-      {
-        id: "marcar-hito",
-        label: "Marcar un hito colectivo",
-        description: "Celebrar que llegaron a cierto punto.",
-        effects: {
-          stats: { liderazgo: 8, confianzaEquipo: 8, trabajoEquipo: 5 },
-          energy: 4,
-        },
-        outcome: {
-          type: "positive",
-          text: "Marcaste 'tercera hilada completada' y el equipo lo festejó. Subió el ánimo.",
-        },
-      },
-      {
-        id: "anticipar-siguiente",
-        label: "Anticipar la siguiente tarea",
-        description: "Preparar materiales para después.",
-        effects: { stats: { organizacion: 10, experiencia: 5, liderazgo: 4 } },
-        outcome: {
-          type: "positive",
-          text: "Cuando terminaron la pared, lo siguiente ya estaba listo. Impecable.",
-        },
-      },
-      {
-        id: "seguir-trabajando",
-        label: "Seguir trabajando sin parar",
-        description: "Aprovechar el ritmo.",
-        effects: { stats: { experiencia: 6, energia: -10, trabajoEquipo: 3 } },
-        outcome: {
-          type: "mixed",
-          text: "Adelantaron mucho, pero algunes quedaron sin gas para la tarde.",
-        },
-      },
-    ],
-  },
-
-  {
-    id: "c3-imprevisto",
-    chapter: 3,
-    title: "Un imprevisto en obra",
-    description:
-      "A las 14 hs se rompe una mezcladora. No hay repuesto y hay que decidir rápido. ¿Qué proponés?",
-    options: [
-      {
-        id: "mezclar-mano",
-        label: "Mezclar a mano entre tres",
-        description: "Volver a lo antiguo.",
-        effects: {
-          stats: { trabajoEquipo: 10, experiencia: 8, energia: -12 },
-          achievements: ["plan-b"],
-        },
-        outcome: {
-          type: "positive",
-          text: "Mezclaron a mano y la obra siguió. Plan B bien ejecutado.",
-        },
-      },
-      {
-        id: "pedir-otra-mezcladora",
-        label: "Pedir otra mezcladora prestada",
-        description: "Coordinar con otra escuela.",
-        effects: { stats: { comunicacion: 8, organizacion: 6, trabajoEquipo: 4 } },
-        outcome: {
-          type: "positive",
-          text: "Apareció una mezcladora en 20 minutos. Buena red entre escuelas.",
-        },
-      },
-      {
-        id: "esperar-reparacion",
-        label: "Esperar la reparación",
-        description: "Técnico en camino.",
-        effects: { stats: { energia: -4, organizacion: -2 } },
-        outcome: [
-          {
-            outcome: {
-              type: "neutral",
-              text: "El técnico la arregló en 30 minutos. Pausa obligada, pero bien aprovechada para hidratarse.",
-            },
-            weight: 3,
-          },
-          {
-            outcome: {
-              type: "negative",
-              text: "El técnico tardó 2 horas. Mucho tiempo perdido.",
-            },
-            weight: 2,
-          },
-        ],
-      },
-    ],
-  },
-
-  {
-    id: "c3-conflicto",
-    chapter: 3,
-    title: "Conflicto en la cuadrilla",
-    description:
-      "Dos voluntarixs de tu cuadrilla están alzando la voz por cómo hacer una tarea. El ambiente se corta. ¿Cómo intervenís?",
-    options: [
-      {
-        id: "mediar",
-        label: "Mediar entre les dos",
-        description: "Escuchar a cada unx por separado.",
-        effects: {
-          stats: { comunicacion: 12, liderazgo: 8, confianzaEquipo: 8, trabajoEquipo: 6 },
-          achievements: ["gran-resolucion-conflicto"],
-        },
-        outcome: {
-          type: "positive",
-          text: "Cada unx se sintió escuchadx. Llegaron a un acuerdo y la cuadrilla siguió.",
-        },
-      },
-      {
-        id: "proponer-tercera",
-        label: "Proponer una tercera opción",
-        description: "Saltar el dilema.",
-        effects: { stats: { liderazgo: 8, organizacion: 6, comunicacion: 6 } },
-        outcome: {
-          type: "positive",
-          text: "Tu tercera opción convenció a ambos. Pensar afuera de la caja.",
-        },
-      },
-      {
-        id: "llamar-referente",
-        label: "Llamar al referente de cuadrilla",
-        description: "Escalar el conflicto.",
-        effects: { stats: { comunicacion: 4, organizacion: 4, trabajoEquipo: -2 } },
-        outcome: {
-          type: "neutral",
-          text: "El referente lo resolvió, pero te quedaste con la sensación de que pudiste haberlo hecho vos.",
-        },
-      },
-      {
-        id: "no-intervenir",
-        label: "No intervenir, dejar que se resuelva solo",
-        description: "No es tu problema.",
-        effects: { stats: { comunicacion: -6, confianzaEquipo: -8, trabajoEquipo: -5 } },
-        outcome: {
-          type: "negative",
-          text: "El conflicto escaló y la cuadrilla dejó de funcionar un rato. La próxima, intervení.",
-        },
-      },
-    ],
-  },
-
-  {
-    id: "c3-cierre-obra",
-    chapter: 3,
-    title: "Cierre de obra del día",
-    description:
-      "Llegó el final de la jornada de obra. Hay que limpiar, ordenar y dejar todo listo para el día siguiente. ¿Cómo contribuís?",
-    options: [
-      {
-        id: "limpiar-espacio",
-        label: "Hacerte cargo de la limpieza del espacio",
-        description: "Barrer, juntar escombros.",
-        effects: {
-          stats: { trabajoEquipo: 8, organizacion: 6, energia: -6 },
-          achievements: ["construccion-finalizada"],
-        },
-        outcome: {
-          type: "positive",
-          text: "El espacio quedó impecable. Mañana arrancan sin tener que limpiar antes.",
-        },
-      },
-      {
-        id: "inventario-herramientas",
-        label: "Hacer el inventario de herramientas",
-        description: "Contar y registrar.",
-        effects: { stats: { organizacion: 10, comunicacion: 4, experiencia: 5 } },
-        outcome: {
-          type: "positive",
-          text: "Todo cuadró. Faltaba una llave y la encontraste antes de irte.",
-        },
-      },
-      {
-        id: "cierre-emocional",
-        label: "Hacer un cierre emocional con la cuadrilla",
-        description: "Cada unx comparte algo del día.",
-        effects: {
-          stats: { confianzaEquipo: 12, comunicacion: 8, liderazgo: 6 },
-          energy: 5,
-        },
-        outcome: {
-          type: "positive",
-          text: "El cierre emocional fue hermoso. Alguien se emocionó. Buen cierre de día.",
-        },
-      },
-    ],
-    once: true,
-  },
-
-  /* ============================================================
-   * CAPÍTULO 4 — SEGUIMIENTO (4 eventos)
-   * ============================================================ */
-  {
-    id: "c4-evaluacion",
-    chapter: 4,
-    title: "Evaluación del fin de semana",
-    description:
-      "El domingo a la tarde hay una evaluación colectiva. Cada persona comparte algo que le llevó y algo que se lleva. ¿Qué decís?",
-    options: [
-      {
-        id: "compartir-aprendizaje",
-        label: "Compartir un aprendizaje concreto",
-        description: "Algo técnico o relacional.",
-        effects: { stats: { experiencia: 8, comunicacion: 6, vinculoTerritorial: 4 } },
-        outcome: {
-          type: "positive",
-          text: "Tu aprendizaje resonó. Varias personas asintieron.",
-        },
-      },
-      {
-        id: "agradecer-equipo",
-        label: "Agradecer al equipo",
-        description: "Reconocer el esfuerzo colectivo.",
-        effects: { stats: { confianzaEquipo: 10, comunicacion: 6, liderazgo: 5 } },
-        outcome: {
-          type: "positive",
-          text: "El agradecimiento fue genuino. El equipo se sintió reconocido.",
-        },
-      },
-      {
-        id: "proponer-mejora",
-        label: "Proponer una mejora para la próxima",
-        description: "Mirada crítica constructiva.",
-        effects: { stats: { organizacion: 8, liderazgo: 6, comunicacion: 5 } },
-        outcome: {
-          type: "positive",
-          text: "Tu propuesta quedó anotada. La próxima construcción puede incorporarla.",
-        },
-      },
-    ],
-    once: true,
-  },
-
-  {
-    id: "c4-feedback",
-    chapter: 4,
-    title: "Feedback del referente",
-    description:
-      "Tu referente de cuadrilla te llama aparte para darte feedback. Te reconoce cosas y te marca algo a mejorar. ¿Cómo lo recibís?",
-    options: [
-      {
-        id: "escuchar-anotar",
-        label: "Escuchar y anotar",
-        description: "Tomarte en serio el feedback.",
-        effects: { stats: { experiencia: 10, comunicacion: 6, liderazgo: 5 } },
-        outcome: {
-          type: "positive",
-          text: "Anotaste todo. El referente valoró tu actitud. Hay crecimiento.",
-        },
-      },
-      {
-        id: "pedir-ejemplos",
-        label: "Pedir ejemplos concretos",
-        description: "Para entender mejor.",
-        effects: { stats: { comunicacion: 8, experiencia: 6, trabajoEquipo: 4 } },
-        outcome: {
-          type: "positive",
-          text: "Los ejemplos ayudaron. Saliste con clarity de qué mejorar.",
-        },
-      },
-      {
-        id: "defenderte",
-        label: "Defenderte de la crítica",
-        description: "Justificar lo que hiciste.",
-        effects: { stats: { comunicacion: -3, experiencia: 2, confianzaEquipo: -3 } },
-        outcome: {
-          type: "mixed",
-          text: "El referente escuchó, pero la actitud no acompañó. Aprendizaje para la próxima.",
-        },
-      },
-    ],
-  },
-
-  {
-    id: "c4-nueva-responsabilidad",
-    chapter: 4,
-    title: "Propuesta de nueva responsabilidad",
-    description:
-      "Tu referente te propone asumir una responsabilidad mayor para la próxima actividad. ¿Cómo respondés?",
-    options: [
-      {
-        id: "aceptar",
-        label: "Aceptar con entusiasmo",
-        description: "Asumir el desafío.",
-        effects: {
-          stats: { liderazgo: 12, experiencia: 8, comunicacion: 5 },
-          energy: 5,
-          achievements: ["referente-emergente"],
-          flags: { aceptoNuevaResp: true },
-        },
-        outcome: {
-          type: "positive",
-          text: "Te comprometiste. La próxima actividad vas con más responsabilidad.",
-        },
-      },
-      {
-        id: "aceptar-condiciones",
-        label: "Aceptar con condiciones",
-        description: "Pedir apoyo o capacitación.",
-        effects: { stats: { liderazgo: 6, comunicacion: 8, organizacion: 5 } },
-        outcome: {
-          type: "positive",
-          text: "Pediste capacitación previa. Buena estrategia de cuidado.",
-        },
-      },
-      {
-        id: "rechazar-por-ahora",
-        label: "Rechazar por ahora",
-        description: "No te sentís listx.",
-        effects: { stats: { comunicacion: 4, confianzaEquipo: 3, liderazgo: -2 } },
-        outcome: {
-          type: "neutral",
-          text: "Estuvo bien ser honestx. La puerta queda abierta para más adelante.",
-        },
-      },
-    ],
-    conditions: [
-      { type: "stat_min", stat: "liderazgo", value: 30 },
-    ],
-  },
-
-  {
-    id: "c4-despedida",
-    chapter: 4,
-    title: "Despedida del voluntariado",
-    description:
-      "Es la hora de irse. Hay abrazos, fotos, intercambio de contactos y promesas de volver. ¿Cómo cerrás tu participación?",
-    options: [
-      {
-        id: "quedarse-ayudar-cierre",
-        label: "Quedarte a ayudar con el cierre",
-        description: "Desarmar, limpiar, dejar todo impecable.",
-        effects: {
-          stats: { trabajoEquipo: 10, organizacion: 8, energia: -6 },
-          achievements: ["fin-de-semana-inolvidable"],
-        },
-        outcome: {
-          type: "positive",
-          text: "Te quedaste hasta el final. El equipo lo recordó. Cierre en grande.",
-        },
-      },
-      {
-        id: "intercambiar-contactos",
-        label: "Intercambiar contactos con la cuadrilla",
-        description: "Sumar vínculos para volver.",
-        effects: {
-          stats: { confianzaEquipo: 12, comunicacion: 8, vinculoTerritorial: 4 },
-          achievements: ["equipo-confia", "fin-de-semana-inolvidable"],
-        },
-        outcome: {
-          type: "positive",
-          text: "Creaste un grupo de WhatsApp con la cuadrilla. Próxima actividad, seguros.",
-        },
-      },
-      {
-        id: "agradecer-familias",
-        label: "Despedirte de las familias",
-        description: "Cierre respetuoso con quien compartiste el finde.",
-        effects: {
-          stats: { vinculoTerritorial: 12, comunicacion: 6, confianzaEquipo: 5 },
-          achievements: ["mano-a-mano", "fin-de-semana-inolvidable"],
-        },
-        outcome: {
-          type: "positive",
-          text: "Las familias te despidieron con cariño. Vínculo que queda para siempre.",
-        },
-      },
-    ],
-    once: true,
+      { id: "familia", label: "'Familia'", effects: { stats: { vinculoTerritorial: 10, confianzaEquipo: 8 }, achievements: ["fin-de-semana-inolvidable"] }, outcome: { type: "positive", text: "La palabra resonó en todes. El barrio y la cuadrilla se volvieron familia." } },
+      { id: "aprendizaje", label: "'Aprendizaje'", effects: { stats: { experiencia: 8, organizacion: 4 } }, outcome: { type: "positive", text: "Aprendiste a construir, a cuidar y a compartir. Resumen perfecto." } },
+      { id: "gracias", label: "'Gracias'", effects: { stats: { comunicacion: 7, confianzaEquipo: 7, vinculoTerritorial: 5 }, achievements: ["fin-de-semana-inolvidable"] }, outcome: { type: "positive", text: "Gracias al barrio, al equipo, a TECHO. Cierre redondo." } },
+    ], once: true,
   },
 ];
-
-/** Filtra los eventos de carrera de un capítulo específico. */
-export function getEventsByChapter(chapter: 1 | 2 | 3 | 4): GameEvent[] {
-  return CAREER_EVENTS.filter((e) => e.chapter === chapter);
-}

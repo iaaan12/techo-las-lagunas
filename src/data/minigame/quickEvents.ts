@@ -1,352 +1,305 @@
-/**
- * Eventos rápidos del minijuego — Construcción Colectiva Las Lagunas
- *
- * 8 eventos ligeros para partidas de 3-5 minutos (modo "quick").
- * Escenarios cotidianos y divertidos, sin temas sensibles.
- * Lenguaje: voseo argentino + lenguaje inclusivo con "x".
- *
- * `chapter: 0` indica que pertenece al modo rápido (no al modo carrera).
- */
-
 import type { GameEvent } from "@/types/minigame";
 
+/** 25 eventos rápidos — materiales correctos: madera, chapa, tirantería. */
 export const QUICK_EVENTS: GameEvent[] = [
-  /* ---------- 1. Llegás tarde ---------- */
   {
     id: "q-llegas-tarde",
     chapter: 0,
     title: "Llegás tarde al colectivo",
-    description:
-      "El despertador no sonó y el colectivo sale en 5 minutos. Tu mensajería se llena de stickers de tigres corriendo. ¿Qué hacés?",
+    description: "El despertador no sonó y el colectivo sale en 5 minutos. ¿Qué hacés?",
     options: [
-      {
-        id: "correr",
-        label: "Correr como nunca",
-        description: "Salís a la carrera con la mochila abierta.",
-        effects: { stats: { energia: -10, trabajoEquipo: 5 }, energy: -10 },
-        outcome: {
-          type: "mixed",
-          text: "Llegás justo cuando cerraban la puerta, sofocadx y feliz. El equipo te recibe con aplausos.",
-        },
-      },
-      {
-        id: "avisar",
-        label: "Avisar y pedir que te esperen 5",
-        description: "Mandás un mensaje claro y pedís 5 minutos.",
-        effects: { stats: { comunicacion: 8, organizacion: 5 } },
-        outcome: {
-          type: "positive",
-          text: "El equipo te espera con café servido. Avisar a tiempo suma puntos.",
-        },
-      },
-      {
-        id: "ir-por-cuenta",
-        label: "Ir por tu cuenta al barrio",
-        description: "Tomás otro colectivo directo.",
-        effects: { stats: { energia: -15, organizacion: -5, vinculoTerritorial: 5 } },
-        outcome: {
-          type: "negative",
-          text: "Te perdés la bienvenida y llegás media hora después. Mala leche, pero conocés otro colectivo.",
-        },
-      },
+      { id: "correr", label: "Correr como nunca", effects: { stats: { energia: -10, trabajoEquipo: 5 }, energy: -10 }, outcome: { type: "mixed", text: "Llegás justo, sofocadx y feliz. El equipo te recibe con aplausos." } },
+      { id: "avisar", label: "Avisar y pedir que te esperen 5", effects: { stats: { comunicacion: 8, organizacion: 5 } }, outcome: { type: "positive", text: "El equipo te espera con café servido. Avisar a tiempo suma puntos." } },
+      { id: "ir-solo", label: "Ir por tu cuenta al barrio", effects: { stats: { energia: -15, organizacion: -5, vinculoTerritorial: 5 } }, outcome: { type: "negative", text: "Llegás media hora después. Mala leche, pero conocés otra línea de colectivo." } },
     ],
     once: true,
   },
-
-  /* ---------- 2. Perdiste una herramienta ---------- */
   {
-    id: "q-perdiste-herramienta",
+    id: "q-perdiste-cinta",
     chapter: 0,
     title: "No encontrás la cinta métrica",
-    description:
-      "Tenés que medir una pared y la cinta desapareció. Mirás por todos lados y nada. ¿Cómo lo resolvés?",
+    description: "Estás por medir los listones de madera y la cinta métrica desapareció. ¿Qué hacés?",
     options: [
-      {
-        id: "pedir-prestada",
-        label: "Pedir prestada a otra cuadrilla",
-        description: "Vas a la cuadrilla de al lado.",
-        effects: { stats: { comunicacion: 8, confianzaEquipo: 5 } },
-        outcome: {
-          type: "positive",
-          text: "Te la prestan con una sonrisa y de paso te presentan al resto. Wins de vínculo.",
-        },
-      },
-      {
-        id: "buscar-5-min",
-        label: "Buscarla 5 minutos más",
-        description: "Revisás bolsillos, mochila, entre los escombros.",
-        effects: { stats: { organizacion: 5, energia: -5 } },
-        outcome: {
-          type: "neutral",
-          text: "Apareció debajo de un картel. Te prometés etiquetar todo la próxima.",
-        },
-      },
-      {
-        id: "improvisar",
-        label: "Improvisar con un palo marcado",
-        description: "Marcás medidas en una regla larga.",
-        effects: { stats: { experiencia: 6, organizacion: -3 } },
-        outcome: {
-          type: "mixed",
-          text: "Más o menos funciona. El referente te mira con cara de 'te creo'.",
-        },
-      },
+      { id: "pedir-prestada", label: "Pedir prestada a otra cuadrilla", effects: { stats: { comunicacion: 6, trabajoEquipo: 4 } }, outcome: { type: "positive", text: "Apareció en 2 minutos. Buen vínculo entre cuadrillas." } },
+      { id: "marcar-ojo", label: "Marcar a ojo y rezar", effects: { stats: { organizacion: -8, experiencia: 3 } }, outcome: { type: "negative", text: "El corte quedó chico. Tu JC te mira con paciencia infinita." } },
+      { id: "buscar", label: "Buscarla bien antes de pedir", effects: { stats: { organizacion: 5, energia: -3 } }, outcome: { type: "neutral", text: "Estaba debajo de la lona. Cinco minutos perdidos pero lección aprendida." } },
     ],
+    once: true,
   },
-
-  /* ---------- 3. Organizar el desayuno ---------- */
   {
-    id: "q-organizar-desayuno",
+    id: "q-desayuno",
     chapter: 0,
-    title: "Falta alguien para armar el desayuno",
-    description:
-      "El responsable de alimentación está ocupado y son las 7:30 AM. Hay medialunas, café, leche y muchas bocas. ¿Te ofrecés?",
+    title: "Organizar el desayuno",
+    description: "Hay pan, dulce de leche y mate pero nadie se organiza para armar la mesa. ¿Qué proponés?",
     options: [
-      {
-        id: "armar-estacion",
-        label: "Armar una estación de desayuno",
-        description: "Organizás mesas con café, leche y medialunas.",
-        effects: {
-          stats: { organizacion: 12, liderazgo: 8, trabajoEquipo: 5 },
-          energy: -5,
-          achievements: ["maestro-del-cafe"],
-        },
-        outcome: {
-          type: "positive",
-          text: "Todo el mundo desayuna en 15 minutos y con buena onda. Sos lx héroe de la mañana.",
-        },
-      },
-      {
-        id: "pasar-lista",
-        label: "Pasar lista y repartir por turnos",
-        description: "Repartís la tarea entre 3 personas.",
-        effects: { stats: { liderazgo: 6, comunicacion: 6, trabajoEquipo: 8 } },
-        outcome: {
-          type: "positive",
-          text: "El desayuno fluye y el equipo se conoce más. Buena coordinación.",
-        },
-      },
-      {
-        id: "servir-todo",
-        label: "Servir vos a cada persona",
-        description: "Vas mesa por mesa sirviendo.",
-        effects: { stats: { energia: -15, trabajoEquipo: 4, vinculoTerritorial: 4 } },
-        outcome: {
-          type: "mixed",
-          text: "Estás exhaustx pero cada quien recibió su taza con cariño. Bottleneck: aprendiste a delegar.",
-        },
-      },
+      { id: "armar-estacion", label: "Armar una estación de desayuno", effects: { stats: { organizacion: 8, liderazgo: 5, trabajoEquipo: 6 }, achievements: ["motor-del-equipo"] }, outcome: { type: "positive", text: "Fluido: cada unx se sirve y vuelve al trabajo. Eficiencia pura." } },
+      { id: "esperar", label: "Esperar que alguien más lo organice", effects: { stats: { liderazgo: -3, energia: 5 } }, outcome: { type: "neutral", text: "Tardó media hora más de la cuenta. Pero el mate estaba rico." } },
+      { id: "repartir", label: "Repartir vos mismx", effects: { stats: { energia: -5, trabajoEquipo: 7, confianzaEquipo: 4 } }, outcome: { type: "positive", text: "Cada unx con su pan en mano. Simple y efectivo." } },
     ],
+    once: true,
   },
-
-  /* ---------- 4. Elegir música del viaje ---------- */
   {
     id: "q-musica-viaje",
     chapter: 0,
-    title: "¿Qué música ponemos en el colectivo?",
-    description:
-      "El viaje al barrio dura 40 minutos y alguien tiene que elegir la música. Hay gustos para todos los colores. ¿Cómo decidís?",
+    title: "Música para el viaje",
+    description: "El colectivo tiene parlante y hay que elegir qué poner para el viaje al barrio. ¿Qué hacés?",
     options: [
-      {
-        id: "playlist-colaborativa",
-        label: "Armar playlist colaborativa",
-        description: "Cada quien aporta 2 temas.",
-        effects: { stats: { comunicacion: 8, confianzaEquipo: 6, trabajoEquipo: 5 } },
-        outcome: {
-          type: "positive",
-          text: "Suena de todo y cantamos a los gritos. El viaje se hace cortísimo.",
-        },
-      },
-      {
-        id: "playlist-clasica-techo",
-        label: "Poner la playlist clásica de TECHO",
-        description: "Cumbia + rock nacional de siempre.",
-        effects: { stats: { liderazgo: 5, trabajoEquipo: 4 } },
-        outcome: {
-          type: "neutral",
-          text: "Sale bien, todos la conocen. Es la opción segura.",
-        },
-      },
-      {
-        id: "dejar-que-otrx",
-        label: "Cederle la decisión a otrx",
-        description: "'Elegí vos, dale'.",
-        effects: { stats: { liderazgo: -3, confianzaEquipo: 4 } },
-        outcome: {
-          type: "mixed",
-          text: "Pusieron cumbia romántica durante 40 minutos. Aprendiste a no delegar todo.",
-        },
-      },
+      { id: "playlist-colaborativa", label: "Armar playlist colaborativa", effects: { stats: { comunicacion: 7, trabajoEquipo: 5, confianzaEquipo: 4 }, achievements: ["playlist-del-viaje"] }, outcome: { type: "positive", text: "Cada unx pone una canción. El viaje pasa volando y ya se conocen más." } },
+      { id: "poner-vos", label: "Poner vos tu música", effects: { stats: { liderazgo: 3, comunicacion: -2 } }, outcome: { type: "mixed", text: "A mitad le gustó, a mitad no. Pero nadie se quejó aloud." } },
+      { id: "silencio", label: "Proponer silencio para charlar", effects: { stats: { vinculoTerritorial: 6, comunicacion: 5 } }, outcome: { type: "positive", text: "Charla profunda sobre el barrio. Buena preparación mental." } },
     ],
+    once: true,
   },
-
-  /* ---------- 5. Alegrar un equipo cansado ---------- */
   {
-    id: "q-alegrar-equipo",
+    id: "q-equipo-cansado",
     chapter: 0,
     title: "El equipo está bajoneado",
-    description:
-      "Llevan 4 horas mezclando y el ánimo decae. Algunx miraba el horizonte con cara de '¿cuánto falta?'. ¿Cómo levantás la energía?",
+    description: "Llevan 3 horas cortando listones de madera y el ánimo bajó. El sol pega fuerte. ¿Qué hacés?",
     options: [
-      {
-        id: "canto-y-baile",
-        label: "Soltar un canto y un paso de baile",
-        description: "Improvisás un tema de cumbia épico.",
-        effects: {
-          stats: { energia: -5, confianzaEquipo: 10, trabajoEquipo: 8 },
-          achievements: ["motor-del-equipo"],
-        },
-        outcome: {
-          type: "positive",
-          text: "Todo el mundo se rí y se suma. La pared se levantó con ritmo.",
-        },
-      },
-      {
-        id: "pausa-hidratacion",
-        label: "Pedir una pausa de hidratación",
-        description: "Parar 5 minutos, agua y respirar.",
-        effects: { stats: { organizacion: 6, energia: 8, liderazgo: 5 } },
-        outcome: {
-          type: "positive",
-          text: "Volvieron con otra cabeza. Pausa bien administrada.",
-        },
-      },
-      {
-        id: "animar-palabras",
-        label: "Animar con palabras concretas",
-        description: "Reconocés el esfuerzo de cada unx.",
-        effects: { stats: { comunicacion: 10, liderazgo: 8, confianzaEquipo: 6 } },
-        outcome: {
-          type: "positive",
-          text: "Nombraste a cada persona por su nombre. El ánimo subió varias rayas.",
-        },
-      },
+      { id: "canto", label: "Soltar un canto y un paso de baile", effects: { stats: { comunicacion: 5, confianzaEquipo: 8, energia: 5 }, achievements: ["clima-ganado"] }, outcome: { type: "positive", text: "Se rieron todos y retomaron con otra onda. Momento icónico." } },
+      { id: "pausa", label: "Proponer pausa de 10 con agua", effects: { stats: { organizacion: 6, energia: 10 } }, outcome: { type: "positive", text: "Pararon, hidrataron, volvieron frescos. Simple y efectivo." } },
+      { id: "repartir", label: "Redistribuir tareas", effects: { stats: { liderazgo: 7, organizacion: 6, trabajoEquipo: 4 } }, outcome: { type: "neutral", text: "Cambiar de tarea ayudó. Cortar madera toda la mañana cansa a cualquiera." } },
     ],
+    once: true,
   },
-
-  /* ---------- 6. Cambio de clima ---------- */
   {
     id: "q-cambio-clima",
     chapter: 0,
     title: "El clima cambió de golpe",
-    description:
-      "Amaneció soleado y a las 11 de la mañana se puso nublado con viento. Parece que va a llover. ¿Qué hacés?",
+    description: "El cielo se puso negro. Parece que va a llover fuerte en cualquier momento y la madera está afuera. ¿Qué hacés?",
     options: [
-      {
-        id: "asegurar-materiales",
-        label: "Asegurar materiales primero",
-        description: "Cubrir cemento, herramientas y desconectar cables.",
-        effects: {
-          stats: { organizacion: 10, liderazgo: 6, experiencia: 5 },
-          achievements: ["clima-ganado"],
-        },
-        outcome: {
-          type: "positive",
-          text: "Cuando llegó la lluvia, todo estaba cubierto. Anticipaste y eso cuenta.",
-        },
-      },
-      {
-        id: "seguir-trabajando",
-        label: "Seguir trabajando igual",
-        description: "El pronóstico decía que no llegaba.",
-        effects: { stats: { experiencia: -3, energia: -10, organizacion: -5 } },
-        outcome: {
-          type: "negative",
-          text: "Cinco baldes de cemento se mojaron. Lección cara pero aprendida.",
-        },
-      },
-      {
-        id: "reorganizar-tareas",
-        label: "Reorganizar tareas bajo techo",
-        description: "Mover el equipo a tareas cubiertas.",
-        effects: { stats: { liderazgo: 8, organizacion: 8, trabajoEquipo: 5 } },
-        outcome: {
-          type: "positive",
-          text: "Mientras llovía, adelantaron corte de varillas y limpieza de herramientas. Plan B activadx.",
-        },
-      },
+      { id: "cubrir-madera", label: "Cubrir la madera con lonas ya", effects: { stats: { organizacion: 8, trabajoEquipo: 6 }, achievements: ["plan-b"] }, outcome: { type: "positive", text: "Apenas terminaron de cubrir empezó a llover. Madera a salvo." } },
+      { id: "seguir", label: "Seguir trabajando bajo la lluvia", effects: { stats: { energia: -15, experiencia: 5, organizacion: -5 } }, outcome: { type: "negative", text: "Te empapaste, la madera se resbaló de las manos. El JC te hizo parar." } },
+      { id: "reorganizar", label: "Reorganizar tareas para bajo techo", effects: { stats: { organizacion: 10, liderazgo: 6, comunicacion: 4 } }, outcome: { type: "positive", text: "Moviste el corte de madera a la galería. Cero tiempo perdido." } },
     ],
+    once: true,
   },
-
-  /* ---------- 7. Coordinar transporte ---------- */
   {
-    id: "q-coordinar-transporte",
+    id: "q-malentendido",
     chapter: 0,
-    title: "Dos voluntarixs no tienen cómo volver",
-    description:
-      "El colectivo vuelve completo y hay 2 personas sin lugar. ¿Cómo lo resolvés?",
+    title: "Un malentendido gracioso",
+    description: "Alguien pidió 'los listones largos' y otrx llevó los cortos. Se miran sin entender. ¿Qué hacés?",
     options: [
-      {
-        id: "pedir-asiento",
-        label: "Pedir que alguien ceda su asiento",
-        description: "Coordinás con el equipo.",
-        effects: { stats: { comunicacion: 8, liderazgo: 6, confianzaEquipo: 5 } },
-        outcome: {
-          type: "positive",
-          text: "Dos personas se ofrecieron rápido. Vuelve todxs, vuelve bien.",
-        },
-      },
-      {
-        id: "otro-vehiculo",
-        label: "Coordinar otro vehículo",
-        description: "Llamás a un referente con auto.",
-        effects: { stats: { organizacion: 10, comunicacion: 6, energia: -5 } },
-        outcome: {
-          type: "positive",
-          text: "Apareció una camioneta y se fueron charlando. Buena logística.",
-        },
-      },
-      {
-        id: "esperar-proximo",
-        label: "Que esperen el próximo colectivo",
-        description: "Hay otro dentro de una hora.",
-        effects: { stats: { energia: -8, confianzaEquipo: -4, organizacion: -3 } },
-        outcome: {
-          type: "mixed",
-          text: "Volvieron una hora más tarde, pero enteritos. La próxima vez coordinás antes.",
-        },
-      },
+      { id: "chiste", label: "Hacer un chiste al respecto", effects: { stats: { comunicacion: 6, confianzaEquipo: 5 }, achievements: ["clima-ganado"] }, outcome: { type: "positive", text: "Se rieron todos. El malentendido se olvidó en 30 segundos." } },
+      { id: "aclarar", label: "Aclarar las medidas exactas", effects: { stats: { organizacion: 7, comunicacion: 4 } }, outcome: { type: "neutral", text: "Mostraste con las manos qué medida era. Claro y directo." } },
+      { id: "etiquetar", label: "Etiquetar los listones con marca", effects: { stats: { organizacion: 9, trabajoEquipo: 3 }, achievements: ["organizacion-total"] }, outcome: { type: "positive", text: "Marcaste cada medida con tiza. Cero malentendidos en todo el día." } },
     ],
+    once: true,
   },
-
-  /* ---------- 8. Malentendido gracioso ---------- */
   {
-    id: "q-malentendido-gracioso",
+    id: "q-olvido-guantes",
     chapter: 0,
-    title: "Confundiste a un voluntarix con un familiar",
-    description:
-      "Le dijiste '¡Buenísimo, viejo!' a alguien que resultó ser voluntarix nuevo y tiene tu edad. El silencio fue cómico. ¿Cómo lo remediás?",
+    title: "Alguien olvidó los guantes",
+    description: "Unx compañerx no trajo guantes y tiene que manipular madera con astillas. ¿Qué hacés?",
     options: [
-      {
-        id: "chiste",
-        label: "Hacer un chiste al respecto",
-        description: "Le sacás humor a la situación.",
-        effects: { stats: { comunicacion: 8, confianzaEquipo: 8, energia: 4 } },
-        outcome: {
-          type: "positive",
-          text: "Se rieron los dos y se hicieron amigxs. El humor abre puertas.",
-        },
-      },
-      {
-        id: "disculparse",
-        label: "Disculparte seriamente y presentarte",
-        description: "Lejos el lío, te presentás como corresponde.",
-        effects: { stats: { comunicacion: 6, vinculoTerritorial: 5, confianzaEquipo: 5 } },
-        outcome: {
-          type: "positive",
-          text: "Te reconoció la sinceridad. Se presentó también y charlaron un rato.",
-        },
-      },
-      {
-        id: "ignorar",
-        label: "Hacerte el distraídx",
-        description: "Seguir como si nada.",
-        effects: { stats: { comunicacion: -4, confianzaEquipo: -3 } },
-        outcome: {
-          type: "negative",
-          text: "Quedó una rareza en el aire. La próxima mirás dos veces antes de hablar.",
-        },
-      },
+      { id: "prestar", label: "Prestar los tuyos un rato", effects: { stats: { trabajoEquipo: 8, confianzaEquipo: 6, energia: -3 } }, outcome: { type: "positive", text: "Te turnaron los guantes. Cuidar al otrx es cuidar al equipo." } },
+      { id: "pedir-logistica", label: "Pedir a Logística guantes extra", effects: { stats: { comunicacion: 5, organizacion: 4 } }, outcome: { type: "neutral", text: "Logística tenía de repuesto. Siempre hay que avisar." } },
+      { id: "cambiar-tarea", label: "Cambiarle la tarea por una sin astillas", effects: { stats: { liderazgo: 6, organizacion: 5, trabajoEquipo: 4 } }, outcome: { type: "positive", text: "Lo pusiste a medir y marcar. Cero riesgo de lesión." } },
     ],
+    once: true,
+  },
+  {
+    id: "q-agua",
+    chapter: 0,
+    title: "Se acabó el agua",
+    description: "La jarra de agua se vació y nadie la rellenó. Hace calor y hay sed. ¿Qué hacés?",
+    options: [
+      { id: "ir-por-agua", label: "Ir a rellenar la jarra ya", effects: { stats: { trabajoEquipo: 6, energia: -3 } }, outcome: { type: "positive", text: "Apareciste con agua helada. Héroe anónimo del finde." } },
+      { id: "pedir-intendencia", label: "Pedir a Intendencia más bidones", effects: { stats: { comunicacion: 5, organizacion: 4 } }, outcome: { type: "neutral", text: "Tardaron 15 minutos. Mientras tanto, compartieron lo que quedaba." } },
+      { id: "organizar-rotacion", label: "Organizar rotación de rellenado", effects: { stats: { organizacion: 9, liderazgo: 5 }, achievements: ["organizacion-total"] }, outcome: { type: "positive", text: "Cada hora cambia el responsable. Nunca más faltó agua." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-nombre-cuadrilla",
+    chapter: 0,
+    title: "Nombre para la cuadrilla",
+    description: "El JC propone ponerle un nombre a la cuadrilla. Hay sugerencias varias. ¿Qué votás?",
+    options: [
+      { id: "nombre-divertido", label: "Proponer algo divertido", effects: { stats: { comunicacion: 6, confianzaEquipo: 7 }, achievements: ["clima-ganado"] }, outcome: { type: "positive", text: "Se llamaron 'Los Listones' todo el finde. Cada vez que alguien decía el nombre, risas." } },
+      { id: "nombre-barrio", label: "Proponer el nombre del barrio", effects: { stats: { vinculoTerritorial: 8, trabajoEquipo: 4 } }, outcome: { type: "positive", text: "Cuadrilla Las Lagunas. Sentido de pertenencia." } },
+      { id: "sin-nombre", label: "Decir que no hace falta", effects: { stats: { comunicacion: -3 } }, outcome: { type: "neutral", text: "Sin nombre igual funcionaron. Pero perdiste una oportunidad de unify." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-celular-muerto",
+    chapter: 0,
+    title: "Se le murió el celular a alguien",
+    description: "Unx compañerx necesita el celular para anotar medidas pero se le descargó. ¿Qué hacés?",
+    options: [
+      { id: "prestas-powerbank", label: "Prestar tu powerbank", effects: { stats: { trabajoEquipo: 7, confianzaEquipo: 5 } }, outcome: { type: "positive", text: "El powerbank salvó la jornada. Compañerxs del alma." } },
+      { id: "lapiz-papel", label: "Sugerir lápiz y papel", effects: { stats: { organizacion: 6, experiencia: 3 } }, outcome: { type: "neutral", text: "Más confiable que el celular. Las anotaciones quedaron impecables." } },
+      { id: "compartir-celular", label: "Compartir tu celular un rato", effects: { stats: { comunicacion: 4, trabajoEquipo: 6 } }, outcome: { type: "positive", text: "Se turnaron el celular. Funcionó mientras cargaba el otro." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-herramienta-rota",
+    chapter: 0,
+    title: "Se rompió la sierra",
+    description: "La hoja de la sierra se partió cortando un listón grueso. No hay repuesto en la caja. ¿Qué hacés?",
+    options: [
+      { id: "pedir-logistica", label: "Pedir repuesto a Logística", effects: { stats: { comunicacion: 5, organizacion: 4 }, achievements: ["plan-b"] }, outcome: { type: "positive", text: "Logística trajo una hoja nueva en 10 minutos. Vuelta al trabajo." } },
+      { id: "otra-cuadrilla", label: "Pedir prestada a otra cuadrilla", effects: { stats: { comunicacion: 6, trabajoEquipo: 5 } }, outcome: { type: "neutral", text: "La prestaron con condición: les devolvés el favor después." } },
+      { id: "cambiar-tarea", label: "Cambiar a tareas que no necesitan sierra", effects: { stats: { organizacion: 8, liderazgo: 5 } }, outcome: { type: "positive", text: "Pasaron a armado de paneles con madera pre-cortada. Cero tiempo perdido." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-protector-solar",
+    chapter: 0,
+    title: "Emergencia de protector solar",
+    description: "Unx compañerx se está quemando al sol y no trajo protector. ¿Qué hacés?",
+    options: [
+      { id: "compartir", label: "Compartir el tuyo", effects: { stats: { trabajoEquipo: 6, confianzaEquipo: 5 } }, outcome: { type: "positive", text: "Le diste protector y además le recordaste reaplicar cada 2 horas." } },
+      { id: "sombra", label: "Mandarlo a trabajar a la sombra", effects: { stats: { liderazgo: 5, organizacion: 4 } }, outcome: { type: "neutral", text: "Cambiaste tareas para que esté bajo techo. Bien resuelto." } },
+      { id: "pedir-gorra", label: "Pedirle una gorra a alguien", effects: { stats: { comunicacion: 4, trabajoEquipo: 3 } }, outcome: { type: "positive", text: "Apareció una gorra de repuesto. Protección mínima pero ayuda." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-almuerzo",
+    chapter: 0,
+    title: "Organizar el almuerzo",
+    description: "Es la una de la tarde y hay que almorzar. ¿Cómo lo organizan?",
+    options: [
+      { id: "por-cuadrilla", label: "Almorzar por cuadrilla en turnos", effects: { stats: { organizacion: 8, liderazgo: 5 }, achievements: ["organizacion-total"] }, outcome: { type: "positive", text: "Nunca se detuvo la obra. Turno A almuerza, Turno B sigue, y viceversa." } },
+      { id: "todos-juntos", label: "Parar todos y almorzar juntos", effects: { stats: { trabajoEquipo: 8, confianzaEquipo: 6, energia: 10 }, achievements: ["fin-de-semana-inolvidable"] }, outcome: { type: "positive", text: "Pararon todos, compartieron la mesa con la familia. Momento hermoso." } },
+      { id: "continuar", label: "Seguir trabajando y comer al paso", effects: { stats: { energia: -10, organizacion: -5, experiencia: 5 } }, outcome: { type: "negative", text: "El JC te frenó: 'Acá se almuerza sentado'. Bien hecho." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-guitarra",
+    chapter: 0,
+    title: "Alguien trajo guitarra",
+    description: "En el descanso del mediodía, alguien sacó una guitarra. ¿Qué hacés?",
+    options: [
+      { id: "cantar", label: "Sumarte a cantar", effects: { stats: { comunicacion: 7, confianzaEquipo: 8, energia: 5 }, achievements: ["clima-ganado"] }, outcome: { type: "positive", text: "Cantaron hasta que se enfrió el almuerzo. Momento para recordar." } },
+      { id: "escuchar", label: "Escuchar y relajar", effects: { stats: { energia: 8, vinculoTerritorial: 4 } }, outcome: { type: "positive", text: "Te recostaste en la lona y escuchaste. Recarga total." } },
+      { id: "seguir-trabajando", label: "Seguir trabajando", effects: { stats: { experiencia: 5, confianzaEquipo: -4 } }, outcome: { type: "negative", text: "Te perdiste el mejor momento del día. El equipo lo notó." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-nivel-faltante",
+    chapter: 0,
+    title: "No hay nivel",
+    description: "Necesitan verificar que la tirantería esté nivelada pero el nivel desapareció. ¿Qué hacés?",
+    options: [
+      { id: "botella-agua", label: "Usar una botella de agua como nivel", effects: { stats: { organizacion: 5, experiencia: 7 }, achievements: ["plan-b"] }, outcome: { type: "positive", text: "La burbuja de la botella funcionó perfecto. MacGyver te sonríe." } },
+      { id: "pedir-prestado", label: "Pedir prestado a otra cuadrilla", effects: { stats: { comunicacion: 5, trabajoEquipo: 4 } }, outcome: { type: "neutral", text: "Apareció en 5 minutos. Siempre conviene pedir." } },
+      { id: "ojo", label: "Calcular a ojo", effects: { stats: { organizacion: -6, experiencia: 3 } }, outcome: { type: "negative", text: "La pared quedó torcida 2 grados. El Monitorx lo notó." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-demasiado-equipaje",
+    chapter: 0,
+    title: "Alguien trajo demasiado equipaje",
+    description: "Unx voluntarix nueva trajo una valija enorme con cosas que no necesita. Ocupa media habitación. ¿Qué hacés?",
+    options: [
+      { id: "ayudar-guardar", label: "Ayudar a guardar lo innecesario", effects: { stats: { trabajoEquipo: 6, organizacion: 5 } }, outcome: { type: "positive", text: "Guardaron lo extra en un armario. Espacio liberado." } },
+      { id: "chiste", label: "Hacer un chiste amable", effects: { stats: { comunicacion: 5, confianzaEquipo: 3 } }, outcome: { type: "neutral", text: "Se rieron, pero la valija siguió ahí. Risas no resuelven espacio." } },
+      { id: "ignorar", label: "Ignorar el tema", effects: { stats: { comunicacion: -3 } }, outcome: { type: "neutral", text: "No dijiste nada. La valija fue un problema toda la noche." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-timidx",
+    chapter: 0,
+    title: "Hay alguien muy tímidx",
+    description: "Unx voluntarix nuevx no se anima a agarrar herramientas. Se queda mirando. ¿Qué hacés?",
+    options: [
+      { id: "ensenar", label: "Enseñarle a usar el martillo", effects: { stats: { liderazgo: 8, comunicacion: 6, confianzaEquipo: 7 }, achievements: ["mano-a-mano"] }, outcome: { type: "positive", text: "A los 15 minutos estaba clavando como profesional. Orgullo compartido." } },
+      { id: "tarea-simple", label: "Darle una tarea simple primero", effects: { stats: { organizacion: 6, trabajoEquipo: 4 } }, outcome: { type: "positive", text: "Empezó midiendo listones. Ganó confianza y pidió el martillo." } },
+      { id: "dejar", label: "Dejar que se anime solx", effects: { stats: { comunicacion: -3, experiencia: 2 } }, outcome: { type: "negative", text: "Pasó media hora mirando. El JC intervino y le dio una tarea." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-escalera-corta",
+    chapter: 0,
+    title: "La escalera es muy corta",
+    description: "Necesitan alcanzar el techo para colocar las chapas pero la escalera no llega. ¿Qué hacés?",
+    options: [
+      { id: "pedir-otra", label: "Pedir una escalera más larga a Logística", effects: { stats: { comunicacion: 5, organizacion: 6 } }, outcome: { type: "positive", text: "Logística trajo la escalera larga en 10 minutos." } },
+      { id: "plataforma", label: "Armar una plataforma con listones", effects: { stats: { organizacion: 7, experiencia: 5, energia: -8 }, achievements: ["plan-b"] }, outcome: { type: "positive", text: "Con listones de madera sobrantes armaron un soporte seguro." } },
+      { id: "turnarse", label: "Turnarse para sostener la escalera", effects: { stats: { trabajoEquipo: 8, energia: -5 } }, outcome: { type: "neutral", text: "Funcionó pero era incómodo. Conviene conseguir una escalera larga." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-chiste-flop",
+    chapter: 0,
+    title: "Un chiste que no causó gracia",
+    description: "Hiciste un chiste sobre el calor y... silencio. Nadie se rio. ¿Cómo lo salvás?",
+    options: [
+      { id: "reirte", label: "Reírte de vos mismx", effects: { stats: { comunicacion: 6, confianzaEquipo: 4 } }, outcome: { type: "positive", text: "Tu auto-desprecio generó más risas que el chiste original." } },
+      { id: "cambiar-tema", label: "Cambiar de tema rápido", effects: { stats: { comunicacion: 3 } }, outcome: { type: "neutral", text: "Pasaste a hablar del trabajo. Silencio olvidado." } },
+      { id: "explicar", label: "Explicar el chiste", effects: { stats: { comunicacion: -4 } }, outcome: { type: "negative", text: "Explicar un chiste es peor que el silencio. Lección aprendida." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-rotura-chapa",
+    chapter: 0,
+    title: "Se doblezó una chapa",
+    description: "Al levantar una chapa del techo se dobló una esquina. ¿Qué hacés?",
+    options: [
+      { id: "enderezar", label: "Enderezarla con cuidado", effects: { stats: { experiencia: 7, organizacion: 4 } }, outcome: { type: "positive", text: "Con paciencia y un mazo de goma quedó usable. Buen ahorro de material." } },
+      { id: "descartar", label: "Descartarla y pedir otra", effects: { stats: { organizacion: 3, comunicacion: 4 } }, outcome: { type: "neutral", text: "Logística la reemplazó pero perdiste 15 minutos." } },
+      { id: "usar-igual", label: "Usarla igual y arreglar después", effects: { stats: { organizacion: -5, experiencia: 3 } }, outcome: { type: "negative", text: "El Monitorx la vio y te hizo cambiarla. Peor que antes." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-astilla",
+    chapter: 0,
+    title: "Te clavaste una astilla",
+    description: "Manipulando un listón te entró una astilla en el dedo. Arde pero no es grave. ¿Qué hacés?",
+    options: [
+      { id: "sacar", label: "Sacarla con pinzas y seguir", effects: { stats: { energia: -3, experiencia: 3 } }, outcome: { type: "neutral", text: "La sacaste, te pusiste curita, seguiste. Profesional." } },
+      { id: "avisar-jc", label: "Avisar al JC", effects: { stats: { comunicacion: 5, organizacion: 3 } }, outcome: { type: "positive", text: "El JC tenía kit de primeros auxilios. Astilla fuera en 2 minutos." } },
+      { id: "ignorar", label: "Ignorarla y seguir trabajando", effects: { stats: { energia: -5, organizacion: -3 } }, outcome: { type: "negative", text: "Se infectó al día siguiente. Tu JC te retó con razón." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-duda-medida",
+    chapter: 0,
+    title: "Dudás de la medida",
+    description: "El plano dice 1,80m pero el Monitorx dijo 1,90m. No sabés cuál cortar. ¿Qué hacés?",
+    options: [
+      { id: "preguntar", label: "Preguntar al Monitorx antes de cortar", effects: { stats: { comunicacion: 7, organizacion: 5 }, achievements: ["escucha-activa"] }, outcome: { type: "positive", text: "Era 1,90. Si cortabas 1,80 perdías un listón entero. Buena pregunta." } },
+      { id: "cortar-largo", label: "Cortar más largo por las dudas", effects: { stats: { organizacion: 3, experiencia: 4 } }, outcome: { type: "neutral", text: "Cortaste 1,95 y después ajustaste. Funcionó pero perdiste tiempo." } },
+      { id: "cortar-plano", label: "Seguir el plano", effects: { stats: { organizacion: -4, experiencia: 2 } }, outcome: { type: "negative", text: "Era 1,90. Cortaste 1,80 y el listón quedó chico. Mal." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-fotos",
+    chapter: 0,
+    title: "Quieren sacar fotos",
+    description: "Alguien propone sacarse fotos con la cuadrilla y la vivienda en construcción. ¿Qué opinás?",
+    options: [
+      { id: "pedir-permiso", label: "Pedir permiso a la familia primero", effects: { stats: { vinculoTerritorial: 10, comunicacion: 6 }, achievements: ["vinculo-familia"] }, outcome: { type: "positive", text: "La familia dijo que sí y se sumó a la foto. Momento hermoso y respetuoso." } },
+      { id: "sin-familia", label: "Sacar fotos solo del equipo, sin la vivienda", effects: { stats: { comunicacion: 4, trabajoEquipo: 3 } }, outcome: { type: "neutral", text: "Foto grupal sin incluir a la familia ni la vivienda. Respetuoso." } },
+      { id: "sacar-igual", label: "Sacar fotos sin preguntar", effects: { stats: { comunicacion: -5, vinculoTerritorial: -8 } }, outcome: { type: "negative", text: "El JC te frenó: 'Sin permiso no hay fotos'. Bien hecho." } },
+    ],
+    once: true,
+  },
+  {
+    id: "q-mareo-calor",
+    chapter: 0,
+    title: "Te mareaste del calor",
+    description: "El sol de Salta pegó fuerte y sentís que te mareás. ¿Qué hacés?",
+    options: [
+      { id: "avisar-descansar", label: "Avisar al JC y descansar en sombra", effects: { stats: { comunicacion: 6, energia: 15 }, achievements: ["cuidar-energia"] }, outcome: { type: "positive", text: "Descansaste 15 min con agua y sombra. Vuelta al trabajo fresco." } },
+      { id: "bancar", label: "Bancarte y seguir", effects: { stats: { energia: -15, organizacion: -5 } }, outcome: { type: "negative", text: "Te desmayaste 20 minutos después. El JC te hizo parar igual." } },
+      { id: "ir-escuela", label: "Ir a la escuela a reponerte", effects: { stats: { energia: 10, trabajoEquipo: -3 } }, outcome: { type: "neutral", text: "Te fuiste a la escuela, te hidrataste, volviste en 30 min." } },
+    ],
+    once: true,
   },
 ];
