@@ -7,10 +7,6 @@ import { ServiceWorkerRegister } from "@/components/sw-register";
 import { WelcomeModal } from "@/components/welcome-modal";
 import { CustomCursor } from "@/components/custom-cursor";
 import { SectionCheckpoints } from "@/components/section-checkpoints";
-import { QuickAccessWidget } from "@/components/quick-access-widget";
-import { NotesWidget } from "@/components/notes-widget";
-import { HideInReadingMode } from "@/components/hide-in-reading-mode";
-import { ReadingModeBanner } from "@/components/reading-mode-banner";
 import { StickyCredentialCTA } from "@/components/sticky-credential-cta";
 import { Hero } from "@/sections/hero";
 import { WhatYouWillLive } from "@/sections/what-you-will-live";
@@ -55,14 +51,9 @@ export default function Home() {
         <CredentialSection />
       </main>
       <SiteFooter />
-      <ReadingModeBanner />
-      <HideInReadingMode>
-        <FloatingActions />
-        <SectionCheckpoints />
-        <QuickAccessWidget />
-        <NotesWidget />
-        <StickyCredentialCTA />
-      </HideInReadingMode>
+      <FloatingActions />
+      <SectionCheckpoints />
+      <StickyCredentialCTA />
       <WelcomeModal />
       <ServiceWorkerRegister />
     </div>

@@ -39,25 +39,43 @@ export function ShareButtons({ data }: Props) {
     return { front, back: back || front };
   };
 
+  /** Precarga todas las imágenes dentro de un elemento (incluye data URLs). */
+  const preloadImages = async (el: HTMLElement): Promise<void> => {
+    const imgs = el.querySelectorAll("img");
+    await Promise.all(
+      Array.from(imgs).map(
+        (img) =>
+          new Promise<void>((resolve) => {
+            if (img.complete && img.naturalWidth > 0) {
+              resolve();
+            } else {
+              img.onload = () => resolve();
+              img.onerror = () => resolve();
+            }
+          })
+      )
+    );
+  };
+
   /** Captura un elemento. Reposiciona el contenedor padre temporalmente. */
   const capture = async (el: HTMLElement): Promise<string> => {
     const hidden = el.parentElement;
     if (!hidden) throw new Error("No parent");
 
-    // Obtener el color de fondo de la variante para usar como backgroundColor
     const variantStyle = VARIANT_STYLES[data.variant];
     const bgColor = variantStyle.cardBg;
 
     const origCss = hidden.style.cssText;
-    // Mover a posición visible
     hidden.style.cssText = "position:fixed;left:0;top:0;z-index:99999;pointer-events:none;";
 
-    await wait(600);
+    // Precargar todas las imágenes (foto del usuario, logo, fondo) antes de capturar
+    await preloadImages(el);
+    await wait(400);
 
     try {
       const dataUrl = await toPng(el, {
         pixelRatio: 3,
-        cacheBust: true,
+        cacheBust: false,
         width: 340,
         height: 540,
         backgroundColor: bgColor,

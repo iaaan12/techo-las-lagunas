@@ -827,3 +827,37 @@ Verificación:
 - Story: 454KB generado con canvas 1080x1920 ✓
 - Mobile: botones apilados verticalmente sin overflow ✓
 - VLM confirmó: "botones outline tienen fondo visible (azul translúcido/oscuro)"
+
+---
+Task ID: 20
+Agent: Z.ai Code (main, cleanup + photo fix)
+Task: Eliminar widgets innecesarios, unificar menú móvil, fix descarga sin foto.
+
+Eliminaciones:
+- **NotesWidget** (widget de notas personales): eliminado de page.tsx
+- **QuickAccessWidget** (acceso rápido): eliminado de page.tsx
+- **ReadingModeBanner + HideInReadingMode** (modo lectura): eliminados de page.tsx
+- **HighContrastToggle** (alto contraste): eliminado de site-nav.tsx
+- **ReadingModeToggle** (modo lectura): eliminado de site-nav.tsx
+- **GlobalSearch** (buscador desktop): eliminado de site-nav.tsx (era redundante con el menú unificado)
+
+Unificación menú móvil:
+- Reemplacé la hamburguesa (Menu icon) + lupa (Search icon) por un solo botón con icono Search
+- Al abrir el Sheet en móvil, muestra: buscador integrado + lista de navegación completa
+- El buscador filtra las secciones por nombre en tiempo real
+- Más limpio y menos botones en la nav móvil
+
+Nav final (desktop): Logo + "Las Lagunas" | 7 secciones + dropdown "Más" | Checklist badge + Theme toggle
+Nav final (móvil): Logo + Checklist badge + Theme toggle + Search (abre menú con buscador + navegación)
+
+Fix foto en descarga:
+- **Problema**: toPng no esperaba a que las imágenes (especialmente la foto del usuario en base64) se cargaran antes de capturar
+- **Solución**: Añadí función `preloadImages(el)` que busca todos los `<img>` dentro del elemento y espera a que cada uno se cargue completamente (incluyendo data URLs) antes de proceder con la captura
+- También cambié `cacheBust: true` a `cacheBust: false` para evitar que toPng intente recargar las imágenes
+- Verificado: captura con foto generó 592KB correctamente
+
+Verificación:
+- Lint: 0 errores, 0 warnings.
+- agent-browser: nav limpia (solo logo + theme + search en móvil), sin botones eliminados
+- Descarga con foto: 444KB blob descargado correctamente
+- Mobile: nav responsiva, menú unificado funciona
