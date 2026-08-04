@@ -245,3 +245,46 @@ Unresolved issues / next steps:
 - Se podría agregar un mini-juego visual de armado de mochila (drag & drop).
 - El buscador global podría tener historial de búsquedas recientes.
 - Los temas de tarjeta podrían incluir un tema "personalizado" con color picker.
+
+---
+Task ID: 6
+Agent: Z.ai Code (cron webDevReview)
+Task: Fix error 500 (typo HandHand), QA, sección 'Antes de venir', efecto máquina de escribir en hero.
+
+Work Log:
+- Revisé worklog.md previo (rondas 1-5): proyecto con 17 secciones, buscador global, tarjeta personalizable, logros compartibles, community rediseñado.
+- Detecté error 500 en dev.log: la sesión anterior dejó un typo `"hand-heart": HandHand` en dynamic-icon.tsx (debía ser `HandHeart`). La página no cargaba.
+
+Fix crítico:
+- **Typo HandHand → HandHeart**: corregí el nombre del componente en dynamic-icon.tsx. Verificado: la página vuelve a cargar con 200 OK, sin errores de runtime.
+
+Nuevas features (FEAT):
+1. **Sección 'Antes de venir'** (pre-arrival-checklist.tsx): checklist de preparación previa al evento con 10 tareas editables en config, agrupadas por tiempo (2 días antes, 1 día antes, día del evento). Cada tarea tiene icono, título, detalle. Persistencia en localStorage, barra de progreso con %, mensaje de celebración al completar todo, botón reiniciar. Tareas incluyen: dormir bien el jueves, cargar tarjeta SAETA, revisar pronóstico, confirmar con JC, comunicar condiciones médicas, avisar alimentación especial, preparar mochila, guardar contactos, cargar celular/powerbank, desayunar. Agregué `PreArrivalTask` interface y `preArrival: PreArrivalTask[]` al config.
+2. **Efecto máquina de escribir en hero** (use-typewriter.ts + hero.tsx): la frase emocional "No venimos a ayudar. Venimos a construir a la par." se escribe carácter por carácter con cursor parpadeante. Hook `useTypewriter(text, speed, startDelay)` con respeta `prefers-reduced-motion` (muestra todo de una si está activado). Velocidad 35ms/carácter, delay inicial 1200ms.
+
+Arquitectura:
+- Nuevo interface en config: `PreArrivalTask` (id, task, detail, icon, daysBefore).
+- Nuevos datos en config: `preArrival` (10 tareas).
+- Nuevo hook: `src/hooks/use-typewriter.ts`.
+- Nueva sección: `src/sections/pre-arrival-checklist.tsx`.
+- DynamicIcon ampliado: CreditCard, CloudSun, BatteryCharging, Phone.
+- page.tsx: ahora 18 secciones (PreArrivalChecklist después de SmartPackingChecklist).
+- nav-items.ts: 18 items (agregué "Antes de venir").
+- global-search.tsx: agregué icono Clock para "antes-de-venir".
+
+Verificación:
+- Lint: 0 errores, 0 warnings.
+- Dev server: sin errores de runtime ni console errors (error 500 corregido).
+- agent-browser: página carga con 200 OK; sección "Antes de venir" muestra 10 tareas agrupadas por tiempo; toggle de tareas funciona (1 checked al hacer clic); efecto máquina de escribir visible en hero; mobile responsive (390px) confirmado.
+- VLM confirmó: "frase completa 'No venimos a ayudar. Venimos a construir a la par.'"; "tareas agrupadas por 2 DÍAS ANTES, 1 DÍA ANTES con checkboxes"; "mobile responsivo sin overflow".
+
+Stage Summary:
+- Ronda 6 completada: 1 fix crítico (error 500) + 2 nuevas features (sección Antes de venir + efecto máquina de escribir).
+- Proyecto ahora tiene 18 secciones con checklist de preparación previa al evento y hero más dinámico.
+- El voluntariado puede ahora preparar todo lo que necesita hacer antes de salir de casa, no solo qué empacar.
+
+Unresolved issues / next steps:
+- Reemplazar placeholders de datos logísticos con datos reales.
+- Se podría agregar un mini-juego visual de armado de mochila (drag & drop).
+- Se podría agregar un sistema de notas personales por sección.
+- El buscador global podría tener historial de búsquedas recientes.

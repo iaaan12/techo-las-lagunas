@@ -12,6 +12,7 @@ import { Hero } from "@/sections/hero";
 import { WhatYouWillLive } from "@/sections/what-you-will-live";
 import { WeekendTimeline } from "@/sections/weekend-timeline";
 import { SmartPackingChecklist } from "@/sections/smart-packing-checklist";
+import { PreArrivalChecklist } from "@/sections/pre-arrival-checklist";
 import { WhatNotToBring } from "@/sections/what-not-to-bring";
 import { SafetyRules } from "@/sections/safety-rules";
 import { SelfCare } from "@/sections/self-care";
@@ -36,6 +37,7 @@ export default function Home() {
         <WhatYouWillLive />
         <WeekendTimeline />
         <SmartPackingChecklist />
+        <PreArrivalChecklist />
         <WhatNotToBring />
         <SafetyRules />
         <SelfCare />

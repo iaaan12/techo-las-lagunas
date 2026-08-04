@@ -4,7 +4,7 @@ import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Search, X, CornerDownLeft, Hash, FileText, HelpCircle, BookMarked,
-  Shield, Hammer, Heart, MapPin, Users, ArrowRight,
+  Shield, Hammer, Heart, MapPin, Users, ArrowRight, Clock,
 } from "lucide-react";
 import { constructionConfig } from "@/data/constructionConfig";
 import { NAV_ITEMS } from "@/data/nav-items";
@@ -30,6 +30,7 @@ function buildIndex(): SearchEntry[] {
       "que-vas-a-vivir": <Users className="h-4 w-4" />,
       "fin-de-semana": <Hammer className="h-4 w-4" />,
       checklist: <FileText className="h-4 w-4" />,
+      "antes-de-venir": <Clock className="h-4 w-4" />,
       "no-llevar": <X className="h-4 w-4" />,
       seguridad: <Shield className="h-4 w-4" />,
       cuidado: <Heart className="h-4 w-4" />,

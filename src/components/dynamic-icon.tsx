@@ -27,7 +27,7 @@ const ICONS: Record<string, React.ComponentType<LucideProps>> = {
   "shield-off": ShieldOff, "log-out": LogOut, sparkles: Sparkles, map: Map,
   siren: Siren, camera: Camera, "help-circle": HelpCircle, "user-x": UserX,
   "message-circle-x": MessageCircleX, pause: Pause, "heart-pulse": HeartPulse,
-  "hand-heart": HandHand, "refresh-cw": RefreshCw, activity: Activity,
+  "hand-heart": HandHeart, "refresh-cw": RefreshCw, activity: Activity,
   "paint-roller": PaintRoller, backpack: Backpack, "shield-check": ShieldCheck,
   clapperboard: Clapperboard, trophy: Trophy, award: Award,
   "credit-card": CreditCard, "cloud-sun": CloudSun,

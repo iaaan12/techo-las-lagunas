@@ -6,6 +6,7 @@ import { ChevronDown, PackageCheck, Hammer, MapPin, CalendarDays } from "lucide-
 import { Button } from "@/components/ui/button";
 import { useCountdown } from "@/hooks/use-countdown";
 import { useVibrate } from "@/hooks/use-vibrate";
+import { useTypewriter } from "@/hooks/use-typewriter";
 import { HeroStats } from "@/components/hero-stats";
 import { constructionConfig } from "@/data/constructionConfig";
 
@@ -27,6 +28,7 @@ export function Hero() {
   const { construction } = constructionConfig;
   const time = useCountdown(construction.countdownTarget);
   const vibrate = useVibrate();
+  const typewriterText = useTypewriter(construction.heroPhrase, 35, 1200);
   const sectionRef = React.useRef<HTMLElement>(null);
 
   // Parallax sutil al hacer scroll dentro del hero
@@ -154,14 +156,22 @@ export function Hero() {
           >
             {construction.slogan}
           </motion.p>
-          <motion.p
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.7 }}
-            className="mt-2 text-sm italic text-accent/90 sm:text-base"
+            className="mt-2 flex items-center gap-1 text-sm italic text-accent/90 sm:text-base"
           >
-            {construction.heroPhrase}
-          </motion.p>
+            <span>{typewriterText.displayed}</span>
+            {!typewriterText.done && typewriterText.started && (
+              <motion.span
+                animate={{ opacity: [1, 0] }}
+                transition={{ duration: 0.6, repeat: Infinity }}
+                className="inline-block h-4 w-0.5 bg-accent"
+                aria-hidden="true"
+              />
+            )}
+          </motion.div>
 
           {/* Cuenta regresiva */}
           <motion.div
