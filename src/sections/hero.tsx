@@ -1,0 +1,204 @@
+"use client";
+
+import * as React from "react";
+import { motion } from "framer-motion";
+import { ChevronDown, PackageCheck, Hammer, MapPin, CalendarDays } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useCountdown } from "@/hooks/use-countdown";
+import { useVibrate } from "@/hooks/use-vibrate";
+import { constructionConfig } from "@/data/constructionConfig";
+
+function CountdownUnit({ value, label }: { value: number; label: string }) {
+  const padded = String(value).padStart(2, "0");
+  return (
+    <div className="flex flex-col items-center">
+      <div className="grid h-16 w-16 place-items-center rounded-xl bg-primary font-display text-3xl tabular-nums text-primary-foreground shadow-editorial-yellow sm:h-20 sm:w-20 sm:text-4xl">
+        {padded}
+      </div>
+      <span className="mt-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground sm:text-xs">
+        {label}
+      </span>
+    </div>
+  );
+}
+
+export function Hero() {
+  const { construction } = constructionConfig;
+  const time = useCountdown(construction.countdownTarget);
+  const vibrate = useVibrate();
+
+  const scrollToChecklist = () => {
+    vibrate(15);
+    document.getElementById("checklist")?.scrollIntoView({ behavior: "smooth" });
+  };
+  const scrollToStart = () => {
+    vibrate(15);
+    document.getElementById("que-vas-a-vivir")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <section
+      id="inicio"
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-blueprint pt-24 pb-16 text-white"
+    >
+      {/* Formas editoriales de fondo */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <motion.div
+          className="absolute -right-20 -top-10 h-72 w-72 rounded-full bg-accent/30 blur-2xl"
+          animate={{ y: [0, -20, 0], x: [0, 10, 0] }}
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div
+          className="absolute -left-16 bottom-10 h-64 w-64 rounded-full bg-celeste/20 blur-2xl"
+          style={{ backgroundColor: "oklch(0.72 0.13 220 / 0.25)" }}
+          animate={{ y: [0, 18, 0], x: [0, -8, 0] }}
+          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+        />
+        {/* Cinta diagonal */}
+        <div
+          className="tape-stripe absolute -left-10 top-1/3 h-6 w-[140%] -rotate-6 opacity-80 sm:h-8"
+          aria-hidden="true"
+        />
+        {/* Números grandes de fondo */}
+        <div className="absolute right-4 top-1/2 -translate-y-1/2 font-display text-[28vw] leading-none text-white/5 sm:text-[18vw]">
+          {construction.housingCount}
+        </div>
+      </div>
+
+      <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div className="max-w-4xl">
+          {/* Etiqueta superior */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mb-5 flex flex-wrap items-center gap-2"
+          >
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-black">
+              <MapPin className="h-3.5 w-3.5" />
+              {construction.barrioName} · {construction.sede}
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm">
+              <CalendarDays className="h-3.5 w-3.5" />
+              {construction.subtitle}
+            </span>
+          </motion.div>
+
+          {/* Título principal */}
+          <h1 className="font-display text-[15vw] uppercase leading-[0.85] tracking-tight sm:text-7xl md:text-8xl lg:text-9xl">
+            <motion.span
+              className="block"
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              Construcción
+            </motion.span>
+            <motion.span
+              className="block text-accent"
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.25 }}
+            >
+              Colectiva
+            </motion.span>
+            <motion.span
+              className="block text-[10vw] sm:text-5xl md:text-6xl lg:text-7xl"
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
+              Las Lagunas
+            </motion.span>
+          </h1>
+
+          {/* Frase emocional */}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+            className="mt-6 max-w-xl text-lg font-medium text-white/90 sm:text-xl"
+          >
+            {construction.slogan}
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.7 }}
+            className="mt-2 text-sm italic text-accent/90 sm:text-base"
+          >
+            {construction.heroPhrase}
+          </motion.p>
+
+          {/* Cuenta regresiva */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.85 }}
+            className="mt-8"
+          >
+            <p className="mb-3 text-xs font-bold uppercase tracking-widest text-white/70">
+              {time.isOver ? "¡Estamos construyendo!" : "Falta para la construcción"}
+            </p>
+            <div className="flex items-center gap-3 sm:gap-4">
+              <CountdownUnit value={time.days} label="Días" />
+              <span className="font-display text-3xl text-accent sm:text-4xl">:</span>
+              <CountdownUnit value={time.hours} label="Horas" />
+              <span className="font-display text-3xl text-accent sm:text-4xl">:</span>
+              <CountdownUnit value={time.minutes} label="Min" />
+              <span className="font-display text-3xl text-accent sm:text-4xl">:</span>
+              <CountdownUnit value={time.seconds} label="Seg" />
+            </div>
+          </motion.div>
+
+          {/* Botones */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1 }}
+            className="mt-8 flex flex-col gap-3 sm:flex-row"
+          >
+            <Button
+              size="lg"
+              onClick={scrollToStart}
+              className="group h-12 rounded-xl bg-accent px-6 text-base font-bold text-black hover:bg-accent/90"
+            >
+              <Hammer className="mr-2 h-5 w-5 transition-transform group-hover:rotate-12" />
+              Prepararme para la construcción
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              onClick={scrollToChecklist}
+              className="h-12 rounded-xl border-2 border-white/40 bg-white/5 px-6 text-base font-bold text-white backdrop-blur-sm hover:bg-white/15"
+            >
+              <PackageCheck className="mr-2 h-5 w-5" />
+              Ver qué tengo que llevar
+            </Button>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Indicador de scroll */}
+      <motion.button
+        onClick={() =>
+          document.getElementById("que-vas-a-vivir")?.scrollIntoView({ behavior: "smooth" })
+        }
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.4 }}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/70 hover:text-white"
+        aria-label="Bajar a la siguiente sección"
+      >
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          className="flex flex-col items-center gap-1"
+        >
+          <span className="text-[10px] font-bold uppercase tracking-widest">Scroll</span>
+          <ChevronDown className="h-5 w-5" />
+        </motion.div>
+      </motion.button>
+    </section>
+  );
+}

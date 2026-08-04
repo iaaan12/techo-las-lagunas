@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="96" fill="#1B3A8C"/>
+  <rect x="0" y="0" width="512" height="512" rx="96" fill="none" stroke="#F5B800" stroke-width="8"/>
+  <!-- Martillo -->
+  <g transform="translate(256 256) rotate(-20)">
+    <rect x="-18" y="-110" width="36" height="80" rx="6" fill="#F5B800"/>
+    <rect x="-30" y="-120" width="60" height="24" rx="4" fill="#F5B800"/>
+    <rect x="-8" y="-30" width="16" height="140" rx="8" fill="#fff"/>
+  </g>
+  <!-- Casa -->
+  <g transform="translate(256 380)">
+    <path d="M-50 0 L0 -45 L50 0 L50 40 L-50 40 Z" fill="#0EA5E9" opacity="0.9"/>
+    <rect x="-12" y="10" width="24" height="30" fill="#1B3A8C"/>
+  </g>
+  <text x="256" y="100" font-family="Arial, sans-serif" font-size="56" font-weight="900" fill="#F5B800" text-anchor="middle" letter-spacing="2">TECHO</text>
+</svg>

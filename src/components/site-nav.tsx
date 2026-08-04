@@ -1,0 +1,170 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { Menu, X, Hammer, Moon, Sun } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { useScrollProgress, useActiveSection } from "@/hooks/use-scroll-progress";
+import { useTheme } from "next-themes";
+import { cn } from "@/lib/utils";
+
+export const NAV_ITEMS = [
+  { id: "inicio", label: "Inicio" },
+  { id: "que-vas-a-vivir", label: "Qué vas a vivir" },
+  { id: "fin-de-semana", label: "Fin de semana" },
+  { id: "checklist", label: "Qué llevar" },
+  { id: "seguridad", label: "Seguridad" },
+  { id: "cuidado", label: "Cuidate" },
+  { id: "familias", label: "Familias" },
+  { id: "convivencia", label: "Convivencia" },
+  { id: "barrio", label: "Barrio" },
+  { id: "acudir", label: "A quién acudir" },
+  { id: "faq", label: "FAQ" },
+  { id: "simulador", label: "Simulador" },
+  { id: "compromiso", label: "Compromiso" },
+];
+
+const NAV_IDS = NAV_ITEMS.map((n) => n.id);
+
+function ThemeToggle() {
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
+  if (!mounted) return <div className="h-9 w-9" />;
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      aria-label={theme === "dark" ? "Activar modo claro" : "Activar modo oscuro"}
+      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      className="h-9 w-9"
+    >
+      {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+    </Button>
+  );
+}
+
+export function SiteNav() {
+  const progress = useScrollProgress();
+  const [scrolled, setScrolled] = React.useState(false);
+  const [open, setOpen] = React.useState(false);
+  const active = useActiveSection(NAV_IDS);
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <>
+      {/* Barra de progreso de lectura */}
+      <div
+        className="fixed inset-x-0 top-0 z-[60] h-1 bg-transparent"
+        aria-hidden="true"
+      >
+        <div
+          className="h-full bg-accent transition-[width] duration-150 ease-out"
+          style={{ width: `${progress}%` }}
+        />
+      </div>
+
+      {/* Nav fija */}
+      <header
+        className={cn(
+          "fixed inset-x-0 top-1 z-50 transition-all duration-300",
+          scrolled ? "top-1" : "top-1"
+        )}
+      >
+        <div className="mx-auto max-w-7xl px-3 sm:px-4">
+          <div
+            className={cn(
+              "flex items-center justify-between gap-2 rounded-2xl border px-3 py-2 transition-all duration-300",
+              scrolled
+                ? "border-border bg-background/85 shadow-lg backdrop-blur-md"
+                : "border-transparent bg-transparent"
+            )}
+          >
+            <Link
+              href="#inicio"
+              className="flex items-center gap-2 font-display text-lg uppercase tracking-tight text-foreground"
+            >
+              <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
+                <Hammer className="h-4 w-4" />
+              </span>
+              <span className="hidden sm:inline">Las Lagunas</span>
+            </Link>
+
+            {/* Nav desktop — scroll horizontal */}
+            <nav className="hidden flex-1 items-center gap-1 overflow-x-auto scroll-area-techo lg:flex">
+              {NAV_ITEMS.slice(1, 9).map((item) => (
+                <Link
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={cn(
+                    "whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
+                    active === item.id
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-1">
+              <ThemeToggle />
+              {/* Menú móvil */}
+              <Sheet open={open} onOpenChange={setOpen}>
+                <SheetTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="lg:hidden"
+                    aria-label="Abrir menú de navegación"
+                  >
+                    <Menu className="h-5 w-5" />
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="right" className="w-[300px] sm:w-[340px]">
+                  <SheetHeader>
+                    <SheetTitle className="text-left font-display text-2xl uppercase">
+                      Navegación
+                    </SheetTitle>
+                  </SheetHeader>
+                  <nav className="mt-4 flex flex-col gap-1">
+                    {NAV_ITEMS.map((item) => (
+                      <Link
+                        key={item.id}
+                        href={`#${item.id}`}
+                        onClick={() => setOpen(false)}
+                        className={cn(
+                          "flex items-center gap-3 rounded-xl px-4 py-3 text-base font-medium transition-colors",
+                          active === item.id
+                            ? "bg-primary text-primary-foreground"
+                            : "text-foreground hover:bg-muted"
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            "h-2 w-2 rounded-full",
+                            active === item.id ? "bg-accent" : "bg-muted-foreground/40"
+                          )}
+                        />
+                        {item.label}
+                      </Link>
+                    ))}
+                  </nav>
+                </SheetContent>
+              </Sheet>
+            </div>
+          </div>
+        </div>
+      </header>
+    </>
+  );
+}
