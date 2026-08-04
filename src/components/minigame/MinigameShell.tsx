@@ -114,23 +114,23 @@ export function MinigameShell({ className }: MinigameShellProps) {
         <div className="flex items-center justify-between gap-2">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-[#8B8F98] transition-colors hover:bg-accent hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             aria-label="Volver a la guía"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
             Volver a la guía
           </Link>
           {hasSavedSession && view === "selection" && (
-            <span className="rounded-full border border-border bg-muted/50 px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+            <span className="rounded-full border border-[#2C2F36] bg-[#16181D] px-2 py-0.5 text-[10px] font-medium text-[#8B8F98]">
               Hay partida guardada
             </span>
           )}
         </div>
         <div className="flex flex-col gap-1">
-          <h1 className="font-display text-3xl leading-none text-foreground sm:text-4xl">
+          <h1 className="font-display text-3xl leading-none text-white sm:text-4xl">
             Construí tu historia
           </h1>
-          <p className="text-sm leading-relaxed text-muted-foreground">
+          <p className="text-sm leading-relaxed text-[#8B8F98]">
             Una experiencia interactiva para imaginar tu recorrido como
             voluntarix en la Construcción Colectiva Las Lagunas.
           </p>
@@ -139,15 +139,15 @@ export function MinigameShell({ className }: MinigameShellProps) {
 
       {/* ===== Disclaimer ===== */}
       <aside
-        className="flex items-start gap-2 rounded-lg border border-border bg-muted/40 p-3"
+        className="flex items-start gap-2 rounded-lg border border-[#2C2F36] bg-[#16181D] p-3"
         role="note"
         aria-label="Aclaración sobre la experiencia"
       >
         <Info
-          className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+          className="mt-0.5 size-4 shrink-0 text-[#8B8F98]"
           aria-hidden="true"
         />
-        <p className="text-xs leading-relaxed text-muted-foreground">
+        <p className="text-xs leading-relaxed text-[#8B8F98]">
           Esta es una experiencia ficticia creada para entretener. Las
           actividades, decisiones y roles reales se desarrollan con
           acompañamiento y formación de cada sede.
@@ -187,12 +187,12 @@ export function MinigameShell({ className }: MinigameShellProps) {
 
               {/* Saved session actions */}
               {hasSavedSession && (
-                <div className="flex flex-col gap-2 rounded-xl border border-dashed border-primary/30 bg-primary/5 p-3">
+                <div className="flex flex-col gap-2 rounded-xl border border-dashed border-[#FF8C00]/30 bg-[#FF8C00]/5 p-3">
                   <div className="flex flex-col gap-0.5">
-                    <span className="text-sm font-semibold text-foreground">
+                    <span className="text-sm font-semibold text-white">
                       Tenés una partida guardada
                     </span>
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-xs text-[#8B8F98]">
                       Modo: {savedModeLabel}. Podés continuar donde la dejaste
                       o empezar de cero.
                     </span>
@@ -265,7 +265,7 @@ export function MinigameShell({ className }: MinigameShellProps) {
             aria-live="polite"
             role="status"
           >
-            <div className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground shadow-md">
+            <div className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-[#2C2F36] bg-[#16181D] px-3 py-1.5 text-xs font-medium text-white shadow-md">
               <Save
                 className="size-3.5 text-emerald-600 dark:text-emerald-400"
                 aria-hidden="true"
@@ -300,22 +300,22 @@ function ModeCard({ icon, title, description, cta, onClick }: ModeCardProps) {
       whileHover={prefersReducedMotion ? undefined : { scale: 1.01 }}
       whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
       className={cn(
-        "group flex min-h-[120px] flex-col items-start gap-2 rounded-xl border border-border bg-card p-4 text-left shadow-sm transition-colors",
-        "hover:border-primary hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+        "group flex min-h-[120px] flex-col items-start gap-2 rounded-xl border border-[#2C2F36] bg-[#16181D] p-4 text-left shadow-sm transition-colors",
+        "hover:border-primary hover:bg-[#FF8C00]/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
       )}
     >
-      <div className="flex size-10 items-center justify-center rounded-md border border-border bg-muted text-primary group-hover:border-primary/50 group-hover:bg-primary/10">
+      <div className="flex size-10 items-center justify-center rounded-md border border-[#2C2F36] bg-[#1E2026] text-[#FF8C00] group-hover:border-primary/50 group-hover:bg-[#FF8C00]/10">
         {icon}
       </div>
       <div className="flex flex-col gap-0.5">
-        <span className="font-display text-lg leading-tight text-foreground">
+        <span className="font-display text-lg leading-tight text-white">
           {title}
         </span>
-        <span className="text-xs leading-snug text-muted-foreground">
+        <span className="text-xs leading-snug text-[#8B8F98]">
           {description}
         </span>
       </div>
-      <span className="mt-auto inline-flex items-center gap-1 text-xs font-semibold text-primary">
+      <span className="mt-auto inline-flex items-center gap-1 text-xs font-semibold text-[#FF8C00]">
         {cta}
         <ArrowLeft className="size-3 rotate-180" aria-hidden="true" />
       </span>

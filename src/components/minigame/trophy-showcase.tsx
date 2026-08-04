@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Crown, Medal, Award, Zap, Scale, BatteryFull, Trophy, Star, Flame, ShieldCheck, Footprints } from "lucide-react";
 import type { Trophy as TrophyType, TrophyCategory } from "@/types/minigame-competitive";
 import { cn } from "@/lib/utils";
@@ -37,7 +37,6 @@ interface Props {
 export function TrophyShowcase({ trophies, unlockedIds }: Props) {
   const [filter, setFilter] = React.useState<TrophyCategory | "all">("all");
   const unlockedSet = new Set(unlockedIds);
-
   const filtered = filter === "all" ? trophies : trophies.filter((t) => t.category === filter);
   const categories: (TrophyCategory | "all")[] = ["all", "score", "speed", "balance", "mastery", "social", "special"];
 
@@ -52,8 +51,8 @@ export function TrophyShowcase({ trophies, unlockedIds }: Props) {
             className={cn(
               "rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide transition-colors",
               filter === cat
-                ? "bg-primary text-primary-foreground"
-                : "bg-muted text-muted-foreground hover:bg-muted/70"
+                ? "bg-[#FF8C00] text-black"
+                : "bg-[#16181D] text-[#8B8F98] hover:text-white"
             )}
           >
             {cat === "all" ? "Todos" : CATEGORY_LABELS[cat]}
@@ -62,7 +61,7 @@ export function TrophyShowcase({ trophies, unlockedIds }: Props) {
       </div>
 
       {/* Grid de trofeos */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
         {filtered.map((trophy, i) => {
           const isUnlocked = unlockedSet.has(trophy.id);
           const Icon = ICONS[trophy.icon] ?? Trophy;
@@ -71,48 +70,35 @@ export function TrophyShowcase({ trophies, unlockedIds }: Props) {
               key={trophy.id}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: i * 0.05 }}
+              transition={{ delay: i * 0.04 }}
               className={cn(
-                "relative flex flex-col items-center rounded-2xl border-2 p-4 text-center transition-all",
-                isUnlocked ? "border-border bg-card shadow-md" : "border-dashed border-border/50 bg-muted/20 opacity-60"
+                "relative flex flex-col items-center rounded-xl border p-3 text-center transition-all",
+                isUnlocked ? "border-[#2C2F36] bg-[#1E2026]" : "border-dashed border-[#2C2F36] bg-[#16181D] opacity-50"
               )}
             >
-              {/* Icono del trofeo */}
               <div
-                className={cn(
-                  "mb-2 grid h-12 w-12 place-items-center rounded-xl",
-                  isUnlocked ? "shadow-lg" : "grayscale"
-                )}
+                className={cn("mb-2 grid h-10 w-10 place-items-center rounded-lg", isUnlocked ? "shadow-lg" : "grayscale")}
                 style={{
-                  backgroundColor: isUnlocked ? trophy.color + "20" : "rgba(0,0,0,0.1)",
-                  color: isUnlocked ? trophy.color : undefined,
+                  backgroundColor: isUnlocked ? trophy.color + "20" : "#2C2F36",
+                  color: isUnlocked ? trophy.color : "#8B8F98",
                 }}
               >
-                <Icon className="h-6 w-6" />
+                <Icon className="h-5 w-5" />
               </div>
-
-              {/* Nombre */}
-              <p className={cn(
-                "text-xs font-bold uppercase leading-tight",
-                isUnlocked ? "text-foreground" : "text-muted-foreground"
-              )}>
+              <p className={cn("text-[11px] font-bold uppercase leading-tight", isUnlocked ? "text-white" : "text-[#8B8F98]")}>
                 {trophy.name}
               </p>
-
-              {/* Descripción */}
-              <p className="mt-1 text-[10px] leading-tight text-muted-foreground">
+              <p className="mt-0.5 text-[9px] leading-tight text-[#8B8F98]">
                 {isUnlocked ? trophy.description : trophy.condition}
               </p>
-
-              {/* Badge de desbloqueo */}
               {isUnlocked && (
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  transition={{ delay: i * 0.05 + 0.3, type: "spring" }}
-                  className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-green-500 text-white shadow-md"
+                  transition={{ delay: i * 0.04 + 0.2, type: "spring" }}
+                  className="absolute -right-1 -top-1 grid h-4 w-4 place-items-center rounded-full bg-[#00C853] text-white"
                 >
-                  <svg viewBox="0 0 24 24" className="h-3 w-3 fill-current">
+                  <svg viewBox="0 0 24 24" className="h-2.5 w-2.5 fill-current">
                     <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
                   </svg>
                 </motion.div>
@@ -122,9 +108,8 @@ export function TrophyShowcase({ trophies, unlockedIds }: Props) {
         })}
       </div>
 
-      {/* Contador */}
-      <p className="mt-4 text-center text-sm text-muted-foreground">
-        <span className="font-bold text-foreground">{unlockedIds.length}</span>
+      <p className="mt-4 text-center text-sm text-[#8B8F98]">
+        <span className="font-bold text-[#FF8C00]">{unlockedIds.length}</span>
         {" / "}
         {trophies.length} trofeos desbloqueados
       </p>

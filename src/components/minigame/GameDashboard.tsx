@@ -110,8 +110,28 @@ export function GameDashboard({
     }
   }, [currentOutcome]);
 
-  /* ---------- Handlers ---------- */
+  /* ---------- Derived state ---------- */
   const currentEventId = session?.currentEventId ?? null;
+
+  const isFinalOutcome = React.useMemo(() => {
+    if (!session || !currentOutcome) return false;
+    // Quick mode: check if we've played all quick events
+    if (session.mode === "quick") {
+      const quickPlayed = session.player.history.length;
+      return quickPlayed >= QUICK_EVENTS.length;
+    }
+    // Career mode: check available events + chapter advancement
+    const available = getAvailableEvents(session, ALL_EVENTS);
+    if (available.length > 0) return false;
+    if (session.player.chapter < 4) {
+      const advanced = advanceChapter(session);
+      const advancedAvailable = getAvailableEvents(advanced, ALL_EVENTS);
+      if (advancedAvailable.length > 0) return false;
+    }
+    return true;
+  }, [session, currentOutcome]);
+
+  /* ---------- Handlers ---------- */
   const handleChoose = React.useCallback(
     (option: EventOption) => {
       if (!currentEventId) return;
@@ -122,6 +142,11 @@ export function GameDashboard({
   );
 
   const handleContinue = React.useCallback(() => {
+    // Si es el outcome final, ir directo a resultados
+    if (isFinalOutcome) {
+      onGameComplete();
+      return;
+    }
     setAdvancing(true);
     nextEvent();
     // Zustand set() is synchronous, so we can read state right after.
@@ -130,21 +155,7 @@ export function GameDashboard({
       // No more events: game complete.
       onGameComplete();
     }
-  }, [nextEvent, onGameComplete]);
-
-  /* ---------- Derived state ---------- */
-  const isFinalOutcome = React.useMemo(() => {
-    if (!session || !currentOutcome) return false;
-    const available = getAvailableEvents(session, ALL_EVENTS);
-    if (available.length > 0) return false;
-    // Career mode: check if chapter can advance.
-    if (session.mode === "career" && session.player.chapter < 4) {
-      const advanced = advanceChapter(session);
-      const advancedAvailable = getAvailableEvents(advanced, ALL_EVENTS);
-      if (advancedAvailable.length > 0) return false;
-    }
-    return true;
-  }, [session, currentOutcome]);
+  }, [nextEvent, onGameComplete, isFinalOutcome]);
 
   const currentRole = React.useMemo(() => {
     if (!session) return null;
