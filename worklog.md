@@ -651,3 +651,49 @@ Stage Summary:
 - Todas las correcciones aplicadas: logo oficial, JT unificado, video en color, vivienda sin superposición, tarjeta credential pass premium.
 - La tarjeta de compromiso ahora replica la estética de la referencia: gradiente, inclinación, stack effect, metadata, highlight especular.
 - Proyecto listo para producción.
+
+---
+Task ID: 15
+Agent: Z.ai Code (main, user request)
+Task: Rediseño completo de la credencial de compromiso — experiencia premium tipo credential pass con mockup 3D, lanyard, editor completo, variantes, exportación y sharing.
+
+Work Log:
+- Instalé dependencias: three, @react-three/fiber, @react-three/drei, react-easy-crop, qrcode.react.
+- Creé arquitectura modular en src/sections/credential/:
+  - types.ts: tipos (CredentialData, CredentialRole, CredentialVariant, CredentialSide), roles, variant labels, DEFAULT_DATA, STORAGE_KEY.
+  - variants.ts: VARIANT_STYLES con 3 variantes (obra/editorial/territorio), cada una con colores bg, accent, border, header, footer, etc.
+  - credential-front.tsx: frente de la credencial con logo TECHO, "Construcción Colectiva", barrio, sede, fechas, nombre, rol, código CCAGO26, QR, foto/iniciales, progreso del checklist, frase opcional, empresa/cuadrilla/pronombres opcionales.
+  - credential-back.tsx: dorso con 6 normas principales numeradas, contacto JT (Mili e Ian con teléfonos), frase "Construimos junto a las familias.", QR, footer TECHO.
+  - credential-mockup-3d.tsx: mockup con cinta textil (SVG), gancho metálico (gradient SVG), argolla, tarjeta flotante con:
+    - Animación de entrada: aparece desde abajo, gira 180°, se ilumina, se detiene.
+    - Oscilación natural (pendulum swing) con Framer Motion (4s loop).
+    - Tilt reactivo al mouse (rotateX/rotateY con spring damping).
+    - Flip frente/dorso al hacer clic (rotateY 180° con backface-visibility).
+    - Reflejo especular sutil + borde brillante + glow detrás.
+  - photo-cropper.tsx: subida de foto con react-easy-crop (crop, zoom, rotation), conversión a blanco y negro automática, eliminación de foto.
+  - role-selector.tsx: dropdown con los 8 roles (Voluntarix, Jefx de Cuadrilla, Monitorx, Jefx de Escuela, Logística, Intendencia, Jefatura de Trabajo, Implementadorx). No permite roles personalizados.
+  - credential-editor.tsx: formulario con Nombre, Apellido, Rol, Empresa (opcional), Cuadrilla (opcional), Pronombres (opcional), Foto (opcional), Frase corta (opcional), selector de variante (Obra/Editorial/Territorio). Todo se actualiza instantáneamente.
+  - share-buttons.tsx: exportación PNG (frente 340x540, completa 720x540, historia Instagram 1080x1920), compartir por WhatsApp (Web Share API con fallback), copiar imagen al portapapeles, Web Share API. Nota de privacidad: "Tus datos nunca salen de este dispositivo."
+  - credential-section.tsx: orquestador con animación de entrada ("Ya estás listx para construir" → "Ahora generá tu credencial"), grid preview+editor, toggle del editor, persistencia en localStorage, sincronización con progreso del checklist.
+
+Features implementadas:
+- **3 variantes de estilo**: OBRA (amarillo, industrial), EDITORIAL (minimalista, blanco/azul), TERRITORIO (collage, celeste/amarillo).
+- **Mockup hiperrealista**: lanyard textil + gancho metálico con gradient + argolla + tarjeta frontal + tarjeta trasera visible en flip.
+- **Animaciones premium**: entrada cinematográfica, oscilación natural, tilt 3D al mouse, flip suave, reflejos especulares, glow dinámico.
+- **Foto**: upload, recorte (react-easy-crop), zoom, rotación, conversión a B&N automática, iniciales si no hay foto.
+- **QR**: código QR configurable en frente y dorso (qrcode.react).
+- **Exportación**: PNG alta resolución frente, frente+dorso, historia Instagram (1080x1920). Renderiza solo la credencial (no la interfaz).
+- **Sharing**: WhatsApp (Web Share API con fallback a wa.me), copiar imagen, Web Share API nativo.
+- **Persistencia**: nombre, apellido, rol, empresa, cuadrilla, pronombres, foto, frase, variante — todo en localStorage.
+- **Privacidad**: nota "Tus datos nunca salen de este dispositivo." — sin backend, todo client-side.
+
+Verificación:
+- Lint: 0 errores, 0 warnings.
+- Dev server: sin errores de runtime.
+- agent-browser: sección carga con animación de entrada; credencial con lanyard+gancho metálico visible e inclinada; editor con todos los campos (Nombre, Apellido, Rol, Empresa, Cuadrilla, Pronombres, Foto, Frase, Variante); nombre se actualiza en tiempo real en la credencial; flip frente/dorso funciona; mobile responsive (390px) confirmado.
+- VLM confirmó: "cinta o cordón amarillo con gancho metálico, credencial inclinada y flotando"; "formulario con Nombre, Apellido, Rol, Empresa, Cuadrilla, Pronombres"; "dorso con normas principales y contacto JT".
+
+Stage Summary:
+- Rediseño completo de la credencial de compromiso como experiencia premium tipo credential pass.
+- Reemplazó la antigua CommitmentCard por CredentialSection con arquitectura modular.
+- La credencial es totalmente personalizable, exportable y compartible, con 3 variantes de estilo y mockup 3D con lanyard.

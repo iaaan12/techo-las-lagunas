@@ -27,7 +27,7 @@ import { KnowTheBarrio } from "@/sections/know-the-barrio";
 import { EmergencyContacts } from "@/sections/emergency-contacts";
 import { SituationSimulator } from "@/sections/situation-simulator";
 import { AchievementsGallery } from "@/sections/achievements-gallery";
-import { CommitmentCard } from "@/sections/commitment-card";
+import { CredentialSection } from "@/sections/credential/credential-section";
 
 export default function Home() {
   return (
@@ -51,7 +51,7 @@ export default function Home() {
         <EmergencyContacts />
         <SituationSimulator />
         <AchievementsGallery />
-        <CommitmentCard />
+        <CredentialSection />
       </main>
       <SiteFooter />
       <ReadingModeBanner />
