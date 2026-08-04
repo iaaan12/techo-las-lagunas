@@ -56,6 +56,8 @@ export interface PackingItem {
   id: string;
   label: string;
   hint?: string;
+  /** Marca como obligatorio para destacar visualmente */
+  required?: boolean;
 }
 
 export interface PackingCategory {
@@ -220,7 +222,7 @@ export const constructionConfig: ConstructionConfig = {
     ],
     /** 14 de agosto de 2026, 08:00 hs Argentina (America/Buenos_Aires) */
     countdownTarget: "2026-08-14T08:00:00-03:00",
-    heroImage: "/images/hero-construccion.svg",
+    heroImage: "/images/hero-construccion.png",
     heroPhrase: "No venimos a ayudar. Venimos a construir a la par.",
     organizer: "TECHO Argentina — Sede Salta — Jefatura de Trabajo",
   },
@@ -554,9 +556,9 @@ export const constructionConfig: ConstructionConfig = {
       description:
         "La manga larga no es un capricho: te protege del sol, los raspones, el polvo y los materiales. Vestite para construir, no para lucir.",
       items: [
-        { id: "v1", label: "Remera de manga larga, preferentemente liviana", hint: "Protege del sol, polvo y raspones" },
-        { id: "v2", label: "Pantalón largo y cómodo", hint: "Que no te limite para moverte y agacharte" },
-        { id: "v3", label: "Zapatillas cerradas o borcegos", hint: "OBLIGATORIO. Nada de ojotas" },
+        { id: "v1", label: "Remera de manga larga, preferentemente liviana", hint: "Protege del sol, polvo y raspones", required: true },
+        { id: "v2", label: "Pantalón largo y cómodo", hint: "Que no te limite para moverte y agacharte", required: true },
+        { id: "v3", label: "Zapatillas cerradas o borcegos", hint: "OBLIGATORIO. Nada de ojotas", required: true },
         { id: "v4", label: "Gorra, sombrero o piluso" },
         { id: "v5", label: "Abrigo para la noche", hint: "Salta puede bajar de temperatura al atardecer" },
         { id: "v6", label: "Campera impermeable si el pronóstico lo requiere" },
@@ -570,9 +572,9 @@ export const constructionConfig: ConstructionConfig = {
       icon: "shield",
       description: "Cuidarte a vos es cuidar a tu cuadrilla. Traé lo necesario para estar entero los tres días.",
       items: [
-        { id: "p1", label: "Protector solar", hint: "Reaplicá varias veces durante el día" },
+        { id: "p1", label: "Protector solar", hint: "Reaplicá varias veces durante el día", required: true },
         { id: "p2", label: "Repelente" },
-        { id: "p3", label: "Botella de agua reutilizable", hint: "Hidratarse es obligatorio, no opcional" },
+        { id: "p3", label: "Botella de agua reutilizable", hint: "Hidratarse es obligatorio, no opcional", required: true },
         { id: "p4", label: "Medicación personal", hint: "Avisá a tu JC si tenés alguna condición" },
         { id: "p5", label: "Anteojos recetados si corresponde" },
         { id: "p6", label: "Elementos personales de higiene" },
@@ -623,7 +625,7 @@ export const constructionConfig: ConstructionConfig = {
   ],
 
   notToBring: [
-    { id: "n1", label: "Ojotas o sandalias", reason: "Pies expuestos = riesgo de lesión en obra", icon: "ban" },
+    { id: "n1", label: "Ojotas o sandalias", reason: "Pies expuestos — riesgo de lesión en obra", icon: "ban" },
     { id: "n2", label: "Alpargatas", reason: "No protegen lo suficiente", icon: "ban" },
     { id: "n3", label: "Pantalón corto", reason: "Raspones, sol y materiales al descubierto", icon: "ban" },
     { id: "n4", label: "Ropa demasiado delicada", reason: "Se va a romper y ensuciar", icon: "ban" },
@@ -1012,14 +1014,14 @@ export const constructionConfig: ConstructionConfig = {
     mapsLink: "[Link de Google Maps del barrio Las Lagunas, Salta]",
     photos: [
       {
-        src: "/images/barrio-1.svg",
-        alt: "Vista del barrio Las Lagunas — placeholder, reemplazar con foto real",
-        caption: "Reemplazar con fotografía real del barrio",
+        src: "/images/barrio-1.png",
+        alt: "Vista del barrio Las Lagunas, Salta",
+        caption: "Barrio Las Lagunas — vista ilustrativa",
       },
       {
-        src: "/images/barrio-2.svg",
-        alt: "Construcción colectiva en el barrio — placeholder",
-        caption: "Reemplazar con fotografía de construcciones anteriores",
+        src: "/images/barrio-2.png",
+        alt: "Construcción colectiva en el barrio",
+        caption: "Trabajo en cuadrillas junto a las familias",
       },
     ],
   },

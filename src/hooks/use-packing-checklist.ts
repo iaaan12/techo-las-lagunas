@@ -63,6 +63,15 @@ export function usePackingChecklist() {
     return list;
   }, [checked]);
 
+  const requiredItems = React.useMemo(
+    () =>
+      constructionConfig.packingCategories.flatMap((c) =>
+        c.items.filter((i) => i.required)
+      ),
+    []
+  );
+  const pendingRequiredCount = requiredItems.filter((r) => !checked[r.id]).length;
+
   return {
     checked,
     toggle,
@@ -74,6 +83,8 @@ export function usePackingChecklist() {
     progress,
     isComplete,
     pendingItems,
+    pendingRequiredCount,
+    requiredCount: requiredItems.length,
     hydrated,
   };
 }

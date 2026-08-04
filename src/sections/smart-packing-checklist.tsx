@@ -59,7 +59,7 @@ export function SmartPackingChecklist() {
   const { packingCategories } = constructionConfig;
   const {
     checked, toggle, uncheckAll, checkedCount, totalCount, progress, isComplete,
-    pendingItems, hydrated,
+    pendingItems, pendingRequiredCount, requiredCount, hydrated,
   } = usePackingChecklist();
   const vibrate = useVibrate();
   const [mochilaMode, setMochilaMode] = React.useState(false);
@@ -131,9 +131,21 @@ export function SmartPackingChecklist() {
               </span>
             </div>
             <Progress value={progress} className="h-3 bg-muted" />
-            <p className="mt-2 text-xs text-muted-foreground">
-              {checkedCount} de {totalCount} elementos listos
-            </p>
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+              <span className="text-muted-foreground">
+                {checkedCount} de {totalCount} elementos listos
+              </span>
+              {hydrated && pendingRequiredCount > 0 && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 font-bold text-destructive">
+                  ⚠ {pendingRequiredCount} obligatorio{pendingRequiredCount > 1 ? "s" : ""} pendiente{pendingRequiredCount > 1 ? "s" : ""}
+                </span>
+              )}
+              {hydrated && pendingRequiredCount === 0 && requiredCount > 0 && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-green-600/15 px-2 py-0.5 font-bold text-green-700 dark:text-green-400">
+                  ✓ Obligatorios listos
+                </span>
+              )}
+            </div>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button
@@ -233,7 +245,9 @@ export function SmartPackingChecklist() {
                             "flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-all",
                             isChecked
                               ? "border-primary/30 bg-primary/5"
-                              : "border-transparent hover:bg-muted"
+                              : item.required
+                                ? "border-destructive/30 bg-destructive/5 hover:bg-destructive/10"
+                                : "border-transparent hover:bg-muted"
                           )}
                         >
                           <Checkbox
@@ -242,16 +256,28 @@ export function SmartPackingChecklist() {
                             className="mt-0.5 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
                           />
                           <span className="flex-1">
-                            <span
-                              className={cn(
-                                "block text-sm font-medium",
-                                isChecked && "text-muted-foreground line-through"
+                            <span className="flex flex-wrap items-center gap-1.5">
+                              <span
+                                className={cn(
+                                  "block text-sm font-medium",
+                                  isChecked && "text-muted-foreground line-through"
+                                )}
+                              >
+                                {item.label}
+                              </span>
+                              {item.required && !isChecked && (
+                                <span className="rounded bg-destructive px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+                                  Obligatorio
+                                </span>
                               )}
-                            >
-                              {item.label}
+                              {item.required && isChecked && (
+                                <span className="rounded bg-green-600 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+                                  ✓ Listo
+                                </span>
+                              )}
                             </span>
                             {item.hint && (
-                              <span className="block text-xs text-muted-foreground">
+                              <span className="mt-0.5 block text-xs text-muted-foreground">
                                 {item.hint}
                               </span>
                             )}

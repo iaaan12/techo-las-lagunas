@@ -60,7 +60,7 @@ export function WhatYouWillLive() {
                 }}
                 aria-pressed={isActive}
                 className={cn(
-                  "group relative flex flex-col items-start gap-3 rounded-2xl border-2 p-4 text-left transition-all",
+                  "shine-on-hover group relative flex flex-col items-start gap-3 rounded-2xl border-2 p-4 text-left transition-all",
                   isActive
                     ? "border-primary bg-primary text-primary-foreground shadow-editorial-yellow"
                     : "border-border bg-card hover:border-primary/50 hover:-translate-y-0.5"
@@ -110,10 +110,10 @@ export function WhatYouWillLive() {
               >
                 {/* Header del rol */}
                 <div
-                  className="relative p-6 text-white"
+                  className="relative overflow-hidden p-6 text-white"
                   style={{ backgroundColor: activeRole.color }}
                 >
-                  <div className="pointer-events-none absolute -right-4 -top-4 font-display text-9xl text-white/10">
+                  <div className="pointer-events-none absolute -right-2 -top-6 select-none font-display text-8xl leading-none text-white/10 sm:text-9xl">
                     {activeRole.short}
                   </div>
                   <div className="relative">

@@ -50,3 +50,56 @@ Unresolved issues / next steps:
 - Reemplazar fotos placeholder del barrio con fotografías reales (configurables en `constructionConfig.ts > barrio.photos`).
 - Confirmar el link del grupo de WhatsApp del voluntariado.
 - Al deployar, actualizar `links.shareUrl` con la URL pública.
+
+---
+Task ID: 2
+Agent: Z.ai Code (cron webDevReview)
+Task: QA con agent-browser + VLM, corrección de bugs visuales detectados, y adición de nuevas features y mejoras de estilo.
+
+Work Log:
+- Revisé worklog.md previo: proyecto completo con 14 secciones, PWA, modo oscuro, checklist localStorage.
+- QA con agent-browser (desktop 1440px + mobile 390px): verifiqué renderizado de las 14 secciones, tomé 16 screenshots.
+- Análisis visual con VLM (glm-5v-turbo) en 2 tandas de 4 imágenes: detecté issues específicos por sección.
+
+Correcciones de bugs visuales (FIX):
+- Hero: cinta métrica diagonal tapaba el texto "COLECTIVA" → reducida a opacity-20 + mix-blend-overlay + dos cintas sutiles en lugar de una agresiva.
+- Roles: watermark "JU..." se cortaba en panel de detalle → agregué overflow-hidden + ajusté posicionamiento del texto gigante de fondo.
+- Timeline: línea vertical imperceptible → ahora gradiente de primary→accent, grosor w-1, con nodos numerados (badge circular amarillo con número de paso 1..N).
+- Qué no llevar: reemplacé "=" por "—" en "Pies expuestos — riesgo de lesión", quité la X innecesaria en esquina, rediseñé layout a grid 3 columnas con numeración 01/02 de fondo, y destaqué la "Regla simple" con fondo amarillo (accent) + icono Lightbulb.
+- Seguridad: agregué numeración grande 01/02/03 como elemento decorativo de fondo + badge #NN en mono, mejoré hover states con border-primary/40.
+- Self-care: unifiqué estilos de tarjetas (icono circular primario con hover-fill), agregué separador visual con CloudSun entre sección de tips y clima, mejoré el box final con bg-primary/5.
+- Checklist: agregué campo `required?: boolean` a PackingItem, marqué 5 items obligatorios (manga larga, pantalón, zapatillas, protector solar, agua), badges "OBLIGATORIO" rojos y "✓ Listo" verdes al checkear, contador de pendientes obligatorios en header del checklist.
+- Hydration error crítico: useCountdown usaba Date.now() en useState inicial → mismatch server/client. Fix: inicializo con EMPTY en server, calculo valor real en useEffect con flag `mounted`.
+
+Nuevas features (FEAT):
+- Modal de bienvenida/onboarding (WelcomeModal): 4 pasos animados (Vas a construir / En colectivo / Con cuidado / A la par), header con color dinámico por paso, indicador de progreso, persistido en localStorage (solo aparece 1ra visita).
+- Hero stats animadas (HeroStats): 4 contadores que animan de 0 al valor cuando entran en viewport (3 días, 6 viviendas, 6 roles, 1 barrio) vía useCountUp hook.
+- Ticker inferior animado en hero: banda editorial con scroll horizontal infinito ("Construcción Colectiva ● Las Lagunas ● 14·15·16 agosto ● ...").
+- Imágenes reales generadas con Image Generation (z-ai CLI): hero-construccion.png (1344x768, ilustración editorial), barrio-1.png (1024x1024, vista barrio), barrio-2.png (1024x1024, construcción colectiva). Reemplazaron placeholders SVG.
+- Custom cursor desktop (CustomCursor): círculo amarillo que sigue al mouse con spring, crece sobre elementos interactivos, oculta cursor nativo vía CSS, solo en desktop (>=1024px) con mouse fino, respeta prefers-reduced-motion.
+- Nav badge de progreso del checklist: mini badge en navegación que muestra % completado (link a #checklist), verde si completo.
+- Barra de progreso de lectura mejorada: ahora gradiente amarillo→azul, más gruesa (h-1.5), con role="progressbar" y ARIA.
+
+Mejoras de estilo (STYLE):
+- Efecto shine-on-hover: clase CSS `.shine-on-hover` con pseudo-elemento ::after que hace un shimmer diagonal al hover. Aplicado a tarjetas de roles.
+- Respeto global de prefers-reduced-motion: desactiva todas las animaciones (float-slow, ticker, pulse-ring, shimmer).
+- Focus visible mejorado: outline amarillo de 3px con offset 2px.
+
+Verificación:
+- Lint: 0 errores, 0 warnings.
+- Dev server: sin errores de runtime, sin hydration mismatch (badge "1 Issue" desapareció).
+- agent-browser: hero con imagen de fondo + stats + ticker visibles; modal onboarding aparece y se cierra; checklist con badges OBLIGATORIO + contador; nav badge 3% aparece al checkear item; mobile responsive confirmado (390px sin overflow).
+- VLM confirmó: "Diseño mejorado y profesional", "numeración aporta orden visual", "badges OBLIGATORIO se ven perfectamente", "barra de progreso con gradiente amarillo→azul visible".
+
+Stage Summary:
+- Ronda de QA + fixes + features completada exitosamente.
+- 8 bugs visuales corregidos (incluyendo 1 hydration error crítico).
+- 6 nuevas features agregadas (onboarding modal, hero stats, ticker, imágenes reales, custom cursor, nav badge).
+- Sistema de diseño más maduro: shine effects, reduced motion respetado globalmente, ARIA improvements.
+- Proyecto sigue en estado "listo para compartir" pero con experiencia notablemente más pulida y memorable.
+
+Unresolved issues / next steps:
+- Reemplazar placeholders de datos logísticos (teléfonos, direcciones, horarios) con datos reales confirmados por la JT.
+- Considerar agregar una sección de "testimonios" o "voces del voluntariado" con quotes reales de construcciones anteriores.
+- Se podría agregar un modo "solo lectura" para compartir info rápida sin interactividad.
+- El custom cursor podría tener variantes de color según la sección activa.

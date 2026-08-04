@@ -31,26 +31,33 @@ export function SafetyRules() {
           <Reveal key={rule.id} delay={i * 0.03}>
             <motion.div
               whileHover={{ y: -3 }}
-              className="group relative h-full overflow-hidden rounded-2xl border-2 border-border bg-card p-5"
+              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-border bg-card p-5 transition-colors hover:border-primary/40"
             >
+              {/* Número grande de fondo */}
+              <span className="pointer-events-none absolute right-3 top-1 select-none font-display text-5xl leading-none text-primary/8 transition-colors group-hover:text-primary/15">
+                {String(i + 1).padStart(2, "0")}
+              </span>
               <div className="pointer-events-none absolute -right-3 -top-3 h-16 w-16 rounded-full bg-primary/5 transition-transform group-hover:scale-150" />
-              <div className="relative flex items-start gap-3">
+              <div className="relative mb-3">
                 <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground shadow-editorial-yellow">
                   <DynamicIcon name={rule.icon} className="h-5 w-5" />
                 </div>
-                <div className="flex-1">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary">
-                      {rule.level}
-                    </span>
-                  </div>
-                  <h3 className="mt-1 font-display text-base uppercase leading-tight">
-                    {rule.title}
-                  </h3>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {rule.description}
-                  </p>
+              </div>
+              <div className="relative flex-1">
+                <div className="mb-1.5 flex items-center gap-2">
+                  <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary">
+                    {rule.level}
+                  </span>
+                  <span className="font-mono text-[10px] text-muted-foreground">
+                    #{String(i + 1).padStart(2, "0")}
+                  </span>
                 </div>
+                <h3 className="font-display text-base uppercase leading-tight">
+                  {rule.title}
+                </h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {rule.description}
+                </p>
               </div>
             </motion.div>
           </Reveal>

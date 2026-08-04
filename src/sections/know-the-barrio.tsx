@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
-import { MapPin, Navigation, ExternalLink, ImageIcon } from "lucide-react";
+import { MapPin, Navigation, ExternalLink } from "lucide-react";
 import { SectionShell, SectionHeader, Reveal } from "@/components/section-block";
 import { Button } from "@/components/ui/button";
 import { constructionConfig } from "@/data/constructionConfig";
@@ -85,20 +85,23 @@ export function KnowTheBarrio() {
         <Reveal delay={0.1}>
           <div className="grid h-full grid-rows-2 gap-4">
             {barrio.photos.map((photo, i) => (
-              <motion.div
+              <motion.figure
                 key={i}
                 whileHover={{ scale: 1.01 }}
                 className="group relative overflow-hidden rounded-2xl border-2 border-border bg-muted"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20" />
-                <div className="relative flex h-full min-h-[160px] flex-col items-center justify-center gap-2 p-6 text-center">
-                  <ImageIcon className="h-10 w-10 text-primary/40" />
-                  <p className="max-w-xs text-sm text-muted-foreground">{photo.caption}</p>
-                </div>
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-3">
-                  <p className="text-xs text-white/90">{photo.alt}</p>
-                </div>
-              </motion.div>
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                <figcaption className="absolute bottom-0 left-0 right-0 p-4">
+                  <p className="font-display text-sm uppercase text-white">{photo.caption}</p>
+                  <p className="mt-0.5 text-xs text-white/70">{photo.alt}</p>
+                </figcaption>
+              </motion.figure>
             ))}
           </div>
         </Reveal>

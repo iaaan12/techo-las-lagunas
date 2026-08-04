@@ -3,10 +3,10 @@
 import * as React from "react";
 import Link from "next/link";
 import { Menu, X, Hammer, Moon, Sun } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useScrollProgress, useActiveSection } from "@/hooks/use-scroll-progress";
+import { usePackingChecklist } from "@/hooks/use-packing-checklist";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 
@@ -63,11 +63,15 @@ export function SiteNav() {
     <>
       {/* Barra de progreso de lectura */}
       <div
-        className="fixed inset-x-0 top-0 z-[60] h-1 bg-transparent"
-        aria-hidden="true"
+        className="fixed inset-x-0 top-0 z-[60] h-1.5 bg-transparent"
+        role="progressbar"
+        aria-label="Progreso de lectura de la página"
+        aria-valuenow={Math.round(progress)}
+        aria-valuemin={0}
+        aria-valuemax={100}
       >
         <div
-          className="h-full bg-accent transition-[width] duration-150 ease-out"
+          className="h-full bg-gradient-to-r from-accent to-primary transition-[width] duration-150 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -117,6 +121,7 @@ export function SiteNav() {
             </nav>
 
             <div className="flex items-center gap-1">
+              <ChecklistProgressBadge />
               <ThemeToggle />
               {/* Menú móvil */}
               <Sheet open={open} onOpenChange={setOpen}>
@@ -166,5 +171,33 @@ export function SiteNav() {
         </div>
       </header>
     </>
+  );
+}
+
+/** Mini badge de progreso del checklist en la nav. */
+function ChecklistProgressBadge() {
+  const { progress, hydrated, isComplete } = usePackingChecklist();
+  if (!hydrated || progress === 0) return null;
+  return (
+    <Link
+      href="#checklist"
+      aria-label={`Progreso del checklist: ${progress}%`}
+      className={cn(
+        "hidden items-center gap-1.5 rounded-full border-2 px-2.5 py-1 text-xs font-bold transition-colors sm:flex",
+        isComplete
+          ? "border-green-600 bg-green-600/10 text-green-700 dark:text-green-400"
+          : "border-primary/30 bg-primary/5 text-primary"
+      )}
+    >
+      <span
+        className={cn(
+          "grid h-4 w-4 place-items-center rounded-full text-[9px]",
+          isComplete ? "bg-green-600 text-white" : "bg-primary text-primary-foreground"
+        )}
+      >
+        {isComplete ? "✓" : `${progress}`}
+      </span>
+      <span className="tabular-nums">{progress}%</span>
+    </Link>
   );
 }

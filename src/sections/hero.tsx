@@ -6,6 +6,7 @@ import { ChevronDown, PackageCheck, Hammer, MapPin, CalendarDays } from "lucide-
 import { Button } from "@/components/ui/button";
 import { useCountdown } from "@/hooks/use-countdown";
 import { useVibrate } from "@/hooks/use-vibrate";
+import { HeroStats } from "@/components/hero-stats";
 import { constructionConfig } from "@/data/constructionConfig";
 
 function CountdownUnit({ value, label }: { value: number; label: string }) {
@@ -41,6 +42,16 @@ export function Hero() {
       id="inicio"
       className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-blueprint pt-24 pb-16 text-white"
     >
+      {/* Imagen de fondo con overlay */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img
+          src={construction.heroImage}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover opacity-25"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/85 via-primary/70 to-primary/90" />
+      </div>
+
       {/* Formas editoriales de fondo */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <motion.div
@@ -54,9 +65,13 @@ export function Hero() {
           animate={{ y: [0, 18, 0], x: [0, -8, 0] }}
           transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
         />
-        {/* Cinta diagonal */}
+        {/* Cinta diagonal — detrás del contenido con blend mode sutil */}
         <div
-          className="tape-stripe absolute -left-10 top-1/3 h-6 w-[140%] -rotate-6 opacity-80 sm:h-8"
+          className="tape-stripe pointer-events-none absolute -left-10 top-1/4 h-5 w-[140%] -rotate-6 opacity-20 mix-blend-overlay sm:h-7"
+          aria-hidden="true"
+        />
+        <div
+          className="tape-stripe pointer-events-none absolute -left-10 bottom-16 h-5 w-[140%] rotate-3 opacity-15 mix-blend-overlay sm:h-7"
           aria-hidden="true"
         />
         {/* Números grandes de fondo */}
@@ -176,6 +191,9 @@ export function Hero() {
               Ver qué tengo que llevar
             </Button>
           </motion.div>
+
+          {/* Stats animadas */}
+          <HeroStats />
         </div>
       </div>
 
@@ -187,7 +205,7 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.4 }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/70 hover:text-white"
+        className="absolute bottom-20 left-1/2 -translate-x-1/2 z-10 text-white/70 hover:text-white"
         aria-label="Bajar a la siguiente sección"
       >
         <motion.div
@@ -199,6 +217,31 @@ export function Hero() {
           <ChevronDown className="h-5 w-5" />
         </motion.div>
       </motion.button>
+
+      {/* Ticker inferior — banda editorial animada */}
+      <div
+        className="absolute inset-x-0 bottom-0 overflow-hidden border-t-2 border-accent/40 bg-primary/30 py-2 backdrop-blur-sm"
+        aria-hidden="true"
+      >
+        <div className="animate-ticker flex w-max items-center gap-6 whitespace-nowrap font-display text-xs uppercase tracking-widest text-white/80">
+          {Array.from({ length: 2 }).map((_, dup) => (
+            <span key={dup} className="flex items-center gap-6">
+              <span>✊ Construcción Colectiva</span>
+              <span className="text-accent">●</span>
+              <span>Las Lagunas · Salta</span>
+              <span className="text-accent">●</span>
+              <span>14 · 15 · 16 agosto 2026</span>
+              <span className="text-accent">●</span>
+              <span>{construction.housingCount} viviendas</span>
+              <span className="text-accent">●</span>
+              <span>Trabajamos a la par</span>
+              <span className="text-accent">●</span>
+              <span>Vivienda digna</span>
+              <span className="text-accent">●</span>
+            </span>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

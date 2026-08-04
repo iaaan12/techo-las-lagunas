@@ -88,9 +88,12 @@ export function WeekendTimeline() {
               </span>
             </div>
 
-            {/* Línea vertical */}
+            {/* Línea vertical con gradiente */}
             <div className="relative">
-              <div className="absolute left-[27px] top-2 bottom-2 w-0.5 bg-border sm:left-[35px]" />
+              <div
+                className="absolute left-[27px] top-4 bottom-4 w-1 rounded-full bg-gradient-to-b from-primary via-primary/40 to-accent sm:left-[35px]"
+                aria-hidden="true"
+              />
 
               <ol className="space-y-4">
                 {day.blocks.map((block, i) => (
@@ -101,13 +104,16 @@ export function WeekendTimeline() {
                     transition={{ delay: i * 0.06 }}
                     className="relative flex gap-4 sm:gap-5"
                   >
-                    {/* Nodo */}
-                    <div className="relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-2xl border-2 border-primary bg-card text-primary sm:h-[72px] sm:w-[72px]">
+                    {/* Nodo con número de paso */}
+                    <div className="relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-2xl border-2 border-primary bg-card text-primary shadow-editorial-yellow sm:h-[72px] sm:w-[72px]">
                       <DynamicIcon name={block.icon ?? "clock"} className="h-6 w-6 sm:h-7 sm:w-7" />
+                      <span className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-accent font-mono text-[10px] font-bold text-black">
+                        {i + 1}
+                      </span>
                     </div>
 
                     {/* Contenido */}
-                    <div className="flex-1 rounded-2xl border-2 border-border bg-card p-4 shadow-sm sm:p-5">
+                    <div className="group flex-1 rounded-2xl border-2 border-border bg-card p-4 shadow-sm transition-all hover:border-primary/40 hover:shadow-md sm:p-5">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
                           className={cn(

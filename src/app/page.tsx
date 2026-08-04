@@ -4,6 +4,8 @@ import * as React from "react";
 import { SiteNav } from "@/components/site-nav";
 import { FloatingActions, SiteFooter } from "@/components/floating-actions";
 import { ServiceWorkerRegister } from "@/components/sw-register";
+import { WelcomeModal } from "@/components/welcome-modal";
+import { CustomCursor } from "@/components/custom-cursor";
 import { Hero } from "@/sections/hero";
 import { WhatYouWillLive } from "@/sections/what-you-will-live";
 import { WeekendTimeline } from "@/sections/weekend-timeline";
@@ -22,6 +24,7 @@ import { CommitmentCard } from "@/sections/commitment-card";
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
+      <CustomCursor />
       <SiteNav />
       <main className="flex-1">
         <Hero />
@@ -41,6 +44,7 @@ export default function Home() {
       </main>
       <SiteFooter />
       <FloatingActions />
+      <WelcomeModal />
       <ServiceWorkerRegister />
     </div>
   );
