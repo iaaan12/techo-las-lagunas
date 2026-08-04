@@ -208,6 +208,7 @@ export interface ConstructionConfig {
   testimonials: Testimonial[];
   glossary: GlossaryTerm[];
   achievements: Achievement[];
+  preArrival: PreArrivalTask[];
 }
 
 export interface Testimonial {
@@ -233,6 +234,15 @@ export interface Achievement {
   icon: string;
   /** Condición para desbloquear, evaluada por el hook */
   condition: "checklist_50" | "checklist_100" | "quiz_perfect" | "simulator_all" | "read_all" | "commitment" | "visit_roles" | "visit_safety";
+}
+
+export interface PreArrivalTask {
+  id: string;
+  task: string;
+  detail?: string;
+  icon: string;
+  /** días antes del evento */
+  daysBefore: number;
 }
 
 export const constructionConfig: ConstructionConfig = {
@@ -1612,6 +1622,79 @@ export const constructionConfig: ConstructionConfig = {
       condition: "commitment",
     },
   ],
+
+  preArrival: [
+    {
+      id: "pa1",
+      task: "Dormí bien el jueves",
+      detail: "Van a ser tres días intensos. Llegá descansadx.",
+      icon: "moon",
+      daysBefore: 1,
+    },
+    {
+      id: "pa2",
+      task: "Cargá la tarjeta SAETA",
+      detail: "Para moverte en transporte público en Salta Capital.",
+      icon: "credit-card",
+      daysBefore: 1,
+    },
+    {
+      id: "pa3",
+      task: "Revisá el pronóstico del clima",
+      detail: "Ajustá la mochila según lluvia, frío o sol intenso.",
+      icon: "cloud-sun",
+      daysBefore: 1,
+    },
+    {
+      id: "pa4",
+      task: "Confirmá con tu JC",
+      detail: "Punto de encuentro, horario de llegada y si llevás vianda del viernes.",
+      icon: "phone",
+      daysBefore: 1,
+    },
+    {
+      id: "pa5",
+      task: "Comunicá condiciones médicas",
+      detail: "Avisá a tu JC sobre alergias, medicación, asma u otras condiciones.",
+      icon: "heart-pulse",
+      daysBefore: 2,
+    },
+    {
+      id: "pa6",
+      task: "Avisá sobre alimentación especial",
+      detail: "Vegx, vegetarianx, celíacx, alergias: avisá a Intendencia.",
+      icon: "utensils",
+      daysBefore: 2,
+    },
+    {
+      id: "pa7",
+      task: "Prepará la mochila",
+      detail: "Usá el checklist de esta guía y marcá lo que ya tenés listo.",
+      icon: "backpack",
+      daysBefore: 1,
+    },
+    {
+      id: "pa8",
+      task: "Guardá contactos importantes",
+      detail: "JC, JE, JT y emergencias en el celular.",
+      icon: "smartphone",
+      daysBefore: 1,
+    },
+    {
+      id: "pa9",
+      task: "Cargá el celular y el powerbank",
+      detail: "Puede que no haya enchufes para todes en la escuela.",
+      icon: "battery-charging",
+      daysBefore: 0,
+    },
+    {
+      id: "pa10",
+      task: "Desayuná antes de salir",
+      detail: "No llegues en ayunas. Necesitás energía para construir.",
+      icon: "coffee",
+      daysBefore: 0,
+    },
+  ],
 };
 
-export type { ConstructionConfig, DateInfo, ScheduleDay, RoleInfo, PackingCategory, SafetyRule, QuizQuestion, SelfCareTip, WeatherAlert, CommunityPair, CoexistenceRule, ContactInfo, FAQItem, Scenario, BarrioPhoto, Testimonial, GlossaryTerm, Achievement };
+export type { ConstructionConfig, DateInfo, ScheduleDay, RoleInfo, PackingCategory, SafetyRule, QuizQuestion, SelfCareTip, WeatherAlert, CommunityPair, CoexistenceRule, ContactInfo, FAQItem, Scenario, BarrioPhoto, Testimonial, GlossaryTerm, Achievement, PreArrivalTask };

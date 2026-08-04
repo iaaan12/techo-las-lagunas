@@ -9,7 +9,8 @@ import {
   CloudRain, CloudDrizzle, Ban, Wine, VolumeX, Luggage, HeartOff, ShieldOff,
   LogOut, Sparkles, Map, Siren, Camera, HelpCircle, UserX, MessageCircleX,
   Pause, HeartPulse, HandHeart, RefreshCw, Activity, PaintRoller, Backpack,
-  ShieldCheck, Clapperboard, Trophy, Award, type LucideProps,
+  ShieldCheck, Clapperboard, Trophy, Award, CreditCard, CloudSun,
+  BatteryCharging, Phone, type LucideProps,
 } from "lucide-react";
 
 const ICONS: Record<string, React.ComponentType<LucideProps>> = {
@@ -26,9 +27,11 @@ const ICONS: Record<string, React.ComponentType<LucideProps>> = {
   "shield-off": ShieldOff, "log-out": LogOut, sparkles: Sparkles, map: Map,
   siren: Siren, camera: Camera, "help-circle": HelpCircle, "user-x": UserX,
   "message-circle-x": MessageCircleX, pause: Pause, "heart-pulse": HeartPulse,
-  "hand-heart": HandHeart, "refresh-cw": RefreshCw, activity: Activity,
+  "hand-heart": HandHand, "refresh-cw": RefreshCw, activity: Activity,
   "paint-roller": PaintRoller, backpack: Backpack, "shield-check": ShieldCheck,
   clapperboard: Clapperboard, trophy: Trophy, award: Award,
+  "credit-card": CreditCard, "cloud-sun": CloudSun,
+  "battery-charging": BatteryCharging, phone: Phone,
 };
 
 export function DynamicIcon({
