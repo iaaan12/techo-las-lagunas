@@ -11,6 +11,7 @@ import { useReadingMode } from "@/hooks/use-reading-mode";
 import { useHighContrast } from "@/hooks/use-high-contrast";
 import { CheckpointList } from "@/components/section-checkpoints";
 import { GlobalSearch } from "@/components/global-search";
+import { TechoLogo } from "@/components/techo-logo";
 import { NAV_ITEMS, NAV_IDS } from "@/data/nav-items";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
@@ -106,10 +107,8 @@ export function SiteNav() {
               href="#inicio"
               className="flex items-center gap-2 font-display text-lg uppercase tracking-tight text-foreground"
             >
-              <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
-                <Hammer className="h-4 w-4" />
-              </span>
-              <span className="hidden sm:inline">Las Lagunas</span>
+              <TechoLogo className="h-8 w-auto" />
+              <span className="hidden border-l border-border pl-2 sm:inline">Las Lagunas</span>
             </Link>
 
             {/* Nav desktop — scroll horizontal */}

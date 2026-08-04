@@ -3,9 +3,10 @@
 import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowUp, Share2, Download, MessageCircle, Hammer, Heart,
+  ArrowUp, Share2, Download, MessageCircle, Heart,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { TechoLogo } from "@/components/techo-logo";
 import { constructionConfig } from "@/data/constructionConfig";
 import { usePWAInstall } from "@/hooks/use-pwa-install";
 import { useVibrate } from "@/hooks/use-vibrate";
@@ -148,11 +149,9 @@ export function SiteFooter() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Marca */}
           <div className="sm:col-span-2">
-            <div className="flex items-center gap-2">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent text-black">
-                <Hammer className="h-5 w-5" />
-              </span>
-              <span className="font-display text-xl uppercase">
+            <div className="flex items-center gap-3">
+              <TechoLogo className="h-10 w-auto" variant="light" />
+              <span className="border-l border-white/30 pl-3 font-display text-xl uppercase">
                 Las Lagunas
               </span>
             </div>
@@ -165,7 +164,7 @@ export function SiteFooter() {
           {/* Links */}
           <div>
             <h4 className="mb-3 font-display text-sm uppercase tracking-wider text-accent">
-              TECHO
+              TECHO Salta
             </h4>
             <ul className="space-y-2 text-sm">
               <li>
@@ -176,11 +175,6 @@ export function SiteFooter() {
               <li>
                 <a href={links.instagram} target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-accent">
                   Instagram
-                </a>
-              </li>
-              <li>
-                <a href={links.facebook} target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-accent">
-                  Facebook
                 </a>
               </li>
             </ul>

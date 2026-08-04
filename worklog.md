@@ -576,3 +576,44 @@ Pendiente para producción (preguntar al usuario):
 - Fotos reales del barrio La Laguna
 - URL pública para shareUrl (al deployar)
 - Confirmar cantidad de viviendas (6)
+
+---
+Task ID: 13
+Agent: Z.ai Code (main, user corrections round 2)
+Task: Corregir roles, nombre barrio, logo TECHO, redes, rediseñar secciones video y vivienda con estilo afiche.
+
+Work Log:
+- Corregí roles: JT = Mili e Ian (Ian 3876333305, Mili 3875845300), JE = Gabi y Luji Suárez (sin teléfono).
+- Nombre barrio: "Las Lagunas" (no "La Laguna") — actualizado en construction.barrioName, barrio.name, descripción, access, photos captions.
+- Redes sociales: Instagram = comunidadtecho_salta, Facebook = vacío (eliminado del footer), website = argentina.techo.org.
+- Fotos reales del barrio: optimicé las 2 imágenes del usuario (antes/después vivienda + vivienda de madera) a WebP, actualicé config con captions reales.
+- Logo TECHO: creé componente TechoLogo (SVG, cápsula rectangular con bordes negros, fondo blanco, texto negro mayúsculas "TECHO"). Variantes: default (blanco/negro), light (mismo), dark (azul TECHO con borde blanco).
+  - Reemplazé ícono Hammer en nav por TechoLogo.
+  - Reemplacé ícono Hammer en footer por TechoLogo variant="light".
+  - Actualicé icon.svg, icon-192.png, icon-512.png, apple-icon.png con logo TECHO.
+
+Rediseños de estilo (afiche cinematográfico según referencias):
+1. **Sección video-roles**: rediseñada con estilo afiche cinematográfico:
+   - Fondo negro total
+   - Tipografía gigante "TITULARES" en amarillo (text-accent) como texto de fondo
+   - Video vertical insertado al centro con efecto grayscale (B&W), rompiendo la continuidad del texto
+   - Controles minimalistas (play/pausa/mute/reiniciar)
+   - Texto descriptivo debajo con tracking ancho y mensaje "No falta nada para que entremos"
+   - Estética retro-vintage tipo póster de thriller
+
+2. **Sección vivienda**: rediseñada con estilo foto B&W + tipografía gigante:
+   - Imagen de la vivienda en grayscale con overlay oscuro
+   - Tipografía gigante "La vivienda" superpuesta en blanco
+   - Specs en tarjetas con fondo translúcido (backdrop-blur) sobre fondo negro
+   - Cierre conceptual con border-left amarillo: "No es dar una casa. Es construir dignidad."
+   - Paleta monocromática negro/blanco/amarillo
+
+Verificación:
+- Lint: 0 errores, 0 warnings.
+- Dev server: sin errores de runtime.
+- agent-browser: logo TECHO visible en nav (cápsula con texto); sección video con tipografía gigante "TITULARES" + video B&W al centro; sección vivienda con imagen B&W + texto superpuesto; contactos muestran JT=Mili e Ian, JE=Gabi y Luji; mobile responsive (390px) confirmado.
+- VLM confirmó: "logo TECHO en cápsula"; "tipografía gigante amarilla TITULARES con video B&W al centro"; "imagen B&W de vivienda".
+
+Stage Summary:
+- Todas las correcciones del usuario aplicadas: roles correctos, nombre Las Lagunas, logo TECHO real, redes actualizadas, secciones rediseñadas con estilo afiche.
+- Proyecto listo para producción (falta solo URL pública al deployar).

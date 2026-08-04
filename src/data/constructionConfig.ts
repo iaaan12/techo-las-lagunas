@@ -251,7 +251,7 @@ export const constructionConfig: ConstructionConfig = {
     subtitle: "14, 15 y 16 de agosto de 2026",
     slogan: "Tres días. Seis viviendas. Un barrio construyendo en colectivo.",
     housingCount: 6,
-    barrioName: "La Laguna",
+    barrioName: "Las Lagunas",
     sede: "Salta",
     province: "Salta Capital, Argentina",
     dates: [
@@ -457,27 +457,25 @@ export const constructionConfig: ConstructionConfig = {
     {
       id: "jt",
       role: "Jefatura de Trabajo (JT)",
-      name: "Ian",
+      name: "Mili e Ian",
       phone: "3876333305",
       whatsapp: "https://wa.me/5493876333305",
       situations: ["Emergencias generales", "Decisiones de la construcción", "Situaciones que escapan a tu cuadrilla"],
       placeholder: false,
     },
     {
-      id: "je",
-      role: "Jefx de Escuela (JE)",
-      name: "Ian y Mili",
-      phone: "3876333305",
-      whatsapp: "https://wa.me/5493876333305",
-      situations: ["Situaciones con el voluntariado", "Convivencia en la escuela", "Organización interna"],
-      placeholder: false,
-    },
-    {
-      id: "je-mili",
-      role: "Jefx de Escuela (JE)",
+      id: "jt-mili",
+      role: "Jefatura de Trabajo (JT)",
       name: "Mili",
       phone: "3875845300",
       whatsapp: "https://wa.me/5493875845300",
+      situations: ["Emergencias generales", "Decisiones de la construcción", "Situaciones que escapan a tu cuadrilla"],
+      placeholder: false,
+    },
+    {
+      id: "je",
+      role: "Jefx de Escuela (JE)",
+      name: "Gabi y Luji Suárez",
       situations: ["Situaciones con el voluntariado", "Convivencia en la escuela", "Organización interna"],
       placeholder: false,
     },
@@ -517,7 +515,7 @@ export const constructionConfig: ConstructionConfig = {
     { label: "Policía", number: "911" },
     { label: "Bomberos", number: "100" },
     { label: "JT — Ian", number: "3876333305" },
-    { label: "JE — Mili", number: "3875845300" },
+    { label: "JT — Mili", number: "3875845300" },
   ],
 
   roles: [
@@ -1071,11 +1069,11 @@ export const constructionConfig: ConstructionConfig = {
   ],
 
   barrio: {
-    name: "La Laguna",
+    name: "Las Lagunas",
     description:
-      "La Laguna es un barrio de Salta Capital. Durante este fin de semana vamos a compartir su territorio, sus calles y los espacios cotidianos de las familias que allí viven. Entrar al barrio es entrar al hogar de alguien: hacelo con respeto, humildad y disposición a escuchar.",
+      "Las Lagunas es un barrio de Salta Capital. Durante este fin de semana vamos a compartir su territorio, sus calles y los espacios cotidianos de las familias que allí viven. Entrar al barrio es entrar al hogar de alguien: hacelo con respeto, humildad y disposición a escuchar.",
     access:
-      "El barrio La Laguna está ubicado en el sur de Salta Capital. El traslado desde la escuela sede (Barrio 2 de Mayo) se hace en conjunto con toda la cuadrilla, coordinado por Logística. La distancia entre la escuela y el barrio es corta.",
+      "El barrio Las Lagunas está ubicado en el sur de Salta Capital. El traslado desde la escuela sede (Barrio 2 de Mayo) se hace en conjunto con toda la cuadrilla, coordinado por Logística. La distancia entre la escuela y el barrio es corta.",
     mobility: [
       "El traslado desde la escuela sede al barrio se hace en conjunto, coordinado por Logística",
       "Si vas en vehículo propio, coordinar el estacionamiento con Logística",
@@ -1084,14 +1082,14 @@ export const constructionConfig: ConstructionConfig = {
     mapsLink: "https://www.google.com/maps/place/La+Laguna,+Salta/@-24.8461365,-65.3923688,790m/data=!3m2!1e3!4b1!4m6!3m5!1s0x941bdcadcc87190d:0xa228a2fbf8571490!8m2!3d-24.8474003!4d-65.3892466!16s%2Fg%2F11y298t81n",
     photos: [
       {
-        src: "/images/barrio-1.png",
-        alt: "Vista del barrio La Laguna, Salta",
-        caption: "Barrio La Laguna — vista ilustrativa",
+        src: "/images/barrio-1.webp",
+        alt: "Antes y después: vivienda precaria reemplazada por vivienda de madera construida con TECHO",
+        caption: "Antes y después: lo que construimos en un fin de semana",
       },
       {
-        src: "/images/barrio-2.png",
-        alt: "Construcción colectiva en el barrio",
-        caption: "Trabajo en cuadrillas junto a las familias",
+        src: "/images/barrio-2.webp",
+        alt: "Vivienda de emergencia de madera construida con TECHO",
+        caption: "Vivienda de emergencia: refugio digno e inmediato",
       },
     ],
   },
@@ -1422,9 +1420,9 @@ export const constructionConfig: ConstructionConfig = {
   links: {
     whatsappGroup: "https://chat.whatsapp.com/HUZoChEqqnQBFRc2OWil65",
     shareUrl: "[URL pública de esta web — completar al deployar]",
-    instagram: "https://www.instagram.com/techoarg/",
-    facebook: "https://www.facebook.com/techoargentina",
-    website: "https://www.techo.org/",
+    instagram: "https://www.instagram.com/comunidadtecho_salta/",
+    facebook: "",
+    website: "https://argentina.techo.org/",
   },
 
   commitment: {
