@@ -9,6 +9,8 @@ import { CustomCursor } from "@/components/custom-cursor";
 import { SectionCheckpoints } from "@/components/section-checkpoints";
 import { QuickAccessWidget } from "@/components/quick-access-widget";
 import { NotesWidget } from "@/components/notes-widget";
+import { HideInReadingMode } from "@/components/hide-in-reading-mode";
+import { ReadingModeBanner } from "@/components/reading-mode-banner";
 import { Hero } from "@/sections/hero";
 import { WhatYouWillLive } from "@/sections/what-you-will-live";
 import { WeekendTimeline } from "@/sections/weekend-timeline";
@@ -54,10 +56,13 @@ export default function Home() {
         <CommitmentCard />
       </main>
       <SiteFooter />
-      <FloatingActions />
-      <SectionCheckpoints />
-      <QuickAccessWidget />
-      <NotesWidget />
+      <ReadingModeBanner />
+      <HideInReadingMode>
+        <FloatingActions />
+        <SectionCheckpoints />
+        <QuickAccessWidget />
+        <NotesWidget />
+      </HideInReadingMode>
       <WelcomeModal />
       <ServiceWorkerRegister />
     </div>

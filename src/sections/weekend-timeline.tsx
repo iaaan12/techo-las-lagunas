@@ -25,37 +25,47 @@ export function WeekendTimeline() {
         subtitle="Tres días de construcción, convivencia y encuentro. Estos son los momentos clave. Los horarios exactos se confirman con tu Jefx de Cuadrilla."
       />
 
-      {/* Selector de día */}
-      <div className="mb-8 flex flex-wrap gap-2">
-        {schedule.map((d) => {
+      {/* Selector de día con flechas de conexión */}
+      <div className="mb-8 flex flex-wrap items-center gap-2">
+        {schedule.map((d, i) => {
           const isActive = d.id === dayId;
           return (
-            <button
-              key={d.id}
-              onClick={() => {
-                vibrate(12);
-                setDayId(d.id);
-              }}
-              aria-pressed={isActive}
-              className={cn(
-                "flex flex-col items-start gap-0 rounded-2xl border-2 px-5 py-3 text-left transition-all",
-                isActive
-                  ? "border-primary bg-primary text-primary-foreground shadow-editorial-yellow"
-                  : "border-border bg-card hover:border-primary/50"
+            <React.Fragment key={d.id}>
+              {i > 0 && (
+                <div
+                  className={cn(
+                    "hidden h-px w-6 bg-border sm:block",
+                    (schedule[i - 1].id === dayId || d.id === dayId) && "bg-primary"
+                  )}
+                  aria-hidden="true"
+                />
               )}
-            >
-              <span className="font-display text-xl uppercase leading-none">
-                {d.dayName}
-              </span>
-              <span
+              <button
+                onClick={() => {
+                  vibrate(12);
+                  setDayId(d.id);
+                }}
+                aria-pressed={isActive}
                 className={cn(
-                  "text-xs",
-                  isActive ? "text-primary-foreground/70" : "text-muted-foreground"
+                  "flex flex-col items-start gap-0 rounded-2xl border-2 px-5 py-3 text-left transition-all",
+                  isActive
+                    ? "border-primary bg-primary text-primary-foreground shadow-editorial-yellow"
+                    : "border-border bg-card hover:border-primary/50"
                 )}
               >
-                {d.dateLabel}
-              </span>
-            </button>
+                <span className="font-display text-xl uppercase leading-none">
+                  {d.dayName}
+                </span>
+                <span
+                  className={cn(
+                    "text-xs",
+                    isActive ? "text-primary-foreground/70" : "text-muted-foreground"
+                  )}
+                >
+                  {d.dateLabel}
+                </span>
+              </button>
+            </React.Fragment>
           );
         })}
       </div>

@@ -2,11 +2,12 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Menu, X, Hammer, Moon, Sun } from "lucide-react";
+import { Menu, X, Hammer, Moon, Sun, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useScrollProgress, useActiveSection } from "@/hooks/use-scroll-progress";
 import { usePackingChecklist } from "@/hooks/use-packing-checklist";
+import { useReadingMode } from "@/hooks/use-reading-mode";
 import { CheckpointList } from "@/components/section-checkpoints";
 import { GlobalSearch } from "@/components/global-search";
 import { NAV_ITEMS, NAV_IDS } from "@/data/nav-items";
@@ -110,6 +111,7 @@ export function SiteNav() {
             <div className="flex items-center gap-1">
               <ChecklistProgressBadge />
               <GlobalSearch />
+              <ReadingModeToggle />
               <ThemeToggle />
               {/* Menú móvil */}
               <Sheet open={open} onOpenChange={setOpen}>
@@ -188,5 +190,27 @@ function ChecklistProgressBadge() {
       </span>
       <span className="tabular-nums">{progress}%</span>
     </Link>
+  );
+}
+
+/** Toggle del modo lectura: oculta widgets interactivos para una vista limpia. */
+function ReadingModeToggle() {
+  const { enabled, toggle, mounted } = useReadingMode();
+  if (!mounted) return <div className="h-9 w-9" />;
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={toggle}
+      aria-label={enabled ? "Salir del modo lectura" : "Activar modo lectura"}
+      aria-pressed={enabled}
+      className={cn(
+        "h-9 w-9",
+        enabled && "bg-accent/20 text-accent-foreground hover:bg-accent/30"
+      )}
+      title={enabled ? "Modo lectura activo (vista simplificada)" : "Activar modo lectura"}
+    >
+      <BookOpen className="h-4 w-4" />
+    </Button>
   );
 }

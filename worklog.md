@@ -396,3 +396,49 @@ Unresolved issues / next steps:
 - Se podría agregar un mini-juego visual de armado de mochila (drag & drop).
 - Las notas podrían tener categorías (dudas, recordatorios, contactos).
 - Se podría agregar un modo "solo lectura" para compartir info rápida.
+
+---
+Task ID: 9
+Agent: Z.ai Code (cron webDevReview)
+Task: QA + modo lectura (vista simplificada), timeline con conexión visual entre días.
+
+Work Log:
+- Revisé worklog.md previo (rondas 1-8): proyecto con 18 secciones, notas con backup, dashboard, compartir progreso.
+- QA con agent-browser: proyecto estable, sin errores de runtime, lint 0/0.
+
+Nuevas features (FEAT):
+1. **Modo lectura (vista simplificada)** (use-reading-mode.ts + reading-mode-banner.tsx + hide-in-reading-mode.tsx):
+   - Hook `useReadingMode` con persistencia en localStorage y sincronización entre componentes vía CustomEvent.
+   - Botón toggle en la nav (icono BookOpen) que activa/desactiva el modo.
+   - Banner amarillo que aparece cuando el modo está activo, con botón "Salir".
+   - Componente `HideInReadingMode` que envuelve los widgets interactivos (FloatingActions, SectionCheckpoints, QuickAccessWidget, NotesWidget) y los oculta cuando el modo lectura está activo.
+   - Permite una vista limpia sin distracciones para leer la guía tranquilamente.
+   - Verificado: al activar el modo, los widgets desaparecen; al desactivar, vuelven a aparecer.
+
+Mejoras de estilo (STYLE):
+- **Timeline con conexión visual entre días** (weekend-timeline.tsx): añadí líneas conectoras horizontales entre los botones de Viernes/Sábado/Domingo (solo desktop). Las líneas se colorean de azul primario cuando uno de los días adyacentes está activo, dando una sensación de flujo temporal. Usé React.Fragment para insertar las líneas entre los botones sin romper el flex.
+
+Arquitectura:
+- Nuevo hook: `src/hooks/use-reading-mode.ts` (useReadingMode: enabled, setEnabled, toggle, mounted).
+- Nuevo componente: `src/components/hide-in-reading-mode.tsx` (wrapper que oculta contenido).
+- Nuevo componente: `src/components/reading-mode-banner.tsx` (banner amarillo con botón salir).
+- site-nav.tsx: añadido ReadingModeToggle (botón BookOpen en nav).
+- page.tsx: envuelve widgets interactivos en HideInReadingMode, añade ReadingModeBanner.
+- weekend-timeline.tsx: selector de día con líneas conectoras entre botones.
+
+Verificación:
+- Lint: 0 errores, 0 warnings.
+- Dev server: sin errores de runtime.
+- agent-browser: modo lectura activa banner amarillo "MODO LECTURA ACTIVO"; widgets (checkpoint, notes) se ocultan correctamente; al salir del modo, widgets vuelven; timeline con líneas conectoras visibles entre días; mobile responsive (390px) confirmado.
+- VLM confirmó: "banner amarillo con MODO LECTURA ACTIVO y botón Salir"; "3 días con línea conectora entre ellos".
+
+Stage Summary:
+- Ronda 9 completada: 1 nueva feature (modo lectura) + 1 mejora de estilo (timeline con conexiones).
+- Proyecto ahora tiene un modo de vista simplificada para lectura sin distracciones, ideal para personas que quieren consumir el contenido sin interactividad.
+- Timeline más visual con flujo temporal entre días.
+
+Unresolved issues / next steps:
+- Reemplazar placeholders de datos logísticos con datos reales.
+- Se podría agregar un mini-juego visual de armado de mochila (drag & drop).
+- El modo lectura podría tener un botón "volver arriba" simplificado.
+- Se podría agregar un modo "alto contraste" para accesibilidad.
