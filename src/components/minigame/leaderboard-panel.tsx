@@ -46,23 +46,23 @@ export function LeaderboardPanel({ localLeaderboard, globalStats, lastScore }: P
       </div>
 
       {/* AVG */}
-      <div className="flex items-center justify-between rounded-xl bg-[#1E2026] px-4 py-2.5">
+      <div className="flex items-center justify-between rounded-xl bg-muted px-4 py-2.5">
         <div className="flex items-center gap-2">
-          <TrendingUp className="h-4 w-4 text-[#FF8C00]" />
-          <span className="text-xs font-bold uppercase tracking-wide text-[#8B8F98]">Score promedio</span>
+          <TrendingUp className="h-4 w-4 text-primary" />
+          <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Score promedio</span>
         </div>
-        <span className="font-display text-lg tabular-nums text-[#FF8C00]">
+        <span className="font-display text-lg tabular-nums text-primary">
           {globalStats.avgScore > 0 ? globalStats.avgScore.toLocaleString() : "—"}
         </span>
       </div>
 
       {/* Toggle online/local */}
-      <div className="flex gap-1 rounded-xl bg-[#16181D] p-1">
+      <div className="flex gap-1 rounded-xl bg-card p-1">
         <button
           onClick={() => setView("online")}
           className={cn(
             "flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold uppercase tracking-wide transition-colors",
-            view === "online" ? "bg-[#FF8C00] text-black" : "text-[#8B8F98] hover:text-white"
+            view === "online" ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:text-foreground"
           )}
         >
           <Globe className="h-3.5 w-3.5" />
@@ -72,7 +72,7 @@ export function LeaderboardPanel({ localLeaderboard, globalStats, lastScore }: P
           onClick={() => setView("local")}
           className={cn(
             "flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold uppercase tracking-wide transition-colors",
-            view === "local" ? "bg-[#FF8C00] text-black" : "text-[#8B8F98] hover:text-white"
+            view === "local" ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:text-foreground"
           )}
         >
           <Trophy className="h-3.5 w-3.5" />
@@ -84,7 +84,7 @@ export function LeaderboardPanel({ localLeaderboard, globalStats, lastScore }: P
         <button
           onClick={loadOnline}
           disabled={loading}
-          className="flex w-full items-center justify-center gap-1.5 rounded-lg py-2 text-xs text-[#8B8F98] transition-colors hover:text-white"
+          className="flex w-full items-center justify-center gap-1.5 rounded-lg py-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
         >
           <RefreshCw className={cn("h-3 w-3", loading && "animate-spin")} />
           {loading ? "Cargando..." : "Actualizar ranking"}
@@ -93,9 +93,9 @@ export function LeaderboardPanel({ localLeaderboard, globalStats, lastScore }: P
 
       {/* Ranking list */}
       {entries.length === 0 ? (
-        <div className="rounded-xl border border-[#2C2F36] bg-[#16181D] p-8 text-center">
+        <div className="rounded-xl border border-border bg-card p-8 text-center">
           <Trophy className="mx-auto mb-2 h-8 w-8 text-[#2C2F36]" />
-          <p className="text-sm text-[#8B8F98]">
+          <p className="text-sm text-muted-foreground">
             {view === "online" ? "Todavía no hay partidas globales. ¡Sé el primero!" : "Todavía no hay partidas locales."}
           </p>
         </div>
@@ -113,47 +113,47 @@ export function LeaderboardPanel({ localLeaderboard, globalStats, lastScore }: P
                 className={cn(
                   "flex items-center gap-3 rounded-lg px-3 py-2.5 transition-all",
                   isLast
-                    ? "bg-[#1E2026] ring-1 ring-[#FF8C00]"
+                    ? "bg-muted ring-2 ring-accent"
                     : rank <= 3
-                      ? "bg-[#1E2026]"
-                      : "bg-[#16181D]"
+                      ? "bg-muted"
+                      : "bg-card"
                 )}
               >
                 {/* Rank */}
                 <div className={cn(
                   "grid h-7 w-7 shrink-0 place-items-center rounded-full font-display text-xs font-bold",
-                  rank === 1 && "bg-[#FFD700] text-black",
-                  rank === 2 && "bg-[#C0C0C0] text-black",
-                  rank === 3 && "bg-[#CD7F32] text-white",
-                  rank > 3 && "bg-[#2C2F36] text-[#8B8F98]"
+                  rank === 1 && "bg-[#FFD700] text-accent-foreground",
+                  rank === 2 && "bg-[#C0C0C0] text-accent-foreground",
+                  rank === 3 && "bg-[#CD7F32] text-foreground",
+                  rank > 3 && "bg-[#2C2F36] text-muted-foreground"
                 )}>
                   {rank}
                 </div>
 
                 {/* Info */}
                 <div className="flex-1 min-w-0">
-                  <p className="truncate text-sm font-bold text-white">
+                  <p className="truncate text-sm font-bold text-foreground">
                     {entry.name || "Voluntarix"}
                   </p>
-                  <p className="text-[10px] text-[#8B8F98]">
+                  <p className="text-[10px] text-muted-foreground">
                     {entry.mode === "career" ? "Trayectoria" : "Rápida"} · {entry.role}
                   </p>
                 </div>
 
                 {/* Trofeos */}
                 {entry.trophies.length > 0 && (
-                  <div className="hidden items-center gap-0.5 text-[10px] text-[#8B8F98] sm:flex">
-                    <Trophy className="h-3 w-3 text-[#FF8C00]" />
+                  <div className="hidden items-center gap-0.5 text-[10px] text-muted-foreground sm:flex">
+                    <Trophy className="h-3 w-3 text-primary" />
                     {entry.trophies.length}
                   </div>
                 )}
 
                 {/* Score */}
                 <div className="text-right">
-                  <span className="font-display text-base tabular-nums text-[#FF8C00]">
+                  <span className="font-display text-base tabular-nums text-primary">
                     {entry.score.toLocaleString()}
                   </span>
-                  <span className="ml-0.5 text-[10px] text-[#8B8F98]">pts</span>
+                  <span className="ml-0.5 text-[10px] text-muted-foreground">pts</span>
                 </div>
               </motion.div>
             );
@@ -163,12 +163,12 @@ export function LeaderboardPanel({ localLeaderboard, globalStats, lastScore }: P
 
       {/* Tu posición si no estás en top 20 */}
       {lastRank !== undefined && lastRank > 20 && (
-        <div className="flex items-center gap-3 rounded-lg bg-[#1E2026] px-3 py-2.5 ring-1 ring-[#FF8C00]">
-          <div className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#FF8C00] font-display text-xs font-bold text-black">
+        <div className="flex items-center gap-3 rounded-lg bg-muted px-3 py-2.5 ring-2 ring-accent">
+          <div className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent font-display text-xs font-bold text-accent-foreground">
             {lastRank}
           </div>
-          <p className="flex-1 text-sm font-bold text-white">Tu posición</p>
-          <span className="font-display text-base tabular-nums text-[#FF8C00]">
+          <p className="flex-1 text-sm font-bold text-foreground">Tu posición</p>
+          <span className="font-display text-base tabular-nums text-primary">
             {lastScore?.toLocaleString()}
           </span>
         </div>
@@ -179,12 +179,12 @@ export function LeaderboardPanel({ localLeaderboard, globalStats, lastScore }: P
 
 function StatCard({ icon: Icon, label, value, color }: { icon: React.ComponentType<{ className?: string }>; label: string; value: string; color: string }) {
   return (
-    <div className="rounded-xl bg-[#16181D] p-3">
+    <div className="rounded-xl bg-card p-3">
       <div className="mb-1.5 grid h-8 w-8 place-items-center rounded-lg" style={{ backgroundColor: color + "15", color }}>
         <Icon className="h-4 w-4" />
       </div>
-      <p className="text-[9px] font-bold uppercase tracking-wide text-[#8B8F98]">{label}</p>
-      <p className="font-display text-lg tabular-nums text-white">{value}</p>
+      <p className="text-[9px] font-bold uppercase tracking-wide text-muted-foreground">{label}</p>
+      <p className="font-display text-lg tabular-nums text-foreground">{value}</p>
     </div>
   );
 }

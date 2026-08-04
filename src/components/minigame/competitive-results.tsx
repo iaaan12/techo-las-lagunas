@@ -80,7 +80,7 @@ export function CompetitiveResults({ session, summary, onPlayAgain }: Props) {
   return (
     <div className="space-y-4">
       {/* Tabs */}
-      <div className="flex gap-1 rounded-xl bg-[#16181D] p-1">
+      <div className="flex gap-1 rounded-xl bg-card p-1">
         {([
           { id: "results" as const, label: "Resultados" },
           { id: "trophies" as const, label: `Trofeos (${allTrophies.length})` },
@@ -91,7 +91,7 @@ export function CompetitiveResults({ session, summary, onPlayAgain }: Props) {
             onClick={() => { vibrate(10); setTab(t.id); }}
             className={cn(
               "flex-1 rounded-lg py-2 text-xs font-bold uppercase tracking-wide transition-colors sm:text-sm",
-              tab === t.id ? "bg-[#FF8C00] text-black" : "text-[#8B8F98] hover:text-white"
+              tab === t.id ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:text-foreground"
             )}
           >
             {t.label}
@@ -103,40 +103,40 @@ export function CompetitiveResults({ session, summary, onPlayAgain }: Props) {
       {tab === "results" && (
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
           {/* Score card — estilo Copero OVR */}
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1E2026] to-[#0A0B0D] p-6 text-center border border-[#2C2F36]">
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-primary/70 p-6 text-center border border-border">
             {isPersonalBest && (
               <motion.div
                 initial={{ scale: 0, rotate: -10 }}
                 animate={{ scale: 1, rotate: -5 }}
                 transition={{ delay: 0.3, type: "spring" }}
-                className="absolute right-4 top-4 rounded-full bg-[#FF8C00] px-3 py-1 text-xs font-bold uppercase text-black"
+                className="absolute right-4 top-4 rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase text-accent-foreground"
               >
                 ¡Nuevo récord!
               </motion.div>
             )}
-            <p className="text-[10px] font-bold uppercase tracking-widest text-[#8B8F98]">Score final</p>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Score final</p>
             <motion.p
               initial={{ scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-              className="font-display text-6xl tabular-nums leading-none text-[#FF8C00] sm:text-7xl"
+              className="font-display text-6xl tabular-nums leading-none text-primary sm:text-7xl"
             >
               {score.toLocaleString()}
             </motion.p>
             <div className="mt-3 flex items-center justify-center gap-4">
-              <div className="flex items-center gap-1 text-xs text-[#8B8F98]">
-                <Trophy className="h-3.5 w-3.5 text-[#FF8C00]" />
+              <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                <Trophy className="h-3.5 w-3.5 text-primary" />
                 {formatRank(rank)} local
               </div>
               {onlineRank !== null && (
-                <div className="flex items-center gap-1 text-xs text-[#8B8F98]">
+                <div className="flex items-center gap-1 text-xs text-muted-foreground">
                   <Globe className="h-3.5 w-3.5 text-[#2196F3]" />
                   {formatRank(onlineRank)} global
                 </div>
               )}
             </div>
             {globalStats.totalGames > 1 && (
-              <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#1E2026] px-3 py-1 text-xs text-[#8B8F98]">
+              <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground">
                 <TrendingUp className="h-3.5 w-3.5" />
                 Tu promedio: {globalStats.avgScore.toLocaleString()} pts
               </div>
@@ -145,23 +145,23 @@ export function CompetitiveResults({ session, summary, onPlayAgain }: Props) {
 
           {/* Stats grid — estilo Copero */}
           <div className="grid grid-cols-3 gap-2">
-            <div className="rounded-xl bg-[#16181D] p-3 text-center">
-              <p className="text-[9px] font-bold uppercase text-[#8B8F98]">Modo</p>
-              <p className="font-display text-sm uppercase text-white">{session.mode === "career" ? "Trayectoria" : "Rápida"}</p>
+            <div className="rounded-xl bg-card p-3 text-center">
+              <p className="text-[9px] font-bold uppercase text-muted-foreground">Modo</p>
+              <p className="font-display text-sm uppercase text-foreground">{session.mode === "career" ? "Trayectoria" : "Rápida"}</p>
             </div>
-            <div className="rounded-xl bg-[#16181D] p-3 text-center">
-              <p className="text-[9px] font-bold uppercase text-[#8B8F98]">Rol final</p>
-              <p className="font-display text-sm uppercase text-white truncate">{summary.roleProgression[summary.roleProgression.length - 1] || "—"}</p>
+            <div className="rounded-xl bg-card p-3 text-center">
+              <p className="text-[9px] font-bold uppercase text-muted-foreground">Rol final</p>
+              <p className="font-display text-sm uppercase text-foreground truncate">{summary.roleProgression[summary.roleProgression.length - 1] || "—"}</p>
             </div>
-            <div className="rounded-xl bg-[#16181D] p-3 text-center">
-              <p className="text-[9px] font-bold uppercase text-[#8B8F98]">Logros</p>
-              <p className="font-display text-sm uppercase text-[#FF8C00]">{session.player.achievements.length}</p>
+            <div className="rounded-xl bg-card p-3 text-center">
+              <p className="text-[9px] font-bold uppercase text-muted-foreground">Logros</p>
+              <p className="font-display text-sm uppercase text-primary">{session.player.achievements.length}</p>
             </div>
           </div>
 
           {/* Frase final */}
-          <div className="rounded-xl border-l-2 border-[#FF8C00] bg-[#16181D] px-5 py-3">
-            <p className="text-sm italic text-[#8B8F98]">&ldquo;{summary.finalPhrase}&rdquo;</p>
+          <div className="rounded-xl border-l-2 border-accent bg-card px-5 py-3">
+            <p className="text-sm italic text-muted-foreground">&ldquo;{summary.finalPhrase}&rdquo;</p>
           </div>
 
           {/* Trofeos nuevos */}
@@ -170,9 +170,9 @@ export function CompetitiveResults({ session, summary, onPlayAgain }: Props) {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.5 }}
-              className="rounded-xl border border-[#FF8C00] bg-[#FF8C00]/10 p-4"
+              className="rounded-xl border border-accent bg-accent/10 p-4"
             >
-              <p className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[#FF8C00]">
+              <p className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-primary">
                 <Trophy className="h-4 w-4" />
                 {newTrophies.length === 1 ? "¡Nuevo trofeo!" : `¡${newTrophies.length} nuevos trofeos!`}
               </p>
@@ -195,21 +195,21 @@ export function CompetitiveResults({ session, summary, onPlayAgain }: Props) {
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             <button
               onClick={() => { vibrate(15); onPlayAgain(); }}
-              className="flex h-12 items-center justify-center gap-2 rounded-xl bg-[#FF8C00] text-sm font-bold text-black transition-colors hover:bg-[#FF8C00]/90"
+              className="flex h-12 items-center justify-center gap-2 rounded-xl bg-accent text-sm font-bold text-accent-foreground transition-colors hover:bg-accent/90"
             >
               <RotateCcw className="h-4 w-4" />
               Jugar de nuevo
             </button>
             <button
               onClick={() => { vibrate(10); setTab("ranking"); }}
-              className="flex h-12 items-center justify-center gap-2 rounded-xl bg-[#1E2026] text-sm font-bold text-white transition-colors hover:bg-[#2C2F36]"
+              className="flex h-12 items-center justify-center gap-2 rounded-xl bg-muted text-sm font-bold text-foreground transition-colors hover:bg-[#2C2F36]"
             >
-              <Crown className="h-4 w-4 text-[#FF8C00]" />
+              <Crown className="h-4 w-4 text-primary" />
               Ver ranking
             </button>
             <Link
               href="/"
-              className="flex h-12 items-center justify-center gap-2 rounded-xl bg-[#16181D] text-sm font-bold text-[#8B8F98] transition-colors hover:text-white"
+              className="flex h-12 items-center justify-center gap-2 rounded-xl bg-card text-sm font-bold text-muted-foreground transition-colors hover:text-foreground"
             >
               <ArrowLeft className="h-4 w-4" />
               Volver
