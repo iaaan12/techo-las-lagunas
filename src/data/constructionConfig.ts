@@ -251,7 +251,7 @@ export const constructionConfig: ConstructionConfig = {
     subtitle: "14, 15 y 16 de agosto de 2026",
     slogan: "Tres días. Seis viviendas. Un barrio construyendo en colectivo.",
     housingCount: 6,
-    barrioName: "Las Lagunas",
+    barrioName: "La Laguna",
     sede: "Salta",
     province: "Salta Capital, Argentina",
     dates: [
@@ -272,40 +272,39 @@ export const constructionConfig: ConstructionConfig = {
       dayName: "Viernes",
       dateLabel: "14 de agosto",
       theme: "Encuentro y preparación",
-      timesPlaceholder: true,
+      timesPlaceholder: false,
       blocks: [
         {
-          time: "[Horario a confirmar]",
+          time: "17:00",
           title: "Acreditación y recibimiento",
           description:
             "Llegada del voluntariado a la escuela sede. Acreditación, entrega de credenciales y bienvenida.",
           icon: "clipboard-check",
         },
         {
-          time: "[Horario a confirmar]",
+          time: "18:00",
           title: "Encuentro de voluntarixs",
           description:
-            "Presentación de equipos, dinámicas de integración y espacio para conocernos antes de salir al barrio.",
+            "Presentación de equipos, dinámicas de integración y espacio para conocernos antes de salir al barrio. HORARIO CONFIRMADO.",
           icon: "users",
         },
         {
-          time: "[Horario a confirmar]",
+          time: "19:30",
           title: "Normas de convivencia",
           description:
             "Repaso de normas de seguridad, convivencia y cuidado. Explicación de cómo funciona el fin de semana.",
           icon: "shield",
         },
         {
-          time: "[Horario a confirmar]",
-          title: "Preparación de cuadrillas",
-          description:
-            "Armado de cuadrillas, asignación de roles y preparación de materiales para la salida del sábado.",
-          icon: "hard-hat",
+          time: "20:30",
+          title: "Cena",
+          description: "Cena compartida en la escuela sede.",
+          icon: "utensils",
         },
         {
-          time: "[Horario a confirmar]",
-          title: "Cena y descanso",
-          description: "Cena compartida, espacio de descanso y preparación para el día de construcción.",
+          time: "21:30",
+          title: "Descanso",
+          description: "Espacio de descanso y preparación para el día de construcción del sábado.",
           icon: "moon",
         },
       ],
@@ -315,52 +314,61 @@ export const constructionConfig: ConstructionConfig = {
       dayName: "Sábado",
       dateLabel: "15 de agosto",
       theme: "Construcción",
-      timesPlaceholder: true,
+      timesPlaceholder: false,
       blocks: [
         {
-          time: "[Horario a confirmar]",
+          time: "07:00",
           title: "Desayuno comunitario",
           description: "Desayuno en la escuela sede. Puntualidad clave para salir al barrio a tiempo.",
           icon: "coffee",
         },
         {
-          time: "[Horario a confirmar]",
+          time: "08:00",
           title: "Salida al barrio",
-          description: "Traslado al barrio Las Lagunas. Llegada, encuentro con las familias y armado de cuadrillas.",
+          description:
+            "Traslado al barrio Las Lagunas. Llegada, encuentro con las familias y armado de cuadrillas. HORARIO CONFIRMADO.",
           icon: "bus",
         },
         {
-          time: "[Horario a confirmar]",
+          time: "08:30",
+          title: "Asignación de cuadrillas y JC",
+          description:
+            "Te enterás quién es tu Jefx de Cuadrilla (JC) y con qué cuadrilla vas a trabajar. Tu JC te guía durante toda la construcción.",
+          icon: "hard-hat",
+        },
+        {
+          time: "09:00",
           title: "Inicio de construcción",
           description: "Comienzo de las tareas constructivas junto a las familias. Trabajo por cuadrillas.",
           icon: "hammer",
         },
         {
-          time: "[Horario a confirmar]",
+          time: "13:00",
           title: "Almuerzo con la familia",
           description: "Almuerzo compartido con la familia de cada vivienda. Espacio de encuentro y charla.",
           icon: "utensils",
         },
         {
-          time: "[Horario a confirmar]",
+          time: "14:30",
           title: "Continuación de tareas",
           description: "Retomamos la construcción. Avance de la jornada según indicaciones de Jefxs y Monitorxs.",
           icon: "hammer",
         },
         {
-          time: "[Horario a confirmar]",
+          time: "18:00",
           title: "Regreso a la escuela",
-          description: "Cierre de la jornada en el barrio, orden de herramientas y regreso a la escuela sede.",
+          description:
+            "Cierre de la jornada en el barrio, orden de herramientas y regreso a la escuela sede. HORARIO CONFIRMADO (o cuando anochezca).",
           icon: "bus",
         },
         {
-          time: "[Horario a confirmar]",
+          time: "19:30",
           title: "Espacios formativos",
           description: "Instancias de reflexión, formación y evaluación del día.",
           icon: "book-open",
         },
         {
-          time: "[Horario a confirmar]",
+          time: "21:00",
           title: "Cena y descanso",
           description: "Cena, descanso y recuperación para el cierre del domingo.",
           icon: "moon",
@@ -372,42 +380,56 @@ export const constructionConfig: ConstructionConfig = {
       dayName: "Domingo",
       dateLabel: "16 de agosto",
       theme: "Cierre y encuentro",
-      timesPlaceholder: true,
+      timesPlaceholder: false,
       blocks: [
         {
-          time: "[Horario a confirmar]",
+          time: "07:00",
           title: "Desayuno y salida",
-          description: "Desayuno en la escuela y salida al barrio para el último día de construcción.",
+          description:
+            "Desayuno en la escuela y salida al barrio para el último día de construcción. HORARIO DE SALIDA CONFIRMADO: 08:00.",
           icon: "coffee",
         },
         {
-          time: "[Horario a confirmar]",
+          time: "08:00",
+          title: "Llegada al barrio",
+          description: "Llegada al barrio Las Lagunas. HORARIO CONFIRMADO.",
+          icon: "bus",
+        },
+        {
+          time: "08:30",
           title: "Continuación de tareas",
           description: "Retomamos las tareas. Avance final de cada vivienda según indicaciones.",
           icon: "hammer",
         },
         {
-          time: "[Horario a confirmar]",
+          time: "13:00",
+          title: "Almuerzo",
+          description: "Almuerzo en el barrio o la escuela según coordinación.",
+          icon: "utensils",
+        },
+        {
+          time: "14:30",
           title: "Terminaciones",
           description: "Detalles finales, terminaciones y revisión de cada vivienda con Monitorxs.",
           icon: "paint-roller",
         },
         {
-          time: "[Horario a confirmar]",
+          time: "16:00",
           title: "Inauguración",
           description: "Acto de entrega e inauguración de las viviendas junto a las familias y el barrio.",
           icon: "home",
         },
         {
-          time: "[Horario a confirmar]",
+          time: "17:00",
           title: "Orden y devolución",
           description: "Limpieza del terreno, orden y devolución de herramientas. Cuidado de los espacios.",
           icon: "package",
         },
         {
-          time: "[Horario a confirmar]",
-          title: "Cierre colectivo",
-          description: "Cierre emocional del fin de semana. Despedida y agradecimiento al barrio.",
+          time: "18:00",
+          title: "Regreso y cierre colectivo",
+          description:
+            "Regreso a la escuela y cierre emocional del fin de semana. Despedida y agradecimiento al barrio. HORARIO CONFIRMADO (o cuando anochezca).",
           icon: "heart",
         },
       ],
@@ -415,25 +437,19 @@ export const constructionConfig: ConstructionConfig = {
   ],
 
   school: {
-    name: "[Escuela sede a confirmar]",
-    addressPlaceholder: "[Dirección de la escuela sede — completar]",
-    mapsLink: "[Link de Google Maps de la escuela sede]",
+    name: "Escuela N° 4811 «Crucero Ara Gral. Belgrano»",
+    addressPlaceholder: "Barrio 2 de Mayo, Salta Capital",
+    mapsLink: "https://www.google.com/maps/place/Escuela+N+%C2%B0+4811+Crucero+Ara+Gral+Belgrano+2+De+Mayo/@-24.8424446,-65.4009903,3161m/data=!3m1!1e3!4m10!1m2!2m1!1sescuelas!3m6!1s0x941bdcad493125f7:0x2f48a363988a905d!8m2!3d-24.842441!4d-65.3914615",
     notes:
       "La escuela sede es el punto de concentración, descanso y comedor durante el fin de semana. Allí se duerme, se desayuna y se organizan las salidas al barrio.",
   },
 
   meetingPoints: [
     {
-      title: "Punto de encuentro — Viernes",
-      description: "[Punto de encuentro para el viernes — completar con dirección y referencia]",
-      mapsLink: "[Link de Google Maps]",
-      notes: "Confirmar horario de llegada con tu Jefx de Cuadrilla.",
-    },
-    {
-      title: "Punto de encuentro — Sábado y Domingo",
-      description: "[Punto de encuentro para salida al barrio — completar]",
-      mapsLink: "[Link de Google Maps]",
-      notes: "La salida al barrio se hace en conjunto desde la escuela sede.",
+      title: "Escuela sede — Los tres días",
+      description: "Escuela N° 4811 «Crucero Ara Gral. Belgrano», Barrio 2 de Mayo, Salta Capital.",
+      mapsLink: "https://www.google.com/maps/place/Escuela+N+%C2%B0+4811+Crucero+Ara+Gral+Belgrano+2+De+Mayo/@-24.8424446,-65.4009903,3161m/data=!3m1!1e3!4m10!1m2!2m1!1sescuelas!3m6!1s0x941bdcad493125f7:0x2f48a363988a905d!8m2!3d-24.842441!4d-65.3914615",
+      notes: "Viernes 17:00 (acreditación) · Sábado y domingo 07:00 (desayuno) y 08:00 (salida al barrio).",
     },
   ],
 
@@ -441,44 +457,58 @@ export const constructionConfig: ConstructionConfig = {
     {
       id: "jt",
       role: "Jefatura de Trabajo (JT)",
-      name: "[Nombre JT — completar]",
-      phone: "[Teléfono JT]",
-      whatsapp: "[WhatsApp JT]",
+      name: "Ian",
+      phone: "3876333305",
+      whatsapp: "https://wa.me/5493876333305",
       situations: ["Emergencias generales", "Decisiones de la construcción", "Situaciones que escapan a tu cuadrilla"],
-      placeholder: true,
+      placeholder: false,
     },
     {
       id: "je",
       role: "Jefx de Escuela (JE)",
-      name: "[Nombre JE — completar]",
-      phone: "[Teléfono JE]",
-      whatsapp: "[WhatsApp JE]",
+      name: "Ian y Mili",
+      phone: "3876333305",
+      whatsapp: "https://wa.me/5493876333305",
       situations: ["Situaciones con el voluntariado", "Convivencia en la escuela", "Organización interna"],
-      placeholder: true,
+      placeholder: false,
+    },
+    {
+      id: "je-mili",
+      role: "Jefx de Escuela (JE)",
+      name: "Mili",
+      phone: "3875845300",
+      whatsapp: "https://wa.me/5493875845300",
+      situations: ["Situaciones con el voluntariado", "Convivencia en la escuela", "Organización interna"],
+      placeholder: false,
     },
     {
       id: "jc",
       role: "Jefx de Cuadrilla (JC)",
-      name: "[Nombre de tu JC — te lo asignan el viernes]",
-      phone: "[Te pasan el contacto el viernes]",
+      name: "Te lo informan el sábado a la mañana",
+      phone: undefined,
       situations: ["Dudas constructivas", "Tareas de tu cuadrilla", "Seguridad en obra"],
       placeholder: true,
     },
     {
+      id: "monitorx",
+      role: "Monitorxs",
+      name: "Joaquín Robu · Eric Ponce",
+      situations: ["Enseñanza de técnicas y herramientas", "Control de calidad de la construcción", "Dudas técnicas durante la obra"],
+      placeholder: false,
+    },
+    {
       id: "logistica",
       role: "Logística",
-      name: "[Nombre Logística — completar]",
-      phone: "[Teléfono Logística]",
+      name: "Mari Valdez · Juampi Alsina · Fran Campos",
       situations: ["Materiales", "Descargas", "Herramientas faltantes"],
-      placeholder: true,
+      placeholder: false,
     },
     {
       id: "intendencia",
       role: "Intendencia",
-      name: "[Nombre Intendencia — completar]",
-      phone: "[Teléfono Intendencia]",
+      name: "Gastón Martínez · Eli Barbosa · Carlita",
       situations: ["Comida", "Limpieza de la escuela", "Espacios de descanso"],
-      placeholder: true,
+      placeholder: false,
     },
   ],
 
@@ -486,7 +516,8 @@ export const constructionConfig: ConstructionConfig = {
     { label: "Emergencias médicas", number: "107" },
     { label: "Policía", number: "911" },
     { label: "Bomberos", number: "100" },
-    { label: "JT — Construcción", number: "[Teléfono JT]" },
+    { label: "JT — Ian", number: "3876333305" },
+    { label: "JE — Mili", number: "3875845300" },
   ],
 
   roles: [
@@ -1040,22 +1071,22 @@ export const constructionConfig: ConstructionConfig = {
   ],
 
   barrio: {
-    name: "Las Lagunas",
+    name: "La Laguna",
     description:
-      "Las Lagunas es un barrio de Salta Capital. Durante este fin de semana vamos a compartir su territorio, sus calles y los espacios cotidianos de las familias que allí viven. Entrar al barrio es entrar al hogar de alguien: hacelo con respeto, humildad y disposición a escuchar.",
+      "La Laguna es un barrio de Salta Capital. Durante este fin de semana vamos a compartir su territorio, sus calles y los espacios cotidianos de las familias que allí viven. Entrar al barrio es entrar al hogar de alguien: hacelo con respeto, humildad y disposición a escuchar.",
     access:
-      "[Datos de accesos al barrio — completar con líneas de colectivo, referencias y cómo llegar desde la escuela sede]",
+      "El barrio La Laguna está ubicado en el sur de Salta Capital. El traslado desde la escuela sede (Barrio 2 de Mayo) se hace en conjunto con toda la cuadrilla, coordinado por Logística. La distancia entre la escuela y el barrio es corta.",
     mobility: [
-      "Confirmar con tu JC el traslado desde la escuela sede al barrio",
+      "El traslado desde la escuela sede al barrio se hace en conjunto, coordinado por Logística",
       "Si vas en vehículo propio, coordinar el estacionamiento con Logística",
-      "Tarjeta SAETA cargada para el transporte público",
+      "Tarjeta SAETA cargada por si necesitás moverte por tu cuenta",
     ],
-    mapsLink: "[Link de Google Maps del barrio Las Lagunas, Salta]",
+    mapsLink: "https://www.google.com/maps/place/La+Laguna,+Salta/@-24.8461365,-65.3923688,790m/data=!3m2!1e3!4b1!4m6!3m5!1s0x941bdcadcc87190d:0xa228a2fbf8571490!8m2!3d-24.8474003!4d-65.3892466!16s%2Fg%2F11y298t81n",
     photos: [
       {
         src: "/images/barrio-1.png",
-        alt: "Vista del barrio Las Lagunas, Salta",
-        caption: "Barrio Las Lagunas — vista ilustrativa",
+        alt: "Vista del barrio La Laguna, Salta",
+        caption: "Barrio La Laguna — vista ilustrativa",
       },
       {
         src: "/images/barrio-2.png",
@@ -1163,7 +1194,7 @@ export const constructionConfig: ConstructionConfig = {
       id: "f13",
       question: "¿Cómo se forman las cuadrillas?",
       answer:
-        "Las cuadrillas se arman el viernes, intentando mezclar experiencia con voluntarixs nuevo. Cada cuadrilla tiene un Jefx de Cuadrilla y, según el tamaño, Monitorxs. Vas a conocer a tu cuadrilla el primer día.",
+        "Las cuadrillas se asignan el sábado a la mañana, cuando llegamos al barrio. Ahí te enterás quién es tu Jefx de Cuadrilla (JC) y con qué cuadrilla vas a trabajar. El JC te guía durante toda la construcción.",
       category: "general",
     },
   ],
@@ -1389,7 +1420,7 @@ export const constructionConfig: ConstructionConfig = {
   ],
 
   links: {
-    whatsappGroup: "[Link del grupo de WhatsApp del voluntariado — completar]",
+    whatsappGroup: "https://chat.whatsapp.com/HUZoChEqqnQBFRc2OWil65",
     shareUrl: "[URL pública de esta web — completar al deployar]",
     instagram: "https://www.instagram.com/techoarg/",
     facebook: "https://www.facebook.com/techoargentina",

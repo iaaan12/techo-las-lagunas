@@ -13,10 +13,7 @@ export const NAV_ITEMS = [
   { id: "convivencia", label: "Convivencia" },
   { id: "barrio", label: "Barrio" },
   { id: "acudir", label: "A quién acudir" },
-  { id: "faq", label: "FAQ" },
-  { id: "glosario", label: "Glosario" },
   { id: "simulador", label: "Simulador" },
-  { id: "voces", label: "Voces" },
   { id: "logros", label: "Logros" },
   { id: "compromiso", label: "Compromiso" },
 ] as const;

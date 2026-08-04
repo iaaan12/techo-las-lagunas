@@ -25,10 +25,7 @@ import { CommunityGuidelines } from "@/sections/community-guidelines";
 import { CoexistenceRules } from "@/sections/coexistence-rules";
 import { KnowTheBarrio } from "@/sections/know-the-barrio";
 import { EmergencyContacts } from "@/sections/emergency-contacts";
-import { FAQ } from "@/sections/faq";
-import { Glossary } from "@/sections/glossary";
 import { SituationSimulator } from "@/sections/situation-simulator";
-import { Testimonials } from "@/sections/testimonials";
 import { AchievementsGallery } from "@/sections/achievements-gallery";
 import { CommitmentCard } from "@/sections/commitment-card";
 
@@ -52,10 +49,7 @@ export default function Home() {
         <CoexistenceRules />
         <KnowTheBarrio />
         <EmergencyContacts />
-        <FAQ />
-        <Glossary />
         <SituationSimulator />
-        <Testimonials />
         <AchievementsGallery />
         <CommitmentCard />
       </main>

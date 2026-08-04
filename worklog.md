@@ -533,3 +533,46 @@ Stage Summary:
 - La sección de video refuerza el mensaje anti-asistencialista mostrando a les verdaderos titulares (las familias).
 - La sección de vivienda da contexto visual sobre qué se construye, con specs claras y un cierre conceptual sobre el sentido de la construcción colectiva.
 - Proyecto ahora tiene 20 secciones.
+
+---
+Task ID: 12
+Agent: Z.ai Code (main, user corrections)
+Task: Correcciones con datos reales: horarios, ubicaciones, personas en roles, teléfonos, WhatsApp, eliminar secciones.
+
+Work Log:
+- Actualicé schedule con horarios de ejemplo y confirmados:
+  - Viernes: 17:00 acreditación, 18:00 encuentro de voluntarixs (CONFIRMADO), 19:30 normas, 20:30 cena, 21:30 descanso.
+  - Sábado: 07:00 desayuno, 08:00 salida al barrio (CONFIRMADO), 08:30 asignación de cuadrillas y JC, 09:00 inicio construcción, 13:00 almuerzo, 14:30 continuación, 18:00 regreso (CONFIRMADO/o anochezca), 19:30 formativos, 21:00 cena.
+  - Domingo: 07:00 desayuno, 08:00 llegada al barrio (CONFIRMADO), 08:30 continuación, 13:00 almuerzo, 14:30 terminaciones, 16:00 inauguración, 17:00 orden, 18:00 regreso y cierre (CONFIRMADO/o anochezca).
+  - timesPlaceholder: false (ya hay horarios reales).
+- JC se informa el sábado a la mañana (no viernes): actualizado en schedule (bloque "Asignación de cuadrillas y JC" el sábado 08:30) y en FAQ f13.
+- Ubicaciones reales con Google Maps:
+  - Barrio: La Laguna, Salta (mapsLink con coordenadas -24.8474003, -65.3892466).
+  - Escuela: Escuela N° 4811 «Crucero Ara Gral. Belgrano», Barrio 2 de Mayo, Salta Capital (mapsLink completo).
+  - barrioName cambiado de "Las Lagunas" a "La Laguna".
+- Personas reales en roles (contacts):
+  - JT: Ian (3876333305, WhatsApp wa.me/5493876333305)
+  - JE: Ian y Mili ( Ian 3876333305, Mili 3875845300 con WhatsApp wa.me/5493875845300)
+  - JC: "Te lo informan el sábado a la mañana" (sin teléfono, placeholder true)
+  - Monitorxs: Joaquín Robu · Eric Ponce
+  - Logística: Mari Valdez · Juampi Alsina · Fran Campos
+  - Intendencia: Gastón Martínez · Eli Barbosa · Carlita
+- Teléfonos solo para Ian (JT) y Mili (JE). Resto sin teléfono.
+- Emergency phones: 107, 911, 100, JT Ian 3876333305, JE Mili 3875845300.
+- WhatsApp group: https://chat.whatsapp.com/HUZoChEqqnQBFRc2OWil65
+- Eliminé secciones: FAQ, Glosario, Voces del voluntariado (Testimonials). Removidas de page.tsx y nav-items.ts.
+- FAQ data sigue en config (referenciada por global search) pero la sección visible se eliminó.
+- Nav items: 17 ahora (antes 20, eliminé faq, glosario, voces).
+
+Verificación:
+- Lint: 0 errores, 0 warnings.
+- Dev server: sin errores de runtime.
+- agent-browser: timeline muestra horarios reales (17:00, 18:00, etc.); contactos muestran Ian como JT con teléfono; secciones faq/glosario/voces eliminadas (verified: all false); mobile responsive (390px) confirmado.
+
+Pendiente para producción (preguntar al usuario):
+- Nombre exacto del barrio: ¿"La Laguna" o "Las Lagunas"? (Google Maps dice "La Laguna" pero el usuario usó "Las Lagunas" en el mensaje original)
+- Confirmar que los horarios de ejemplo (no confirmados) están OK
+- Si hay más contactos con teléfono que quieras agregar
+- Fotos reales del barrio La Laguna
+- URL pública para shareUrl (al deployar)
+- Confirmar cantidad de viviendas (6)
