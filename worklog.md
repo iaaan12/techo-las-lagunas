@@ -157,3 +157,48 @@ Unresolved issues / next steps:
 - Se podría agregar un "modo noche" durante la construcción con info mínima (solo emergencias + mapa).
 - El quick-access widget podría detectar geolocalización para mostrar distancia al barrio.
 - Considerar agregar un mini-juego de armado de mochila visual (drag & drop).
+
+---
+Task ID: 4
+Agent: Z.ai Code (cron webDevReview)
+Task: QA + adición de glosario, sistema de logros/badges desbloqueables, y fix de sync en useLocalStorage.
+
+Work Log:
+- Revisé worklog.md previo (rondas 1-3): proyecto con 15 secciones, gamificación de lectura, quick-access, testimonios, sharing por URL, parallax.
+- QA con agent-browser: proyecto estable, sin errores de runtime ni hydration mismatch. Lint 0/0.
+
+Nuevas features (FEAT):
+1. **Sección 'Glosario del voluntariado'** (glossary.tsx): 16 términos editables en config (Cuadrilla, JC, Monitorx, JT, JE, Intendencia, Logística, Construcción Colectiva, Vivienda de emergencia, Tirantería, Etapa constructiva, Escuela sede, Barrio, Familia, Implementadorx, Relevo). Categorías con colores (Roles/Construcción/Organización/Territorio), filtros tipo pills con contador, buscador, tarjetas expandibles con animación. Agregué `GlossaryTerm` interface y `glossary: GlossaryTerm[]` al config.
+2. **Sistema de logros/badges desbloqueables** (use-achievements.ts + achievements-gallery.tsx): 8 logros editables en config (Primeros pasos, Cuidadxs, Mochila en camino 50%, Mochila lista 100%, Mente segura quiz perfecto, Saber actuar simulador completo, Guía recorrida, Compromiso asumido). Hook `useAchievements` evalúa condiciones automáticamente basándose en otros estados (checklist progress, visited sections, quiz score, simulator answers, commitment). Hook `useReportAchievement` para que otros componentes reporten (quiz score, simulator answers). Gallery con tarjetas (desbloqueadas con icono + check verde, bloqueadas con candado), barra de progreso total, toast de celebración al desbloquear nuevo logro, mensaje final al completar todos.
+3. **DynamicIcon ampliado**: agregué Backpack, PackageCheck, ShieldCheck, Clapperboard, Trophy, Award para los logros.
+
+Fix crítico:
+- **useLocalStorage sync entre instancias**: el hook no sincronizaba múltiples instancias con la misma clave (ej: quiz-best-v1 lo escribía el quiz pero useAchievements no lo leía actualizado). Fix: agregué CustomEvent `techo-ls-sync` que se dispara al escribir + listener en cada instancia + listener nativo `storage` para cross-tab. Verificado: al responder quiz 5/5 y recargar, el logro "Mente segura" se desbloquea correctamente (3/8).
+
+Arquitectura:
+- Nuevos interfaces en config: `GlossaryTerm`, `Achievement`.
+- Nuevos datos en config: `glossary` (16 términos), `achievements` (8 logros).
+- Nuevo hook: `src/hooks/use-achievements.ts` (useAchievements + useReportAchievement).
+- Nuevas secciones: `src/sections/glossary.tsx`, `src/sections/achievements-gallery.tsx`.
+- page.tsx: ahora 17 secciones (Glossary después de FAQ, AchievementsGallery antes de CommitmentCard).
+- nav-items.ts: 17 items ahora (Glosario, Logros).
+- safety-rules.tsx: reporta quiz score a achievements.
+- situation-simulator.tsx: reporta respuestas a achievements.
+
+Verificación:
+- Lint: 0 errores, 0 warnings.
+- Dev server: sin errores de runtime.
+- agent-browser: glosario con 16 términos y filtros funciona; achievements gallery muestra 2/8 → 3/8 al responder quiz correctamente (sync funcionando); mobile responsive (390px) confirmado para glosario y logros.
+- VLM confirmó: "3 logros desbloqueados, contador 3/8, Mente segura desbloqueado con check verde"; "glosario con términos y filtros"; "mobile correctamente optimizado sin overflow".
+
+Stage Summary:
+- Ronda 4 completada: 2 nuevas secciones (Glosario + Logros) + 1 fix crítico de sync.
+- Proyecto ahora tiene 17 secciones con gamificación profunda: el voluntariado no solo lee, sino que desbloquea logros visuales por sus acciones (leer secciones, completar checklist, aprobar quiz, resolver simulador, asumir compromiso).
+- Sistema de logros integrado con todos los componentes interactivos existentes (checklist, quiz, simulador, compromiso, lectura).
+
+Unresolved issues / next steps:
+- Reemplazar placeholders de datos logísticos con datos reales.
+- Se podría agregar un buscador global con atajo Cmd/Ctrl+K.
+- La tarjeta de compromiso podría tener más opciones de personalización (colores, frases).
+- Se podría agregar un mini-juego visual de armado de mochila (drag & drop).
+- Los logros podrían compartirse por WhatsApp individualmente.

@@ -206,6 +206,8 @@ export interface ConstructionConfig {
     badgeText: string;
   };
   testimonials: Testimonial[];
+  glossary: GlossaryTerm[];
+  achievements: Achievement[];
 }
 
 export interface Testimonial {
@@ -215,6 +217,22 @@ export interface Testimonial {
   role: string;
   construction: string;
   year: number;
+}
+
+export interface GlossaryTerm {
+  id: string;
+  term: string;
+  definition: string;
+  category: "rol" | "construccion" | "organizacion" | "territorio";
+}
+
+export interface Achievement {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  /** Condición para desbloquear, evaluada por el hook */
+  condition: "checklist_50" | "checklist_100" | "quiz_perfect" | "simulator_all" | "read_all" | "commitment" | "visit_roles" | "visit_safety";
 }
 
 export const constructionConfig: ConstructionConfig = {
@@ -1420,6 +1438,180 @@ export const constructionConfig: ConstructionConfig = {
       year: 2024,
     },
   ],
+
+  glossary: [
+    {
+      id: "g1",
+      term: "Cuadrilla",
+      definition:
+        "Equipo de voluntarixs que trabaja juntxs durante toda la construcción. Cada cuadrilla tiene un Jefx de Cuadrilla y, según el tamaño, Monitorxs.",
+      category: "organizacion",
+    },
+    {
+      id: "g2",
+      term: "Jefx de Cuadrilla (JC)",
+      definition:
+        "Persona que coordina una cuadrilla y conoce la etapa constructiva. Es tu primera parada para dudas de obra.",
+      category: "rol",
+    },
+    {
+      id: "g3",
+      term: "Monitorx",
+      definition:
+        "Persona que enseña las tareas técnicas de construcción. Transmite el oficio al voluntariado nuevo.",
+      category: "rol",
+    },
+    {
+      id: "g4",
+      term: "Jefatura de Trabajo (JT)",
+      definition:
+        "Conducción general de la construcción. Toma decisiones de mayor escala y coordina a todos los roles.",
+      category: "rol",
+    },
+    {
+      id: "g5",
+      term: "Jefx de Escuela (JE)",
+      definition:
+        "Responsable de la escuela sede y de la convivencia del voluntariado. Cuida los espacios de descanso y comida.",
+      category: "rol",
+    },
+    {
+      id: "g6",
+      term: "Intendencia",
+      definition:
+        "Equipo que cuida la escuela sede: cocina, limpieza y espacios. Garantiza comida y un lugar digno para descansar.",
+      category: "rol",
+    },
+    {
+      id: "g7",
+      term: "Logística",
+      definition:
+        "Equipo que mueve materiales y herramientas entre la escuela y el barrio.",
+      category: "rol",
+    },
+    {
+      id: "g8",
+      term: "Construcción Colectiva",
+      definition:
+        "Fin de semana donde voluntarixs y familias construyen viviendas de emergencia juntos. No es asistencialismo: es organización comunitaria.",
+      category: "organizacion",
+    },
+    {
+      id: "g9",
+      term: "Vivienda de emergencia",
+      definition:
+        "Vivienda construida con materiales nobles (madera, chapa, aislantes) que ofrece dignidad y refugio inmediato a una familia.",
+      category: "construccion",
+    },
+    {
+      id: "g10",
+      term: "Tirantería",
+      definition:
+        "Estructura de madera que forma el esqueleto de la vivienda. Sobre ella se apoyan paredes, techo y aislantes.",
+      category: "construccion",
+    },
+    {
+      id: "g11",
+      term: "Etapa constructiva",
+      definition:
+        "Cada fase de la construcción (ej: bases, tirantería, paredes, techo, terminaciones). Cada etapa la guía el JC y los Monitorxs.",
+      category: "construccion",
+    },
+    {
+      id: "g12",
+      term: "Escuela sede",
+      definition:
+        "Escuela que abre sus puertas para que el voluntariado duerma, coma y se organice durante el fin de semana.",
+      category: "organizacion",
+    },
+    {
+      id: "g13",
+      term: "Barrio",
+      definition:
+        "Territorio donde viven las familias con las que construimos. Entrar al barrio es entrar al hogar de alguien.",
+      category: "territorio",
+    },
+    {
+      id: "g14",
+      term: "Familia",
+      definition:
+        "Familia del barrio con la que construimos la vivienda. No es 'beneficiaria': es parte activa de la construcción.",
+      category: "territorio",
+    },
+    {
+      id: "g15",
+      term: "Implementadorx",
+      definition:
+        "Persona de TECHO que trabajó previamente con la familia y el barrio. Acompaña el vínculo durante la construcción.",
+      category: "rol",
+    },
+    {
+      id: "g16",
+      term: "Relevo",
+      definition:
+        "Cambiar de tarea o descansar cuando una es demasiado exigente. Pedir relevo es cuidarse, no es debilidad.",
+      category: "organizacion",
+    },
+  ],
+
+  achievements: [
+    {
+      id: "a1",
+      title: "Primeros pasos",
+      description: "Visitaste la sección de roles y conocés cómo se organiza la construcción.",
+      icon: "users",
+      condition: "visit_roles",
+    },
+    {
+      id: "a2",
+      title: "Cuidadxs",
+      description: "Leíste las normas de seguridad. Sabés cómo volver entero a casa.",
+      icon: "shield",
+      condition: "visit_safety",
+    },
+    {
+      id: "a3",
+      title: "Mochila en camino",
+      description: "Completaste el 50% del checklist de qué llevar.",
+      icon: "backpack",
+      condition: "checklist_50",
+    },
+    {
+      id: "a4",
+      title: "Mochila lista",
+      description: "Completaste el 100% del checklist. ¡No te falta nada!",
+      icon: "package-check",
+      condition: "checklist_100",
+    },
+    {
+      id: "a5",
+      title: "Mente segura",
+      description: "Respondiste todas las preguntas del quiz de seguridad correctamente.",
+      icon: "shield-check",
+      condition: "quiz_perfect",
+    },
+    {
+      id: "a6",
+      title: "Saber actuar",
+      description: "Completaste todas las situaciones del simulador.",
+      icon: "clapperboard",
+      condition: "simulator_all",
+    },
+    {
+      id: "a7",
+      title: "Guía recorrida",
+      description: "Visitaste todas las secciones de la guía.",
+      icon: "book-open",
+      condition: "read_all",
+    },
+    {
+      id: "a8",
+      title: "Compromiso asumido",
+      description: "Marcaste tu compromiso de cuidar a tu cuadrilla, a la familia, al barrio y a vos mismx.",
+      icon: "heart",
+      condition: "commitment",
+    },
+  ],
 };
 
-export type { ConstructionConfig, DateInfo, ScheduleDay, RoleInfo, PackingCategory, SafetyRule, QuizQuestion, SelfCareTip, WeatherAlert, CommunityPair, CoexistenceRule, ContactInfo, FAQItem, Scenario, BarrioPhoto, Testimonial };
+export type { ConstructionConfig, DateInfo, ScheduleDay, RoleInfo, PackingCategory, SafetyRule, QuizQuestion, SelfCareTip, WeatherAlert, CommunityPair, CoexistenceRule, ContactInfo, FAQItem, Scenario, BarrioPhoto, Testimonial, GlossaryTerm, Achievement };

@@ -10,6 +10,7 @@ import { DynamicIcon } from "@/components/dynamic-icon";
 import { Button } from "@/components/ui/button";
 import { constructionConfig } from "@/data/constructionConfig";
 import { useVibrate } from "@/hooks/use-vibrate";
+import { useReportAchievement } from "@/hooks/use-achievements";
 import { cn } from "@/lib/utils";
 
 export function SafetyRules() {
@@ -85,6 +86,7 @@ export function SafetyRules() {
   function SafetyQuiz() {
     const [answers, setAnswers] = React.useState<Record<string, string>>({});
     const [showResults, setShowResults] = React.useState(false);
+    const { reportQuizScore } = useReportAchievement();
 
     const score = safetyQuiz.reduce(
       (acc, q) =>
@@ -210,6 +212,7 @@ export function SafetyRules() {
               onClick={() => {
                 vibrate([10, 20, 10]);
                 setShowResults(true);
+                reportQuizScore(score);
               }}
               disabled={!allAnswered}
               className="bg-primary"

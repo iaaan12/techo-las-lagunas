@@ -10,11 +10,13 @@ import { DynamicIcon } from "@/components/dynamic-icon";
 import { Button } from "@/components/ui/button";
 import { constructionConfig } from "@/data/constructionConfig";
 import { useVibrate } from "@/hooks/use-vibrate";
+import { useReportAchievement } from "@/hooks/use-achievements";
 import { cn } from "@/lib/utils";
 
 export function SituationSimulator() {
   const { scenarios } = constructionConfig;
   const vibrate = useVibrate();
+  const { reportSimulatorAnswer } = useReportAchievement();
   const [activeId, setActiveId] = React.useState<string | null>(null);
   const [answers, setAnswers] = React.useState<Record<string, string>>({});
 
@@ -120,6 +122,7 @@ export function SituationSimulator() {
                                 if (answered) return;
                                 vibrate(o.correct ? [10, 20, 10] : 30);
                                 setAnswers((p) => ({ ...p, [sc.id]: o.id }));
+                                reportSimulatorAnswer(sc.id, o.id);
                               }}
                               disabled={!!answered}
                               className={cn(
