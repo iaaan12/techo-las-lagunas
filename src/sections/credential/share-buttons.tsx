@@ -5,8 +5,7 @@ import { Download, Share2, MessageCircle, Instagram, Copy, Check } from "lucide-
 import { Button } from "@/components/ui/button";
 import { toPng } from "html-to-image";
 import type { CredentialData } from "./types";
-import { CredentialFront } from "./credential-front";
-import { CredentialBack } from "./credential-back";
+import { VARIANT_STYLES } from "./variants";
 import { toast } from "sonner";
 import { useVibrate } from "@/hooks/use-vibrate";
 
@@ -16,305 +15,290 @@ interface Props {
   backRef: React.RefObject<HTMLDivElement | null>;
 }
 
-export function ShareButtons({ data, frontRef, backRef }: Props) {
+export function ShareButtons({ data }: Props) {
   const [exporting, setExporting] = React.useState<null | string>(null);
   const [copied, setCopied] = React.useState(false);
   const vibrate = useVibrate();
 
-  const waitForRender = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-  /**
-   * Captura un elemento del DOM real (no clonado).
-   * Mueve el elemento a una posición visible temporalmente si está oculto.
-   */
-  const captureRealElement = async (
-    el: HTMLElement,
-    options?: { scale?: number; bg?: string }
-  ): Promise<string> => {
-    const scale = options?.scale ?? 3;
-    const bg = options?.bg ?? "#000";
-
-    // Buscar el contenedor oculto (left: -99999px)
-    const hiddenContainer = document.querySelector('[style*="-99999"]') as HTMLElement | null;
-
-    if (hiddenContainer) {
-      // Reposicionar el contenedor a posición visible
-      const origLeft = hiddenContainer.style.left;
-      hiddenContainer.style.left = "0";
-
-      await waitForRender(600);
-
-      try {
-        const dataUrl = await toPng(el, {
-          quality: 1,
-          pixelRatio: scale,
-          cacheBust: true,
-          backgroundColor: bg,
-          width: el.offsetWidth,
-          height: el.offsetHeight,
-        });
-        return dataUrl;
-      } finally {
-        hiddenContainer.style.left = origLeft;
+  /** Busca el contenedor oculto y devuelve front/back elements. */
+  const getCards = (): { front: HTMLElement; back: HTMLElement } | null => {
+    const hidden = document.querySelector('[style*="-99999"]') as HTMLElement | null;
+    if (!hidden) return null;
+    const cards = hidden.querySelectorAll("div");
+    let front: HTMLElement | null = null;
+    let back: HTMLElement | null = null;
+    cards.forEach((el) => {
+      if (el.style.width === "340px" && el.style.height === "540px") {
+        if (!front) front = el as HTMLElement;
+        else if (!back) back = el as HTMLElement;
       }
-    }
-
-    // Si no hay contenedor oculto, capturar directamente
-    await waitForRender(300);
-    return toPng(el, {
-      quality: 1,
-      pixelRatio: scale,
-      cacheBust: true,
-      backgroundColor: bg,
-      width: el.offsetWidth,
-      height: el.offsetHeight,
     });
+    if (!front) return null;
+    return { front, back: back || front };
   };
 
-  const handleDownloadPNG = async (format: "front" | "both" | "story") => {
+  /** Captura un elemento. Reposiciona el contenedor padre temporalmente. */
+  const capture = async (el: HTMLElement): Promise<string> => {
+    const hidden = el.parentElement;
+    if (!hidden) throw new Error("No parent");
+
+    // Obtener el color de fondo de la variante para usar como backgroundColor
+    const variantStyle = VARIANT_STYLES[data.variant];
+    const bgColor = variantStyle.cardBg;
+
+    const origCss = hidden.style.cssText;
+    // Mover a posición visible
+    hidden.style.cssText = "position:fixed;left:0;top:0;z-index:99999;pointer-events:none;";
+
+    await wait(600);
+
+    try {
+      const dataUrl = await toPng(el, {
+        pixelRatio: 3,
+        cacheBust: true,
+        width: 340,
+        height: 540,
+        backgroundColor: bgColor,
+      });
+      return dataUrl;
+    } finally {
+      hidden.style.cssText = origCss;
+    }
+  };
+
+  /** Descarga un dataURL como archivo. Funciona en móvil y desktop. */
+  const downloadDataUrl = (dataUrl: string, filename: string) => {
+    // Convertir a blob para mejor compatibilidad móvil
+    const byteString = atob(dataUrl.split(",")[1]);
+    const mimeString = dataUrl.split(",")[0].split(":")[1].split(";")[0];
+    const ab = new ArrayBuffer(byteString.length);
+    const ia = new Uint8Array(ab);
+    for (let i = 0; i < byteString.length; i++) {
+      ia[i] = byteString.charCodeAt(i);
+    }
+    const blob = new Blob([ab], { type: mimeString });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    // Limpiar blob URL después de un delay
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const handleDownload = async (format: "front" | "both" | "story") => {
     setExporting(format);
     vibrate(20);
     try {
-      // Buscar los elementos de credencial en la sección oculta de exportación
-      const hiddenContainer = document.querySelector('[style*="-99999"]');
-      if (!hiddenContainer) {
-        toast.error("No se encontró la credencial");
+      const cards = getCards();
+      if (!cards) {
+        toast.error("No se encontró la credencial. Recargá la página.");
         return;
       }
 
-      // El primer div con width:340px es el frente, el segundo es el dorso
-      const cards = hiddenContainer.querySelectorAll('div[style*="340"]');
-      const frontEl = cards[0] as HTMLElement;
-      const backEl = cards[1] as HTMLElement;
-
-      if (!frontEl) {
-        toast.error("No se encontró el frente de la credencial");
-        return;
-      }
-
-      toast.info("Generando imagen...", { description: format });
-
-      let dataUrl: string;
-      let filename: string;
-
+      toast.info("Generando imagen...");
 
       if (format === "front") {
-        dataUrl = await captureRealElement(frontEl, { bg: "#000" });
-        filename = `credencial-${data.firstName || "voluntarix"}-frente.png`;
+        const dataUrl = await capture(cards.front);
+        const filename = `credencial-${data.firstName || "voluntarix"}-frente.png`;
+        downloadDataUrl(dataUrl, filename);
+        toast.success("Descargado ✓");
       } else if (format === "both") {
-        if (!backEl) {
-          toast.error("No se encontró el dorso");
-          return;
-        }
+        // Capturar frente
+        const frontUrl = await capture(cards.front);
+        // Esperar antes de capturar dorso
+        await wait(300);
+        const backUrl = await capture(cards.back);
 
-        const frontUrl = await captureRealElement(frontEl, { bg: "#000" });
-        const backUrl = await captureRealElement(backEl, { bg: "#000" });
-
+        // Combinar en canvas
         const frontImg = await loadImage(frontUrl);
         const backImg = await loadImage(backUrl);
 
-        const gap = 24;
-        const padding = 24;
+        const gap = 20;
+        const pad = 20;
         const canvas = document.createElement("canvas");
-        canvas.width = frontImg.width + backImg.width + gap + padding * 2;
-        canvas.height = Math.max(frontImg.height, backImg.height) + padding * 2;
+        canvas.width = frontImg.width + backImg.width + gap + pad * 2;
+        canvas.height = Math.max(frontImg.height, backImg.height) + pad * 2;
         const ctx = canvas.getContext("2d")!;
 
-        ctx.fillStyle = "#000";
+        ctx.fillStyle = "#111";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(frontImg, padding, padding);
-        ctx.drawImage(backImg, frontImg.width + gap + padding, padding);
+        ctx.drawImage(frontImg, pad, pad);
+        ctx.drawImage(backImg, frontImg.width + gap + pad, pad);
 
-        dataUrl = canvas.toDataURL("image/png");
-        filename = `credencial-${data.firstName || "voluntarix"}-completa.png`;
+        const dataUrl = canvas.toDataURL("image/png");
+        const filename = `credencial-${data.firstName || "voluntarix"}-completa.png`;
+        downloadDataUrl(dataUrl, filename);
+        toast.success("Descargado ✓");
       } else {
         // Historia Instagram 1080x1920
-        const frontUrl = await captureRealElement(frontEl, { bg: "#000" });
+        const frontUrl = await capture(cards.front);
         const frontImg = await loadImage(frontUrl);
 
-        const storyW = 1080;
-        const storyH = 1920;
-        const credW = 440;
+        const W = 1080;
+        const H = 1920;
+        const credW = 460;
         const credH = Math.round((frontImg.height / frontImg.width) * credW);
 
         const canvas = document.createElement("canvas");
-        canvas.width = storyW;
-        canvas.height = storyH;
+        canvas.width = W;
+        canvas.height = H;
         const ctx = canvas.getContext("2d")!;
 
-        const grad = ctx.createLinearGradient(0, 0, 0, storyH);
+        // Fondo gradiente
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
         grad.addColorStop(0, "#0E1B3A");
-        grad.addColorStop(1, "#1B3A8C");
+        grad.addColorStop(0.5, "#1B3A8C");
+        grad.addColorStop(1, "#0E1B3A");
         ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, storyW, storyH);
+        ctx.fillRect(0, 0, W, H);
 
+        // Título
         ctx.fillStyle = "#F5B800";
-        ctx.font = "900 64px Arial, sans-serif";
+        ctx.font = "900 56px Arial, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("LISTX PARA LAS LAGUNAS", storyW / 2, 200);
+        ctx.fillText("LISTX PARA", W / 2, 220);
+        ctx.fillText("LAS LAGUNAS", W / 2, 290);
 
-        ctx.drawImage(frontImg, (storyW - credW) / 2, (storyH - credH) / 2, credW, credH);
+        // Credencial centrada
+        const credX = (W - credW) / 2;
+        const credY = (H - credH) / 2 + 50;
+        ctx.drawImage(frontImg, credX, credY, credW, credH);
 
-        ctx.fillStyle = "rgba(255,255,255,0.7)";
-        ctx.font = "400 28px Arial, sans-serif";
-        ctx.fillText("TECHO Argentina · Salta · 2026", storyW / 2, storyH - 120);
+        // Footer
+        ctx.fillStyle = "rgba(255,255,255,0.6)";
+        ctx.font = "400 26px Arial, sans-serif";
+        ctx.fillText("TECHO Argentina · Salta · 2026", W / 2, H - 100);
 
-        dataUrl = canvas.toDataURL("image/png");
-        filename = `historia-${data.firstName || "voluntarix"}-las-lagunas.png`;
+        const dataUrl = canvas.toDataURL("image/png");
+        const filename = `historia-${data.firstName || "voluntarix"}-las-lagunas.png`;
+        downloadDataUrl(dataUrl, filename);
+        toast.success("Descargado ✓");
       }
-
-      const link = document.createElement("a");
-      link.download = filename;
-      link.href = dataUrl;
-      link.click();
-      toast.success("Descargado", { description: filename });
     } catch (err) {
-      console.error(err);
+      console.error("[download]", err);
       toast.error("No se pudo generar la imagen");
     } finally {
       setExporting(null);
     }
   };
 
-  const getFrontElement = (): HTMLElement | null => {
-    const hiddenContainer = document.querySelector('[style*="-99999"]');
-    if (!hiddenContainer) return null;
-    const cards = hiddenContainer.querySelectorAll('div[style*="340"]');
-    return (cards[0] as HTMLElement) || null;
-  };
-
-  const handleWhatsApp = async () => {
+  const handleShare = async (method: "whatsapp" | "copy" | "share") => {
     vibrate(15);
     try {
-      const frontEl = getFrontElement();
-      if (!frontEl) { toast.error("No se encontró la credencial"); return; }
-      const dataUrl = await captureRealElement(frontEl, { bg: "#000" });
+      const cards = getCards();
+      if (!cards) {
+        toast.error("No se encontró la credencial");
+        return;
+      }
+
+      const dataUrl = await capture(cards.front);
       const blob = await (await fetch(dataUrl)).blob();
       const file = new File([blob], `credencial-${data.firstName || "voluntarix"}.png`, { type: "image/png" });
 
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          text: `¡Mi credencial para la Construcción Colectiva Las Lagunas! 🏗️`,
-        });
-      } else {
-        const text = `¡Estoy listx para la Construcción Colectiva Las Lagunas! 🏗️\n${data.firstName} ${data.lastName} · ${data.role}`;
-        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
-        handleDownloadPNG("front");
+      if (method === "whatsapp") {
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            text: `¡Mi credencial para la Construcción Colectiva Las Lagunas! 🏗️`,
+          });
+        } else {
+          const text = `¡Estoy listx para la Construcción Colectiva Las Lagunas! 🏗️\n${data.firstName} ${data.lastName} · ${data.role}`;
+          window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+          handleDownload("front");
+        }
+      } else if (method === "copy") {
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          setCopied(true);
+          toast.success("Imagen copiada ✓");
+          setTimeout(() => setCopied(false), 2000);
+        } else {
+          toast.error("Tu navegador no soporta copiar imágenes");
+        }
+      } else if (method === "share") {
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: "Mi credencial TECHO",
+            text: `¡Estoy listx para Las Lagunas! 🏗️`,
+          });
+        } else {
+          handleDownload("front");
+        }
       }
     } catch {
-      toast.error("No se pudo compartir");
-    }
-  };
-
-  const handleCopyImage = async () => {
-    vibrate(15);
-    try {
-      const frontEl = getFrontElement();
-      if (!frontEl) { toast.error("No se encontró la credencial"); return; }
-      const dataUrl = await captureRealElement(frontEl, { bg: "#000" });
-      const blob = await (await fetch(dataUrl)).blob();
-      if (navigator.clipboard && window.ClipboardItem) {
-        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-        setCopied(true);
-        toast.success("Imagen copiada al portapapeles");
-        setTimeout(() => setCopied(false), 2000);
-      } else {
-        toast.error("Tu navegador no soporta copiar imágenes");
-      }
-    } catch {
-      toast.error("No se pudo copiar");
-    }
-  };
-
-  const handleWebShare = async () => {
-    vibrate(15);
-    try {
-      const frontEl = getFrontElement();
-      if (!frontEl) { toast.error("No se encontró la credencial"); return; }
-      const dataUrl = await captureRealElement(frontEl, { bg: "#000" });
-      const blob = await (await fetch(dataUrl)).blob();
-      const file = new File([blob], `credencial-${data.firstName || "voluntarix"}.png`, { type: "image/png" });
-
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: "Mi credencial TECHO",
-          text: `¡Estoy listx para Las Lagunas! 🏗️`,
-        });
-      } else {
-        handleDownloadPNG("front");
-      }
-    } catch {
-      // user cancelled
+      // user cancelled or error
     }
   };
 
   return (
     <div className="space-y-3">
-      {/* Export buttons — 1 columna en móvil, 3 en desktop */}
+      {/* Export buttons */}
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-        <Button
-          onClick={() => handleDownloadPNG("front")}
+        <button
+          onClick={() => handleDownload("front")}
           disabled={exporting !== null}
-          className="h-12 bg-accent text-black hover:bg-accent/90"
+          className="flex h-12 items-center justify-center gap-2 rounded-xl bg-accent px-4 text-sm font-bold text-black transition-colors hover:bg-accent/90 disabled:opacity-50"
         >
-          <Download className="mr-2 h-4 w-4 shrink-0" />
+          <Download className="h-4 w-4 shrink-0" />
           <span className="truncate">Frente</span>
-        </Button>
-        <Button
-          onClick={() => handleDownloadPNG("both")}
+        </button>
+        <button
+          onClick={() => handleDownload("both")}
           disabled={exporting !== null}
-          variant="outline"
-          className="h-12 border-white/30 bg-white/5 text-white hover:bg-white/15"
+          className="flex h-12 items-center justify-center gap-2 rounded-xl border-2 border-white/40 bg-white/10 px-4 text-sm font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/20 disabled:opacity-50"
         >
-          <Download className="mr-2 h-4 w-4 shrink-0" />
+          <Download className="h-4 w-4 shrink-0" />
           <span className="truncate">Completa</span>
-        </Button>
-        <Button
-          onClick={() => handleDownloadPNG("story")}
+        </button>
+        <button
+          onClick={() => handleDownload("story")}
           disabled={exporting !== null}
-          variant="outline"
-          className="h-12 border-white/30 bg-white/5 text-white hover:bg-white/15"
+          className="flex h-12 items-center justify-center gap-2 rounded-xl border-2 border-white/40 bg-white/10 px-4 text-sm font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/20 disabled:opacity-50"
         >
-          <Instagram className="mr-2 h-4 w-4 shrink-0" />
+          <Instagram className="h-4 w-4 shrink-0" />
           <span className="truncate">Historia</span>
-        </Button>
+        </button>
       </div>
 
-      {/* Share buttons — 1 columna en móvil, 3 en desktop */}
+      {/* Share buttons */}
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-        <Button
-          onClick={handleWhatsApp}
+        <button
+          onClick={() => handleShare("whatsapp")}
           disabled={exporting !== null}
-          variant="outline"
-          className="h-11 border-green-600/40 text-green-700 dark:text-green-400 hover:bg-green-600/10"
+          className="flex h-11 items-center justify-center gap-2 rounded-xl border-2 border-green-500/50 bg-green-500/10 px-4 text-sm font-bold text-green-400 transition-colors hover:bg-green-500/20 disabled:opacity-50"
         >
-          <MessageCircle className="mr-2 h-4 w-4 shrink-0" />
+          <MessageCircle className="h-4 w-4 shrink-0" />
           <span className="truncate">WhatsApp</span>
-        </Button>
-        <Button
-          onClick={handleCopyImage}
+        </button>
+        <button
+          onClick={() => handleShare("copy")}
           disabled={exporting !== null}
-          variant="outline"
-          className="h-11 border-white/30 text-white hover:bg-white/15"
+          className="flex h-11 items-center justify-center gap-2 rounded-xl border-2 border-white/40 bg-white/10 px-4 text-sm font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/20 disabled:opacity-50"
         >
-          {copied ? <Check className="mr-2 h-4 w-4 text-green-500 shrink-0" /> : <Copy className="mr-2 h-4 w-4 shrink-0" />}
+          {copied ? <Check className="h-4 w-4 shrink-0 text-green-400" /> : <Copy className="h-4 w-4 shrink-0" />}
           <span className="truncate">{copied ? "Copiado" : "Copiar"}</span>
-        </Button>
-        <Button
-          onClick={handleWebShare}
+        </button>
+        <button
+          onClick={() => handleShare("share")}
           disabled={exporting !== null}
-          variant="outline"
-          className="h-11 border-white/30 text-white hover:bg-white/15"
+          className="flex h-11 items-center justify-center gap-2 rounded-xl border-2 border-white/40 bg-white/10 px-4 text-sm font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/20 disabled:opacity-50"
         >
-          <Share2 className="mr-2 h-4 w-4 shrink-0" />
+          <Share2 className="h-4 w-4 shrink-0" />
           <span className="truncate">Compartir</span>
-        </Button>
+        </button>
       </div>
 
       {/* Privacy note */}
-      <p className="text-center text-[11px] text-white/40">
+      <p className="text-center text-[11px] text-white/50">
         🔒 Tus datos nunca salen de este dispositivo.
       </p>
     </div>
@@ -325,7 +309,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => resolve(img);
-    img.onerror = reject;
+    img.onerror = (e) => reject(e);
     img.src = src;
   });
 }

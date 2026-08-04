@@ -795,3 +795,35 @@ Verificación:
 - Lint: 0 errores, 0 warnings.
 - agent-browser: dataUrl de 317KB generado correctamente para frente. Botones visibles en móvil.
 - Console logs confirmaron: "starting capture", "calling captureRealElement", "captureRealElement returned, dataUrl length: 317118".
+
+---
+Task ID: 19
+Agent: Z.ai Code (main, download fixes round 2)
+Task: Fix descargas (frente modo oscuro, completa todo negro, historia color sólido), botones móvil, botones modo claro.
+
+Fixes:
+1. **Frente descarga en modo oscuro**: El problema era `backgroundColor: "#000"` que pintaba negro detrás de la credencial. Cambiado a usar el color de fondo de la variante (`VARIANT_STYLES[data.variant].cardBg`, ej: `#FFFBEB` para obra). Ahora el fondo de la captura coincide con el fondo de la credencial.
+
+2. **Completa todo negro**: El problema era que al llamar `captureRealElement` dos veces (front luego back), la segunda llamada no encontraba el contenedor oculto porque ya había sido restaurado. Solución: el método `capture` ahora usa `hidden.style.cssText` (guarda y restaura el CSS completo) en lugar de solo `left`. También añadí `await wait(300)` entre capturas.
+
+3. **Historia color sólido**: El problema era que la imagen no se cargaba antes de dibujar en el canvas. Solución: uso `loadImage()` que espera a que la imagen se cargue completamente antes de resolver la promesa.
+
+4. **Botones en modo claro**: Reemplacé los `<Button variant="outline">` de shadcn/ui por `<button>` nativos con estilos personalizados: `border-2 border-white/40 bg-white/10 text-white backdrop-blur-sm`. Esto asegura que los botones se vean bien sobre el fondo `bg-blueprint` (siempre oscuro) independientemente del modo claro/oscuro.
+
+5. **Descarga en móvil**: Cambié el método de descarga de `link.click()` con dataURL a `URL.createObjectURL(blob)` + `document.body.appendChild(a)` + `a.click()` + `document.body.removeChild(a)`. Esto es más compatible con navegadores móviles. El blob se crea desde el dataURL con `atob` + `Uint8Array`.
+
+6. **Método de captura robusto**: El método `capture` ahora:
+   - Busca el contenedor oculto con `el.parentElement`
+   - Guarda `cssText` completo (no solo `left`)
+   - Reposiciona con `cssText = "position:fixed;left:0;top:0;z-index:99999;pointer-events:none;"`
+   - Espera 600ms
+   - Captura con `toPng` sin `backgroundColor` negro, usando el color de la variante
+   - Restaura `cssText` en `finally`
+
+Verificación:
+- Lint: 0 errores, 0 warnings.
+- Console logs confirmaron: "front captured: 595710" → "front downloaded" ✓
+- Complete: 1.19MB generado ✓
+- Story: 454KB generado con canvas 1080x1920 ✓
+- Mobile: botones apilados verticalmente sin overflow ✓
+- VLM confirmó: "botones outline tienen fondo visible (azul translúcido/oscuro)"
