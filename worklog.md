@@ -617,3 +617,37 @@ Verificación:
 Stage Summary:
 - Todas las correcciones del usuario aplicadas: roles correctos, nombre Las Lagunas, logo TECHO real, redes actualizadas, secciones rediseñadas con estilo afiche.
 - Proyecto listo para producción (falta solo URL pública al deployar).
+
+---
+Task ID: 14
+Agent: Z.ai Code (main, user corrections round 3)
+Task: Logo oficial TECHO, JT en una sola card, video en color, vivienda sin superposición, tarjeta credential pass.
+
+Work Log:
+- **Logo TECHO oficial**: descargué el SVG real de https://argentina.techo.org/wp-content/uploads/sites/8/2026/04/Capa_1-1-1.svg y lo guardé como public/techo-logo.svg. Actualicé el componente TechoLogo para usar el SVG oficial (img tag). El logo se ve en nav y footer.
+- **JT en una sola card**: uní a Mili e Ian en una sola tarjeta de contacto. La card muestra "Mili e Ian" como nombre y en situations incluye ambos teléfonos: "Mili: 3875845300 · Ian: 3876333305". El botón de WhatsApp abre el chat de Mili, y el teléfono principal es el de Mili. Eliminé la card separada de Mili.
+- **Video en COLOR**: quité el efecto grayscale del video en la sección roles-video. El video ahora se reproduce en color original.
+- **Vivienda sin superposición**: rediseñé la sección vivienda para que la imagen NO se superponga con el texto. Ahora es un layout de 2 columnas: tipografía gigante "La vivienda" a la izquierda, imagen B&W a la derecha (en desktop). En mobile se apila: imagen arriba, texto abajo. La imagen tiene un caption overlay propio en la parte inferior (no superpuesto al título).
+- **Tarjeta credential pass**: rediseñé completamente la tarjeta de compromiso replicando la referencia (656f738f49da60fbfbe028f4302c6aa1.jpg):
+  - Forma rectangular con esquinas redondeadas, aspect ratio 0.63 (vertical)
+  - Inclinación -5° con efecto de stack (tarjeta trasera visible)
+  - Gradiente diagonal: azul marino profundo (#0a1628) → azul TECHO (#1B3A8C) → turquesa (#2dd4bf)
+  - Highlight especular sutil (reflejo de luz diagonal)
+  - Header con labels extremos: "IDENTITY PASS" / "PERMANENT CARD" (izq) y "TECHO" / "SALTA" (der)
+  - Centro: label "VOLUNTARIX" + nombre grande + línea separadora + frase del badge
+  - Metadata grid 2x2: Reference ID (generado), Progreso %, Barrio, Fechas
+  - Footer: "TECHO Argentina" + "Construyendo dignidad" + corazón amarillo
+  - 4 temas de gradiente: Azul TECHO, Atardecer, Comunidad, Noche
+  - Selectores de gradiente y frase actualizados
+  - VLM confirmó: "tarjeta tipo credencial inclinada con gradiente azul oscuro a turquesa, texto blanco con metadatos"
+
+Verificación:
+- Lint: 0 errores, 0 warnings.
+- Dev server: sin errores de runtime.
+- agent-browser: logo TECHO oficial visible en nav; video en color (no B&W); vivienda sin superposición (imagen y texto separados); tarjeta credential pass con gradiente e inclinación; mobile responsive (390px) confirmado.
+- VLM confirmó: "logo TECHO azul visible"; "video muestra tonos de color"; "texto La vivienda a la izquierda e imagen a la derecha sin superponerse"; "tarjeta tipo credencial inclinada con gradiente azul oscuro a turquesa, metadatos visibles".
+
+Stage Summary:
+- Todas las correcciones aplicadas: logo oficial, JT unificado, video en color, vivienda sin superposición, tarjeta credential pass premium.
+- La tarjeta de compromiso ahora replica la estética de la referencia: gradiente, inclinación, stack effect, metadata, highlight especular.
+- Proyecto listo para producción.

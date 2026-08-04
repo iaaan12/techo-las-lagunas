@@ -64,11 +64,11 @@ export function RolesVideo() {
           {/* Video insertado en el centro — rompe la continuidad del texto */}
           <div className="relative z-10 mx-auto -mt-[8vw] max-w-md sm:-mt-[6vw] sm:max-w-lg">
             <div className="overflow-hidden rounded-2xl border-4 border-white bg-black shadow-2xl">
-              {/* Video container */}
+              {/* Video container — COLOR ORIGINAL, sin grayscale */}
               <div className="relative aspect-[9/16] bg-black">
                 <video
                   ref={videoRef}
-                  className="h-full w-full object-cover grayscale"
+                  className="h-full w-full object-cover"
                   loop
                   muted={muted}
                   playsInline

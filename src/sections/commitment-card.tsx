@@ -31,11 +31,27 @@ export function CommitmentCard() {
   const vibrate = useVibrate();
   const cardRef = React.useRef<HTMLDivElement>(null);
 
-  const CARD_THEMES: Record<string, { bg: string; border: string; accent: string; label: string }> = {
-    blue: { bg: "var(--background)", border: "#F5B800", accent: "#1B3A8C", label: "Azul TECHO" },
-    yellow: { bg: "#FFFBEB", border: "#1B3A8C", accent: "#B45309", label: "Amarillo obra" },
-    dark: { bg: "#0E1B3A", border: "#F5B800", accent: "#F5B800", label: "Azul noche" },
-    green: { bg: "#F0FDF4", border: "#0F766E", accent: "#0F766E", label: "Verde comunidad" },
+  const CARD_THEMES: Record<string, { gradient: string; accent: string; label: string }> = {
+    blue: {
+      gradient: "linear-gradient(135deg, #0a1628 0%, #1B3A8C 50%, #2dd4bf 100%)",
+      accent: "#F5B800",
+      label: "Azul TECHO",
+    },
+    sunset: {
+      gradient: "linear-gradient(135deg, #7c2d12 0%, #dc2626 50%, #F5B800 100%)",
+      accent: "#ffffff",
+      label: "Atardecer",
+    },
+    forest: {
+      gradient: "linear-gradient(135deg, #064e3b 0%, #0F766E 50%, #2dd4bf 100%)",
+      accent: "#F5B800",
+      label: "Comunidad",
+    },
+    night: {
+      gradient: "linear-gradient(135deg, #000000 0%, #1e1b4b 50%, #4c1d95 100%)",
+      accent: "#F5B800",
+      label: "Noche",
+    },
   };
 
   const CARD_PHRASES: Record<string, { text: string; label: string }> = {
@@ -47,6 +63,8 @@ export function CommitmentCard() {
 
   const currentTheme = CARD_THEMES[theme] ?? CARD_THEMES.blue;
   const currentPhrase = CARD_PHRASES[phrase] ?? CARD_PHRASES.default;
+
+  const getCardGradient = () => currentTheme.gradient;
 
   React.useEffect(() => setHydrated(true), []);
 
@@ -155,7 +173,7 @@ export function CommitmentCard() {
                 Personalizá tu tarjeta
               </p>
 
-              {/* Selector de color */}
+              {/* Selector de gradiente */}
               <p className="mb-1.5 text-[11px] text-white/60">Color de fondo</p>
               <div className="mb-3 flex flex-wrap gap-2">
                 {Object.entries(CARD_THEMES).map(([key, t]) => (
@@ -169,16 +187,11 @@ export function CommitmentCard() {
                     aria-pressed={theme === key}
                     className="relative h-9 w-9 rounded-lg border-2 transition-all"
                     style={{
-                      backgroundColor: t.bg === "var(--background)" ? "#fff" : t.bg,
-                      borderColor: theme === key ? t.border : "rgba(255,255,255,0.2)",
-                      boxShadow: theme === key ? `0 0 0 2px ${t.border}` : "none",
+                      background: t.gradient,
+                      borderColor: theme === key ? t.accent : "rgba(255,255,255,0.2)",
+                      boxShadow: theme === key ? `0 0 0 2px ${t.accent}` : "none",
                     }}
-                  >
-                    <span
-                      className="absolute bottom-0.5 right-0.5 h-2.5 w-2.5 rounded-full"
-                      style={{ backgroundColor: t.accent }}
-                    />
-                  </button>
+                  />
                 ))}
               </div>
 
@@ -209,119 +222,138 @@ export function CommitmentCard() {
         )}
       </AnimatePresence>
 
-      {/* Tarjeta digital + acciones */}
+      {/* Tarjeta digital + acciones — estilo credential pass */}
       <AnimatePresence>
         {hydrated && committed && (
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ type: "spring", stiffness: 200, damping: 18 }}
-            className="mx-auto mt-10 max-w-md"
+            className="mx-auto mt-10 max-w-sm"
           >
             {/* Confeti de celebración */}
             <CelebrationConfetti />
 
-            {/* La tarjeta */}
-            <div
-              ref={cardRef}
-              className="relative overflow-hidden rounded-3xl border-4 p-6 shadow-2xl"
-              style={{
-                backgroundColor: currentTheme.bg,
-                borderColor: currentTheme.border,
-                color: theme === "dark" ? "#fff" : "var(--foreground)",
-              }}
-            >
-              {/* Número de fondo */}
+            {/* Stack effect: tarjeta trasera */}
+            <div className="relative" style={{ perspective: "1000px" }}>
+              {/* Tarjeta trasera (blanca, visible por izquierda) */}
               <div
-                className="pointer-events-none absolute -right-4 -top-8 font-display text-[10rem] leading-none"
-                style={{ color: `${currentTheme.accent}15` }}
+                className="absolute inset-0 -left-2 -top-2 rounded-2xl border-2 opacity-30"
+                style={{
+                  backgroundColor: "rgba(255,255,255,0.1)",
+                  borderColor: "rgba(255,255,255,0.2)",
+                  transform: "rotate(-3deg)",
+                }}
+                aria-hidden="true"
+              />
+
+              {/* La tarjeta principal — inclinada con gradiente */}
+              <div
+                ref={cardRef}
+                className="relative overflow-hidden rounded-2xl shadow-2xl"
+                style={{
+                  transform: "rotate(-5deg)",
+                  background: getCardGradient(),
+                  aspectRatio: "0.63",
+                }}
               >
-                {construction.housingCount}
-              </div>
-              <div className="pointer-events-none absolute inset-0 bg-grid opacity-20" />
-
-              <div className="relative">
-                <div className="mb-3 flex items-center justify-between">
-                  <span
-                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider text-white"
-                    style={{ backgroundColor: currentTheme.accent }}
-                  >
-                    <BadgeCheck className="h-3.5 w-3.5" />
-                    {currentPhrase.text}
-                  </span>
-                  <span
-                    className="font-display text-2xl tabular-nums"
-                    style={{ color: currentTheme.accent }}
-                  >
-                    {progress}%
-                  </span>
-                </div>
-
-                <p
-                  className="text-xs font-bold uppercase tracking-widest"
-                  style={{ color: theme === "dark" ? "rgba(255,255,255,0.6)" : "var(--muted-foreground)" }}
-                >
-                  Voluntarix
-                </p>
-                <h3
-                  className="font-display text-3xl uppercase leading-none"
-                  style={{ color: theme === "dark" ? "#fff" : "var(--foreground)" }}
-                >
-                  {name || "Voluntarix nuevx"}
-                </h3>
-
+                {/* Highlight especular sutil */}
                 <div
-                  className="my-4 h-px"
-                  style={{ backgroundColor: theme === "dark" ? "rgba(255,255,255,0.15)" : "var(--border)" }}
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 40%, transparent 60%, rgba(255,255,255,0.05) 100%)",
+                  }}
+                  aria-hidden="true"
                 />
 
-                <p
-                  className="text-xs font-bold uppercase tracking-widest"
-                  style={{ color: theme === "dark" ? "rgba(255,255,255,0.6)" : "var(--muted-foreground)" }}
-                >
-                  Construcción Colectiva
-                </p>
-                <h4
-                  className="font-display text-xl uppercase leading-tight"
-                  style={{ color: currentTheme.accent }}
-                >
-                  {construction.barrioName}
-                </h4>
-                <p
-                  className="text-sm"
-                  style={{ color: theme === "dark" ? "rgba(255,255,255,0.9)" : "var(--foreground)" }}
-                >
-                  {construction.subtitle}
-                </p>
-                <p
-                  className="text-sm"
-                  style={{ color: theme === "dark" ? "rgba(255,255,255,0.6)" : "var(--muted-foreground)" }}
-                >
-                  {construction.sede} · {construction.province}
-                </p>
+                {/* Contenido de la tarjeta */}
+                <div className="relative flex h-full flex-col justify-between p-5 text-white">
+                  {/* Header: labels extremos */}
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <p className="text-[8px] font-bold uppercase tracking-[0.2em] text-white/60">
+                        Identity Pass
+                      </p>
+                      <p className="mt-0.5 text-[8px] font-bold uppercase tracking-[0.2em] text-white/60">
+                        Permanent Card
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-[8px] font-bold uppercase tracking-[0.2em] text-white/60">
+                        TECHO
+                      </p>
+                      <p className="mt-0.5 text-[8px] font-bold uppercase tracking-[0.2em] text-white/60">
+                        Salta
+                      </p>
+                    </div>
+                  </div>
 
-                <div
-                  className="my-4 h-px"
-                  style={{ backgroundColor: theme === "dark" ? "rgba(255,255,255,0.15)" : "var(--border)" }}
-                />
+                  {/* Centro: nombre + rol */}
+                  <div className="my-3">
+                    <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-white/50">
+                      Voluntarix
+                    </p>
+                    <h3 className="font-display text-2xl uppercase leading-none text-white sm:text-3xl">
+                      {name || "Voluntarix nuevx"}
+                    </h3>
+                    {/* Línea separadora */}
+                    <div className="my-2 h-px bg-white/20" />
+                    <p className="text-[11px] font-light text-white/80">
+                      {currentPhrase.text}
+                    </p>
+                  </div>
 
-                <div className="flex items-center gap-2">
-                  <Heart
-                    className="h-4 w-4 fill-current"
-                    style={{ color: currentTheme.border }}
-                  />
-                  <span
-                    className="text-xs font-medium"
-                    style={{ color: theme === "dark" ? "rgba(255,255,255,0.7)" : "var(--muted-foreground)" }}
-                  >
-                    Construyendo vivienda digna junto a las familias
-                  </span>
+                  {/* Metadata en grid 2x2 */}
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <p className="text-[8px] font-bold uppercase tracking-wider text-white/50">
+                        Reference ID
+                      </p>
+                      <p className="font-mono text-[10px] text-white/90">
+                        #{construction.barrioName.replace(/\s/g, "").toUpperCase().slice(0, 4)}
+                        {String(progress).padStart(2, "0")}
+                        {construction.housingCount}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[8px] font-bold uppercase tracking-wider text-white/50">
+                        Progreso
+                      </p>
+                      <p className="font-mono text-[10px] text-white/90">{progress}%</p>
+                    </div>
+                    <div>
+                      <p className="text-[8px] font-bold uppercase tracking-wider text-white/50">
+                        Barrio
+                      </p>
+                      <p className="text-[10px] text-white/90">{construction.barrioName}</p>
+                    </div>
+                    <div>
+                      <p className="text-[8px] font-bold uppercase tracking-wider text-white/50">
+                        Fechas
+                      </p>
+                      <p className="text-[10px] text-white/90">14-16 ago 2026</p>
+                    </div>
+                  </div>
+
+                  {/* Footer: logo + tagline */}
+                  <div className="mt-3 flex items-end justify-between">
+                    <div>
+                      <p className="font-display text-sm uppercase text-white">
+                        TECHO Argentina
+                      </p>
+                      <p className="text-[7px] uppercase tracking-[0.2em] text-white/50">
+                        Construyendo dignidad
+                      </p>
+                    </div>
+                    <Heart className="h-4 w-4 fill-accent text-accent" />
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Acciones */}
-            <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-2 sm:flex-row">
               <Button
                 onClick={handleDownload}
                 className="h-12 flex-1 bg-accent text-black hover:bg-accent/90"
