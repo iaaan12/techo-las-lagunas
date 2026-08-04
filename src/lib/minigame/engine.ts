@@ -97,7 +97,7 @@ export function checkConditions(
  * - Respeta el capítulo (career) o incluye todos los de chapter 0 (quick).
  * - Respeta el rol requerido si el evento lo define.
  * - Verifica condiciones.
- * - Excluye eventos "once" ya vistos.
+ * - Excluye eventos ya vistos (todos los eventos son de una sola vez por partida).
  */
 export function getAvailableEvents(
   session: GameSession,
@@ -116,8 +116,8 @@ export function getAvailableEvents(
       if (event.chapter !== session.player.chapter) return false;
     }
 
-    // Evento de una sola vez ya visto.
-    if (event.once && seen.has(event.id)) return false;
+    // Todos los eventos son de una sola vez por partida (no se repiten).
+    if (seen.has(event.id)) return false;
 
     // Rol requerido.
     if (event.role && !session.player.currentRoles.includes(event.role)) {
