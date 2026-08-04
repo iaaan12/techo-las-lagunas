@@ -7,26 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useScrollProgress, useActiveSection } from "@/hooks/use-scroll-progress";
 import { usePackingChecklist } from "@/hooks/use-packing-checklist";
+import { CheckpointList } from "@/components/section-checkpoints";
+import { NAV_ITEMS, NAV_IDS } from "@/data/nav-items";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 
-export const NAV_ITEMS = [
-  { id: "inicio", label: "Inicio" },
-  { id: "que-vas-a-vivir", label: "Qué vas a vivir" },
-  { id: "fin-de-semana", label: "Fin de semana" },
-  { id: "checklist", label: "Qué llevar" },
-  { id: "seguridad", label: "Seguridad" },
-  { id: "cuidado", label: "Cuidate" },
-  { id: "familias", label: "Familias" },
-  { id: "convivencia", label: "Convivencia" },
-  { id: "barrio", label: "Barrio" },
-  { id: "acudir", label: "A quién acudir" },
-  { id: "faq", label: "FAQ" },
-  { id: "simulador", label: "Simulador" },
-  { id: "compromiso", label: "Compromiso" },
-];
-
-const NAV_IDS = NAV_ITEMS.map((n) => n.id);
+export { NAV_ITEMS };
 
 function ThemeToggle() {
   const { theme, setTheme } = useTheme();
@@ -164,6 +150,7 @@ export function SiteNav() {
                       </Link>
                     ))}
                   </nav>
+                  <CheckpointList />
                 </SheetContent>
               </Sheet>
             </div>

@@ -9,19 +9,37 @@ import {
 import { Input } from "@/components/ui/input";
 import { constructionConfig } from "@/data/constructionConfig";
 import { motion } from "framer-motion";
+import { useVibrate } from "@/hooks/use-vibrate";
+import { cn } from "@/lib/utils";
+
+const CATEGORIES = [
+  { id: "todas", label: "Todas" },
+  { id: "general", label: "General" },
+  { id: "construccion", label: "Construcción" },
+  { id: "logistica", label: "Logística" },
+  { id: "cuidado", label: "Cuidado" },
+] as const;
 
 export function FAQ() {
   const { faq } = constructionConfig;
   const [query, setQuery] = React.useState("");
+  const [category, setCategory] = React.useState<string>("todas");
+  const vibrate = useVibrate();
 
   const filtered = React.useMemo(() => {
-    if (!query.trim()) return faq;
-    const q = query.toLowerCase();
-    return faq.filter(
-      (f) =>
-        f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q)
-    );
-  }, [query, faq]);
+    let result = faq;
+    if (category !== "todas") {
+      result = result.filter((f) => f.category === category);
+    }
+    if (query.trim()) {
+      const q = query.toLowerCase();
+      result = result.filter(
+        (f) =>
+          f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q)
+      );
+    }
+    return result;
+  }, [query, category, faq]);
 
   return (
     <SectionShell id="faq" className="bg-muted/40">
@@ -32,8 +50,44 @@ export function FAQ() {
         subtitle="Lo que casi todos se preguntan antes de su primera construcción. Si te falta algo, preguntá a tu JC."
       />
 
-      {/* Buscador */}
-      <Reveal className="mb-6">
+      {/* Filtros por categoría + buscador */}
+      <Reveal className="mb-6 space-y-3">
+        <div className="flex flex-wrap gap-2">
+          {CATEGORIES.map((cat) => {
+            const isActive = category === cat.id;
+            const count =
+              cat.id === "todas"
+                ? faq.length
+                : faq.filter((f) => f.category === cat.id).length;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => {
+                  vibrate(8);
+                  setCategory(cat.id);
+                }}
+                aria-pressed={isActive}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-xs font-bold uppercase tracking-wide transition-all",
+                  isActive
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-card text-muted-foreground hover:border-primary/40"
+                )}
+              >
+                {cat.label}
+                <span
+                  className={cn(
+                    "rounded-full px-1.5 text-[10px]",
+                    isActive ? "bg-white/20" : "bg-muted"
+                  )}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         <div className="relative mx-auto max-w-xl">
           <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -52,7 +106,7 @@ export function FAQ() {
           <div className="rounded-2xl border-2 border-dashed border-border p-8 text-center">
             <HelpCircle className="mx-auto mb-2 h-8 w-8 text-muted-foreground" />
             <p className="text-sm text-muted-foreground">
-              No encontramos preguntas para &ldquo;{query}&rdquo;. Probá con otra palabra.
+              No encontramos preguntas para &ldquo;{query}&rdquo;. Probá con otra palabra o cambiá de categoría.
             </p>
           </div>
         ) : (

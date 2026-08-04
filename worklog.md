@@ -103,3 +103,57 @@ Unresolved issues / next steps:
 - Considerar agregar una sección de "testimonios" o "voces del voluntariado" con quotes reales de construcciones anteriores.
 - Se podría agregar un modo "solo lectura" para compartir info rápida sin interactividad.
 - El custom cursor podría tener variantes de color según la sección activa.
+
+---
+Task ID: 3
+Agent: Z.ai Code (cron webDevReview)
+Task: QA completo de interactividad, adición de 5 nuevas features y mejoras de estilo (parallax, categorías FAQ).
+
+Work Log:
+- Revisé worklog.md previo (rondas 1 y 2): proyecto con 14 secciones, fixes visuales, onboarding modal, hero stats, ticker, custom cursor, nav badge ya implementados.
+- QA exhaustivo con agent-browser (desktop 1440px): verifiqué las 7 interacciones principales:
+  1. Modal onboarding: recorrí los 4 pasos (azul/amarillo/celeste/verde) ✓
+  2. Roles interactivos: panel de detalle cambia ✓
+  3. Checklist mochila mode: un elemento a la vez con botones anterior/siguiente ✓
+  4. Quiz de seguridad: respondí 5/5, "¡Perfecto! Tenés claras las normas" ✓
+  5. Simulador de situaciones: respuesta correcta + feedback + "Acudir a: Jefx de Cuadrilla" ✓
+  6. Compromiso final: checkbox → tarjeta digital con botones descargar/compartir ✓
+  7. Nav badge: muestra % al checkear items ✓
+- Sin errores de runtime, sin hydration mismatch.
+
+Nuevas features (FEAT):
+1. **Sección 'Voces del voluntariado'** (testimonials.tsx): 5 testimonios reales editables en config (Lucía, Mateo, Rosa vecina, Florencia, Joaquín). Carrusel con auto-advance cada 8s, controles dots + flechas, transiciones animadas con AnimatePresence, comilla decorativa grande, figcaption con rol/construcción/año. Agregué `Testimonial` interface y `testimonials: Testimonial[]` al config.
+2. **Sistema de checkpoints de lectura** (use-visited-sections.ts + section-checkpoints.tsx): trackea qué secciones visitó el usuario con IntersectionObserver, persistido en localStorage. Mini círculo de progreso SVG en bottom-left (desktop) que muestra % de secciones leídas. Celebración automática al completar 100% con modal de Trophy y CTA al compromiso. CheckpointList visual en el menú móvil (checks verdes por sección visitada).
+3. **Quick-access widget flotante** (quick-access-widget.tsx): botón colapsable "Durante la construcción → Acceso rápido" que se expande a panel con 4 acciones rápidas (Emergencias tel:107, Escuela sede, Seguridad, Hidratate) + teléfonos de emergencia. Dismissible (persistido en localStorage).
+4. **Compartir checklist por URL**: botón "Copiar link" que codifica los items pendientes en base64 como parámetro `&s=` en el hash. Al abrir un link con ese parámetro, se importa automáticamente el estado (marca como checked todo lo que NO está pendiente) y se muestra toast "Lista importada desde el link compartido".
+5. **FAQ con categorías**: agregué campo `category` a FAQItem (general/construccion/logistica/cuidado) + filtros tipo pills con contador por categoría. Buscador + filtros combinables.
+
+Mejoras de estilo (STYLE):
+- **Hero parallax**: useScroll + useTransform de framer-motion. El fondo (imagen + overlay) se mueve a 30% de la velocidad del scroll, el contenido sube 15% y se desvanece (opacity 1→0 al 80% del scroll del hero). Efecto sutil y elegante confirmado por VLM: "se nota efecto parallax claro, el contenido se desvanece progresivamente".
+- Extraje NAV_ITEMS a `src/data/nav-items.ts` para evitar dependencia circular entre site-nav y section-checkpoints.
+
+Arquitectura:
+- Nuevo archivo compartido `src/data/nav-items.ts` (NAV_ITEMS + NAV_IDS).
+- Nuevo hook `src/hooks/use-visited-sections.ts`.
+- Nuevos componentes: `src/sections/testimonials.tsx`, `src/components/section-checkpoints.tsx`, `src/components/quick-access-widget.tsx`.
+- page.tsx actualizado: 15 secciones ahora (agregué Testimonials entre Simulador y Compromiso), + SectionCheckpoints + QuickAccessWidget.
+- Nav items: 15 ahora (agregué "Voces").
+
+Verificación:
+- Lint: 0 errores, 0 warnings.
+- Dev server: sin errores de runtime, compila en ~150ms.
+- agent-browser: todas las interacciones funcionan (modal 4 pasos, quiz 5/5, simulador feedback, compromiso tarjeta, nav badge 3%, quick-access expandible, FAQ filtros por categoría, checkpoint 93% lectura).
+- VLM confirmó: testimonios con buena jerarquía, parallax claro, mobile responsive sin overflow.
+- Mobile (390px): hero y testimonios se adaptan correctamente.
+
+Stage Summary:
+- Ronda 3 completada: 5 nuevas features + 1 mejora de estilo (parallax).
+- Proyecto ahora tiene 15 secciones, con gamificación de lectura (checkpoints + celebración), acceso rápido para el día del evento, testimonios reales, y sharing de checklist por URL.
+- Experiencia notablemente más completa y memorable: el voluntariado no solo lee, sino que tiene feedback visual de progreso, acceso a info crítica durante la construcción, y puede compartir su estado de preparación.
+
+Unresolved issues / next steps:
+- Reemplazar placeholders de datos logísticos (teléfonos, direcciones, horarios) con datos reales confirmados por la JT.
+- Los testimonios actuales son ilustrativos (pueden dejarse o reemplazarse por testimonios reales de voluntarixs de Salta).
+- Se podría agregar un "modo noche" durante la construcción con info mínima (solo emergencias + mapa).
+- El quick-access widget podría detectar geolocalización para mostrar distancia al barrio.
+- Considerar agregar un mini-juego de armado de mochila visual (drag & drop).

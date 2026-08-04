@@ -126,6 +126,7 @@ export interface FAQItem {
   id: string;
   question: string;
   answer: string;
+  category?: "general" | "construccion" | "logistica" | "cuidado";
 }
 
 export interface Scenario {
@@ -204,6 +205,16 @@ export interface ConstructionConfig {
     text: string;
     badgeText: string;
   };
+  testimonials: Testimonial[];
+}
+
+export interface Testimonial {
+  id: string;
+  quote: string;
+  author: string;
+  role: string;
+  construction: string;
+  year: number;
 }
 
 export const constructionConfig: ConstructionConfig = {
@@ -1041,78 +1052,91 @@ export const constructionConfig: ConstructionConfig = {
       question: "¿Necesito experiencia construyendo?",
       answer:
         "Para nada. La mayoría del voluntariado nuevo no tiene experiencia. Vas a estar en una cuadrilla con un Jefx de Cuadrilla y Monitorxs que te enseñan todo. Lo importante es la disposición a aprender y a cuidar.",
+      category: "construccion",
     },
     {
       id: "f2",
       question: "¿Qué pasa si me equivoco?",
       answer:
         "Te equivocás, se avisa, se corrige y se sigue. Construir es un proceso colectivo donde los errores se resuelven juntos. Lo importante es preguntar antes de avanzar si tenés dudas.",
+      category: "construccion",
     },
     {
       id: "f3",
       question: "¿Dónde vamos a dormir?",
       answer:
         "En la escuela sede, en el piso o sobre colchoneta/aislante. Por eso pedimos bolsa de dormir y abrigo. Es parte de la experiencia de convivencia del fin de semana.",
+      category: "logistica",
     },
     {
       id: "f4",
       question: "¿Hay baños?",
       answer:
         "Sí, los baños de la escuela sede. En el barrio, consultá a tu JC sobre los espacios habilitados. Mantenelos limpios: lo que ensuciás, lo limpiás.",
+      category: "logistica",
     },
     {
       id: "f5",
       question: "¿Qué pasa si tengo una alimentación especial?",
       answer:
         "Avisá con anticipación a tu JC o a Intendencia. Vegx, vegetarianx, celíacx, alergias: mientras antes avises, mejor podemos organizarnos.",
+      category: "logistica",
     },
     {
       id: "f6",
       question: "¿Puedo ir solamente un día?",
       answer:
         "La construcción es un proceso de tres días y lo ideal es participar del fin de semana completo. Si por algún motivo no podés algún día, avisá con anticipación a la JT para evaluar cómo integrarte.",
+      category: "general",
     },
     {
       id: "f7",
       question: "¿Qué pasa si llueve?",
       answer:
         "La JT evalúa las condiciones climáticas y decide si se continúa, se pausa o se reorganiza. Si llueve, seguí las indicaciones. Vení preparadx con campera impermeable por las dudas.",
+      category: "logistica",
     },
     {
       id: "f8",
       question: "¿Puedo sacar fotos?",
       answer:
         "Solo con permiso. Nunca saques fotos a las familias ni al barrio sin pedir autorización. Y nunca publiques situaciones personales. El respeto a la privacidad es innegociable.",
+      category: "general",
     },
     {
       id: "f9",
       question: "¿Quién me enseña a usar las herramientas?",
       answer:
         "Tu Jefx de Cuadrilla y los Monitorxs. No uses una herramienta que no te enseñaron a usar. Pedí que te expliquen siempre: es la forma correcta y segura.",
+      category: "construccion",
     },
     {
       id: "f10",
       question: "¿Qué hago si me siento mal?",
       answer:
         "Avisá inmediatamente a tu JC. No te bancés nada. Si es algo grave, el JC contacta a la JT y se activa el protocolo de emergencia. Tu salud es prioridad.",
+      category: "cuidado",
     },
     {
       id: "f11",
       question: "¿Tengo que llevar herramientas?",
       answer:
         "No. Las herramientas las provee la organización. No traigas herramientas eléctricas personales. Si querés traer algo manual (como un martillo), consultá antes con tu JC.",
+      category: "construccion",
     },
     {
       id: "f12",
       question: "¿Qué sucede si no puedo realizar una tarea física?",
       answer:
         "Avisá a tu JC. Hay tareas para todes y no todas requieren esfuerzo físico intenso. No tenés que demostrar nada. Pedí relevo cuando lo necesites.",
+      category: "cuidado",
     },
     {
       id: "f13",
       question: "¿Cómo se forman las cuadrillas?",
       answer:
         "Las cuadrillas se arman el viernes, intentando mezclar experiencia con voluntarixs nuevo. Cada cuadrilla tiene un Jefx de Cuadrilla y, según el tamaño, Monitorxs. Vas a conocer a tu cuadrilla el primer día.",
+      category: "general",
     },
   ],
 
@@ -1348,6 +1372,54 @@ export const constructionConfig: ConstructionConfig = {
     text: "Leí las recomendaciones y me comprometo a cuidar a mi cuadrilla, a la familia, al barrio y a mí mismx.",
     badgeText: "Listx para Las Lagunas",
   },
+
+  testimonials: [
+    {
+      id: "t1",
+      quote:
+        "Llegué sin saber agarrar un martillo. Me tocó una cuadrilla con un Jefx que tenía paciencia de oro. Al final del domingo, la familia nos invitó a compartir un locro. Ese locro pesó más que la casa.",
+      author: "Lucía",
+      role: "Voluntaria nueva",
+      construction: "Construcción Colectiva — Salta",
+      year: 2024,
+    },
+    {
+      id: "t2",
+      quote:
+        "Lo que más me marcó fue el viernes a la noche, cuando nos juntamos todes en la escuela y entendí que no veníamos a 'ayudar'. Veníamos a construir a la par. Ese cambio de cabeza lo sentí acá, en el pecho.",
+      author: "Mateo",
+      role: "Voluntario — Jefatura de Escuela",
+      construction: "Construcción Colectiva — Jujuy",
+      year: 2023,
+    },
+    {
+      id: "t3",
+      quote:
+        "Yo era de la familia. Al principio tenía miedo de que viniera gente que no conocía a mi casa. Pero mi Monitora me preguntaba todo: si quería la puerta acá, si el color iba así. Construimos entre todes. No me olvido más.",
+      author: "Rosa",
+      role: "Vecina del barrio",
+      construction: "Construcción Colectiva — Salta",
+      year: 2024,
+    },
+    {
+      id: "t4",
+      quote:
+        "El sábado al mediodía, el calor apretaba y un compañero se marea. No dijo nada hasta que casi se desmaya. Ahí entendí que ocultar para no parecer débil es lo más peligroso. Pedir relevo es cuidar a la cuadrilla.",
+      author: "Florencia",
+      role: "Monitora",
+      construction: "Construcción Colectiva — Tucumán",
+      year: 2023,
+    },
+    {
+      id: "t5",
+      quote:
+        "El domingo, cuando entregamos la vivienda, la señora lloraba y nos agradecía. Mi JC nos frenó y nos dijo: 'No le hicimos un favor. Construimos juntxs.' Esa frase me cambió para siempre cómo entiendo el voluntariado.",
+      author: "Joaquín",
+      role: "Voluntario — 3ra construcción",
+      construction: "Construcción Colectiva — Salta",
+      year: 2024,
+    },
+  ],
 };
 
-export type { ConstructionConfig, DateInfo, ScheduleDay, RoleInfo, PackingCategory, SafetyRule, QuizQuestion, SelfCareTip, WeatherAlert, CommunityPair, CoexistenceRule, ContactInfo, FAQItem, Scenario, BarrioPhoto };
+export type { ConstructionConfig, DateInfo, ScheduleDay, RoleInfo, PackingCategory, SafetyRule, QuizQuestion, SelfCareTip, WeatherAlert, CommunityPair, CoexistenceRule, ContactInfo, FAQItem, Scenario, BarrioPhoto, Testimonial };

@@ -72,6 +72,30 @@ export function usePackingChecklist() {
   );
   const pendingRequiredCount = requiredItems.filter((r) => !checked[r.id]).length;
 
+  /** Importa estado del checklist desde un parámetro `s` en la URL (base64). */
+  const importFromUrl = React.useCallback(() => {
+    if (typeof window === "undefined") return false;
+    const hash = window.location.hash;
+    const match = hash.match(/s=([^&]+)/);
+    if (!match) return false;
+    try {
+      const decoded = JSON.parse(decodeURIComponent(atob(match[1])));
+      if (!Array.isArray(decoded)) return false;
+      // Los ids en la URL son los PENDIENTES. Marcamos como checked todo lo que NO esté pendiente.
+      const newChecked: Record<string, boolean> = {};
+      ALL_PACKING_IDS.forEach((id) => {
+        if (!decoded.includes(id)) newChecked[id] = true;
+      });
+      setChecked(newChecked);
+      // Limpiar el parámetro de la URL para no re-importar
+      const cleanHash = hash.replace(/&s=[^&]+/, "").replace(/#checklist$/, "#checklist");
+      window.history.replaceState(null, "", `${window.location.pathname}${cleanHash}`);
+      return true;
+    } catch {
+      return false;
+    }
+  }, [setChecked]);
+
   return {
     checked,
     toggle,
@@ -85,6 +109,7 @@ export function usePackingChecklist() {
     pendingItems,
     pendingRequiredCount,
     requiredCount: requiredItems.length,
+    importFromUrl,
     hydrated,
   };
 }

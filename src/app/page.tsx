@@ -6,6 +6,8 @@ import { FloatingActions, SiteFooter } from "@/components/floating-actions";
 import { ServiceWorkerRegister } from "@/components/sw-register";
 import { WelcomeModal } from "@/components/welcome-modal";
 import { CustomCursor } from "@/components/custom-cursor";
+import { SectionCheckpoints } from "@/components/section-checkpoints";
+import { QuickAccessWidget } from "@/components/quick-access-widget";
 import { Hero } from "@/sections/hero";
 import { WhatYouWillLive } from "@/sections/what-you-will-live";
 import { WeekendTimeline } from "@/sections/weekend-timeline";
@@ -19,6 +21,7 @@ import { KnowTheBarrio } from "@/sections/know-the-barrio";
 import { EmergencyContacts } from "@/sections/emergency-contacts";
 import { FAQ } from "@/sections/faq";
 import { SituationSimulator } from "@/sections/situation-simulator";
+import { Testimonials } from "@/sections/testimonials";
 import { CommitmentCard } from "@/sections/commitment-card";
 
 export default function Home() {
@@ -40,10 +43,13 @@ export default function Home() {
         <EmergencyContacts />
         <FAQ />
         <SituationSimulator />
+        <Testimonials />
         <CommitmentCard />
       </main>
       <SiteFooter />
       <FloatingActions />
+      <SectionCheckpoints />
+      <QuickAccessWidget />
       <WelcomeModal />
       <ServiceWorkerRegister />
     </div>

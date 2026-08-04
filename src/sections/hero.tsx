@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ChevronDown, PackageCheck, Hammer, MapPin, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCountdown } from "@/hooks/use-countdown";
@@ -27,6 +27,16 @@ export function Hero() {
   const { construction } = constructionConfig;
   const time = useCountdown(construction.countdownTarget);
   const vibrate = useVibrate();
+  const sectionRef = React.useRef<HTMLElement>(null);
+
+  // Parallax sutil al hacer scroll dentro del hero
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   const scrollToChecklist = () => {
     vibrate(15);
@@ -39,18 +49,23 @@ export function Hero() {
 
   return (
     <section
+      ref={sectionRef}
       id="inicio"
       className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-blueprint pt-24 pb-16 text-white"
     >
-      {/* Imagen de fondo con overlay */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      {/* Imagen de fondo con overlay + parallax */}
+      <motion.div
+        style={{ y: bgY }}
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      >
         <img
           src={construction.heroImage}
           alt=""
           className="absolute inset-0 h-full w-full object-cover opacity-25"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-primary/85 via-primary/70 to-primary/90" />
-      </div>
+      </motion.div>
 
       {/* Formas editoriales de fondo */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -80,7 +95,10 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <motion.div
+        style={{ y: contentY, opacity: contentOpacity }}
+        className="relative mx-auto w-full max-w-6xl px-4 sm:px-6"
+      >
         <div className="max-w-4xl">
           {/* Etiqueta superior */}
           <motion.div
@@ -195,7 +213,7 @@ export function Hero() {
           {/* Stats animadas */}
           <HeroStats />
         </div>
-      </div>
+      </motion.div>
 
       {/* Indicador de scroll */}
       <motion.button

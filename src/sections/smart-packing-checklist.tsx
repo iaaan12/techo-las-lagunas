@@ -4,7 +4,7 @@ import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Check, Copy, Share2, RotateCcw, Backpack, X, ChevronLeft, ChevronRight,
-  PartyPopper, CheckCheck, ListChecks,
+  PartyPopper, CheckCheck, ListChecks, Link2,
 } from "lucide-react";
 import { SectionShell, SectionHeader, Reveal } from "@/components/section-block";
 import { DynamicIcon } from "@/components/dynamic-icon";
@@ -59,11 +59,20 @@ export function SmartPackingChecklist() {
   const { packingCategories } = constructionConfig;
   const {
     checked, toggle, uncheckAll, checkedCount, totalCount, progress, isComplete,
-    pendingItems, pendingRequiredCount, requiredCount, hydrated,
+    pendingItems, pendingRequiredCount, requiredCount, importFromUrl, hydrated,
   } = usePackingChecklist();
   const vibrate = useVibrate();
   const [mochilaMode, setMochilaMode] = React.useState(false);
   const [mochilaIdx, setMochilaIdx] = React.useState(0);
+
+  // Importar estado desde URL si viene con parámetro `s`
+  React.useEffect(() => {
+    if (!hydrated) return;
+    const imported = importFromUrl();
+    if (imported) {
+      toast.success("Lista importada desde el link compartido");
+    }
+  }, [hydrated, importFromUrl]);
 
   const flatItems = React.useMemo(
     () =>
@@ -107,6 +116,26 @@ export function SmartPackingChecklist() {
             .join("\n")}`;
     const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
     window.open(url, "_blank");
+  };
+
+  const handleShareLink = async () => {
+    vibrate(10);
+    // Codificar estado del checklist en URL (base64 de los ids pendientes)
+    const pendingIds = pendingItems.map((i) => i.id);
+    if (pendingIds.length === 0) {
+      toast.success("¡Todo listo! No hay nada para compartir.");
+      return;
+    }
+    const state = btoa(encodeURIComponent(JSON.stringify(pendingIds)));
+    const shareUrl = `${window.location.origin}${window.location.pathname}#checklist&s=${state}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      toast.success("Link con tu lista copiado", {
+        description: "Pegalo en WhatsApp para que alguien vea qué te falta.",
+      });
+    } catch {
+      toast.error("No se pudo copiar el link");
+    }
   };
 
   return (
@@ -172,6 +201,15 @@ export function SmartPackingChecklist() {
             >
               <Share2 className="mr-1.5 h-4 w-4" />
               WhatsApp
+            </Button>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={handleShareLink}
+              className="text-primary"
+            >
+              <Link2 className="mr-1.5 h-4 w-4" />
+              Copiar link
             </Button>
             <Button
               size="sm"

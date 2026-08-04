@@ -1,0 +1,19 @@
+export const NAV_ITEMS = [
+  { id: "inicio", label: "Inicio" },
+  { id: "que-vas-a-vivir", label: "Qué vas a vivir" },
+  { id: "fin-de-semana", label: "Fin de semana" },
+  { id: "checklist", label: "Qué llevar" },
+  { id: "no-llevar", label: "No llevar" },
+  { id: "seguridad", label: "Seguridad" },
+  { id: "cuidado", label: "Cuidate" },
+  { id: "familias", label: "Familias" },
+  { id: "convivencia", label: "Convivencia" },
+  { id: "barrio", label: "Barrio" },
+  { id: "acudir", label: "A quién acudir" },
+  { id: "faq", label: "FAQ" },
+  { id: "simulador", label: "Simulador" },
+  { id: "voces", label: "Voces" },
+  { id: "compromiso", label: "Compromiso" },
+] as const;
+
+export const NAV_IDS = NAV_ITEMS.map((n) => n.id);
