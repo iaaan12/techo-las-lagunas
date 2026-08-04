@@ -26,20 +26,25 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
     const onSync = (e: Event) => {
       const detail = (e as CustomEvent).detail;
       if (detail?.key !== key) return;
-      try {
-        const item = window.localStorage.getItem(key);
-        if (item) setStored(JSON.parse(item));
-      } catch {
-        // ignore
-      }
+      // Diferir para evitar setState durante render de otra instancia
+      setTimeout(() => {
+        try {
+          const item = window.localStorage.getItem(key);
+          if (item) setStored(JSON.parse(item));
+        } catch {
+          // ignore
+        }
+      }, 0);
     };
     const onStorage = (e: StorageEvent) => {
       if (e.key !== key) return;
-      try {
-        setStored(e.newValue ? JSON.parse(e.newValue) : initialValue);
-      } catch {
-        // ignore
-      }
+      setTimeout(() => {
+        try {
+          setStored(e.newValue ? JSON.parse(e.newValue) : initialValue);
+        } catch {
+          // ignore
+        }
+      }, 0);
     };
     window.addEventListener(STORAGE_SYNC_EVENT, onSync as EventListener);
     window.addEventListener("storage", onStorage);

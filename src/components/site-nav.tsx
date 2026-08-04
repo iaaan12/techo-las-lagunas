@@ -8,6 +8,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { useScrollProgress, useActiveSection } from "@/hooks/use-scroll-progress";
 import { usePackingChecklist } from "@/hooks/use-packing-checklist";
 import { CheckpointList } from "@/components/section-checkpoints";
+import { GlobalSearch } from "@/components/global-search";
 import { NAV_ITEMS, NAV_IDS } from "@/data/nav-items";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
@@ -108,6 +109,7 @@ export function SiteNav() {
 
             <div className="flex items-center gap-1">
               <ChecklistProgressBadge />
+              <GlobalSearch />
               <ThemeToggle />
               {/* Menú móvil */}
               <Sheet open={open} onOpenChange={setOpen}>

@@ -42,28 +42,51 @@ export function CommunityGuidelines() {
         </div>
       </Reveal>
 
-      {/* Esto sí / Esto no */}
+      {/* Esto sí / Esto no — layout vertical con divider */}
       <div className="grid gap-4 md:grid-cols-2">
         {communityDoDont.map((pair, i) => (
           <Reveal key={i} delay={i * 0.05}>
-            <div className="grid grid-cols-2 gap-3 rounded-2xl border-2 border-border bg-card p-4 shadow-sm">
-              {/* Esto sí */}
-              <div className="flex flex-col gap-2 rounded-xl bg-green-500/10 p-3">
-                <div className="flex items-center gap-1.5 text-green-700 dark:text-green-400">
-                  <Check className="h-4 w-4" />
-                  <span className="text-xs font-bold uppercase tracking-wider">Esto sí</span>
+            <div className="group relative overflow-hidden rounded-2xl border-2 border-border bg-card shadow-sm transition-shadow hover:shadow-md">
+              {/* Número de fondo */}
+              <span className="pointer-events-none absolute -right-1 -top-2 select-none font-display text-5xl leading-none text-muted/40">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+
+              <div className="relative grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr]">
+                {/* Esto sí */}
+                <div className="flex flex-col gap-2 border-b-2 border-border p-4 sm:border-b-0 sm:border-r-0">
+                  <div className="flex items-center gap-2">
+                    <div className="grid h-7 w-7 place-items-center rounded-lg bg-green-600 text-white">
+                      <Check className="h-4 w-4" />
+                    </div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-green-700 dark:text-green-400">
+                      Esto sí
+                    </span>
+                  </div>
+                  <p className="text-sm font-medium text-foreground">{pair.do}</p>
                 </div>
-                <p className="text-sm font-medium text-foreground">{pair.do}</p>
-              </div>
-              {/* Esto no */}
-              <div className="flex flex-col gap-2 rounded-xl bg-destructive/10 p-3">
-                <div className="flex items-center gap-1.5 text-destructive">
-                  <X className="h-4 w-4" />
-                  <span className="text-xs font-bold uppercase tracking-wider">Esto no</span>
+
+                {/* Divider con icono */}
+                <div className="relative hidden w-px bg-border sm:block">
+                  <div className="absolute left-1/2 top-1/2 grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-border bg-card text-[10px] font-bold text-muted-foreground">
+                    VS
+                  </div>
                 </div>
-                <p className="text-sm font-medium text-foreground line-through decoration-destructive/40">
-                  {pair.dont}
-                </p>
+
+                {/* Esto no */}
+                <div className="flex flex-col gap-2 p-4">
+                  <div className="flex items-center gap-2">
+                    <div className="grid h-7 w-7 place-items-center rounded-lg bg-destructive text-white">
+                      <X className="h-4 w-4" />
+                    </div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-destructive">
+                      Esto no
+                    </span>
+                  </div>
+                  <p className="text-sm font-medium text-muted-foreground line-through decoration-destructive/50">
+                    {pair.dont}
+                  </p>
+                </div>
               </div>
             </div>
           </Reveal>

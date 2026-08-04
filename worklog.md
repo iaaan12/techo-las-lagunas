@@ -202,3 +202,46 @@ Unresolved issues / next steps:
 - La tarjeta de compromiso podría tener más opciones de personalización (colores, frases).
 - Se podría agregar un mini-juego visual de armado de mochila (drag & drop).
 - Los logros podrían compartirse por WhatsApp individualmente.
+
+---
+Task ID: 5
+Agent: Z.ai Code (cron webDevReview)
+Task: QA + buscador global Cmd/Ctrl+K, personalización de tarjeta de compromiso, compartir logros, rediseño community-guidelines, fix de useLocalStorage.
+
+Work Log:
+- Revisé worklog.md previo (rondas 1-4): proyecto con 17 secciones, gamificación de logros, glosario, sync de localStorage.
+- QA con agent-browser: detecté error de consola "Cannot update a component while rendering a different component" en useLocalStorage (onSync llamaba setStored sincrónicamente durante render).
+
+Fix crítico:
+- **useLocalStorage setState-during-render**: el listener onSync del CustomEvent se disparaba sincrónicamente durante setValue, causando que setStored se llamara mientras React renderizaba otra instancia. Fix: envolví los setStored en setTimeout(0) para diferir la actualización al próximo tick. Verificado: el badge "4 Issues" de Next.js desapareció tras reload.
+
+Nuevas features (FEAT):
+1. **Buscador global con atajo Cmd/Ctrl+K** (global-search.tsx): dialog modal con input, índice de búsqueda que incluye secciones (17), FAQ (13), glosario (16), roles (6), normas de seguridad (11) = 63 entradas. Navegación con ↑↓ + Enter, Escape para cerrar, hover con mouse. Botón trigger en nav (desktop con kbd ⌘K, móvil con icono). Footer con atajos de teclado y contador de resultados. Cada resultado tiene icono, título, subtítulo y badge de tipo. Animaciones con AnimatePresence.
+2. **Personalización de tarjeta de compromiso** (commitment-card.tsx): 4 temas de color (Azul TECHO, Amarillo obra, Azul noche, Verde comunidad) con selectores visuales (círculos de color). 4 frases para el badge (Listx para Las Lagunas, Construyo a la par, Cuido a mi cuadrilla, Entro al barrio con respeto). La tarjeta aplica colores dinámicamente (bg, border, accent, texto con contraste para tema dark). Selectores persistidos en localStorage. Aparecen solo después de asumir el compromiso.
+3. **Compartir logros individuales por WhatsApp** (achievements-gallery.tsx): cada tarjeta de logro desbloqueado tiene botón "Compartir" que abre WhatsApp con mensaje "🏆 ¡Desbloqueé el logro [title]! [description] ¿Te sumás? 🏗️".
+
+Mejoras de estilo (STYLE):
+- **Rediseño de community-guidelines "Esto sí / Esto no"**: layout vertical con divider "VS" circular en el medio (desktop), apilado vertical en móvil. Iconos circulares sólidos (verde check, rojo X) en lugar de solo colores de fondo. Numeración grande de fondo (01, 02...). Hover shadow. Más impacto visual y jerarquía clara.
+
+Arquitectura:
+- Nuevo componente: `src/components/global-search.tsx` (índice buildIndex() desde config + NAV_ITEMS).
+- commitment-card.tsx: CARD_THEMES y CARD_PHRASES como objetos, 2 nuevos useLocalStorage (theme, phrase).
+- achievements-gallery.tsx: botón Share2 por logro.
+- site-nav.tsx: import GlobalSearch, agregado al nav.
+
+Verificación:
+- Lint: 0 errores, 0 warnings.
+- Dev server: sin errores de runtime ni console errors (badge "Issues" desapareció).
+- agent-browser: buscador global abre con Ctrl+K, muestra 5 resultados para "cuadrilla"; tarjeta de compromiso cambia de tema (azul→amarillo→azul noche verificado); logros tienen botones "Compartir"; community-guidelines con divider "VS" y numeración; mobile responsive (390px) confirmado.
+- VLM confirmó: "buscador con input y resultados con iconos"; "tarjeta con selectores de color y frase"; "tarjeta azul oscuro con texto blanco"; "community guidelines con iconos circulares verde/rojo y VS en el medio, numeración de fondo"; "mobile correctamente responsivo, tarjetas se apilan verticalmente".
+
+Stage Summary:
+- Ronda 5 completada: 3 nuevas features + 1 fix crítico + 1 rediseño de estilo.
+- Proyecto ahora tiene buscador global (Ctrl+K), tarjeta de compromiso personalizable (4 temas + 4 frases), logros compartibles por WhatsApp, y community-guidelines rediseñado.
+- Experiencia más completa: el voluntariado puede buscar cualquier contenido rápidamente, personalizar su tarjeta de compromiso según su identidad, y compartir sus logros para invitar a otrxs.
+
+Unresolved issues / next steps:
+- Reemplazar placeholders de datos logísticos con datos reales.
+- Se podría agregar un mini-juego visual de armado de mochila (drag & drop).
+- El buscador global podría tener historial de búsquedas recientes.
+- Los temas de tarjeta podrían incluir un tema "personalizado" con color picker.

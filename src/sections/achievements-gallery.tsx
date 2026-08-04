@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Trophy, Lock, Sparkles, Check } from "lucide-react";
+import { Trophy, Lock, Sparkles, Check, Share2 } from "lucide-react";
 import { SectionShell, SectionHeader, Reveal } from "@/components/section-block";
 import { DynamicIcon } from "@/components/dynamic-icon";
 import { useAchievements } from "@/hooks/use-achievements";
@@ -147,6 +147,23 @@ export function AchievementsGallery() {
                 >
                   {isUnlocked ? achievement.description : "Seguí preparándote para desbloquear este logro."}
                 </p>
+
+                {/* Botón compartir (solo si desbloqueado) */}
+                {isUnlocked && (
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      vibrate(12);
+                      const text = `🏆 ¡Desbloqueé el logro "${achievement.title}" en la guía de la Construcción Colectiva Las Lagunas!\n\n${achievement.description}\n\n¿Te sumás? 🏗️`;
+                      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+                    }}
+                    className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-green-600/30 bg-green-600/10 px-2.5 py-1 text-[11px] font-bold text-green-700 transition-colors hover:bg-green-600/20 dark:text-green-400"
+                    aria-label={`Compartir logro ${achievement.title} por WhatsApp`}
+                  >
+                    <Share2 className="h-3 w-3" />
+                    Compartir
+                  </button>
+                )}
               </motion.div>
             </Reveal>
           );

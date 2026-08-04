@@ -23,11 +23,30 @@ export function CommitmentCard() {
     false
   );
   const [name, setName] = useLocalStorage<string>("techo-las-lagunas-name-v1", "");
+  const [theme, setTheme] = useLocalStorage<string>("techo-las-lagunas-card-theme-v1", "blue");
+  const [phrase, setPhrase] = useLocalStorage<string>("techo-las-lagunas-card-phrase-v1", "default");
   const [tempName, setTempName] = React.useState("");
   const [hydrated, setHydrated] = React.useState(false);
   const { progress } = usePackingChecklist();
   const vibrate = useVibrate();
   const cardRef = React.useRef<HTMLDivElement>(null);
+
+  const CARD_THEMES: Record<string, { bg: string; border: string; accent: string; label: string }> = {
+    blue: { bg: "var(--background)", border: "#F5B800", accent: "#1B3A8C", label: "Azul TECHO" },
+    yellow: { bg: "#FFFBEB", border: "#1B3A8C", accent: "#B45309", label: "Amarillo obra" },
+    dark: { bg: "#0E1B3A", border: "#F5B800", accent: "#F5B800", label: "Azul noche" },
+    green: { bg: "#F0FDF4", border: "#0F766E", accent: "#0F766E", label: "Verde comunidad" },
+  };
+
+  const CARD_PHRASES: Record<string, { text: string; label: string }> = {
+    default: { text: commitment.badgeText, label: "Listx para Las Lagunas" },
+    construir: { text: "Construyo a la par", label: "Construyo a la par" },
+    cuidar: { text: "Cuido a mi cuadrilla", label: "Cuido a mi cuadrilla" },
+    barrio: { text: "Entro al barrio con respeto", label: "Respeto al barrio" },
+  };
+
+  const currentTheme = CARD_THEMES[theme] ?? CARD_THEMES.blue;
+  const currentPhrase = CARD_PHRASES[phrase] ?? CARD_PHRASES.default;
 
   React.useEffect(() => setHydrated(true), []);
 
@@ -121,6 +140,75 @@ export function CommitmentCard() {
         </div>
       </Reveal>
 
+      {/* Selectores de personalización de tarjeta (solo si comprometido) */}
+      <AnimatePresence>
+        {hydrated && committed && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="mx-auto mt-6 max-w-md overflow-hidden"
+          >
+            <div className="rounded-2xl border-2 border-white/20 bg-white/5 p-4 backdrop-blur-sm">
+              <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/70">
+                <Sparkles className="h-3.5 w-3.5 text-accent" />
+                Personalizá tu tarjeta
+              </p>
+
+              {/* Selector de color */}
+              <p className="mb-1.5 text-[11px] text-white/60">Color de fondo</p>
+              <div className="mb-3 flex flex-wrap gap-2">
+                {Object.entries(CARD_THEMES).map(([key, t]) => (
+                  <button
+                    key={key}
+                    onClick={() => {
+                      vibrate(10);
+                      setTheme(key);
+                    }}
+                    aria-label={`Tema ${t.label}`}
+                    aria-pressed={theme === key}
+                    className="relative h-9 w-9 rounded-lg border-2 transition-all"
+                    style={{
+                      backgroundColor: t.bg === "var(--background)" ? "#fff" : t.bg,
+                      borderColor: theme === key ? t.border : "rgba(255,255,255,0.2)",
+                      boxShadow: theme === key ? `0 0 0 2px ${t.border}` : "none",
+                    }}
+                  >
+                    <span
+                      className="absolute bottom-0.5 right-0.5 h-2.5 w-2.5 rounded-full"
+                      style={{ backgroundColor: t.accent }}
+                    />
+                  </button>
+                ))}
+              </div>
+
+              {/* Selector de frase */}
+              <p className="mb-1.5 text-[11px] text-white/60">Frase del badge</p>
+              <div className="flex flex-wrap gap-2">
+                {Object.entries(CARD_PHRASES).map(([key, p]) => (
+                  <button
+                    key={key}
+                    onClick={() => {
+                      vibrate(10);
+                      setPhrase(key);
+                    }}
+                    aria-pressed={phrase === key}
+                    className="rounded-full border px-3 py-1 text-xs font-medium transition-all"
+                    style={{
+                      backgroundColor: phrase === key ? "var(--accent)" : "rgba(255,255,255,0.1)",
+                      borderColor: phrase === key ? "var(--accent)" : "rgba(255,255,255,0.2)",
+                      color: phrase === key ? "#000" : "rgba(255,255,255,0.8)",
+                    }}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Tarjeta digital + acciones */}
       <AnimatePresence>
         {hydrated && committed && (
@@ -136,50 +224,96 @@ export function CommitmentCard() {
             {/* La tarjeta */}
             <div
               ref={cardRef}
-              className="relative overflow-hidden rounded-3xl border-4 border-accent bg-background p-6 text-foreground shadow-2xl"
+              className="relative overflow-hidden rounded-3xl border-4 p-6 shadow-2xl"
+              style={{
+                backgroundColor: currentTheme.bg,
+                borderColor: currentTheme.border,
+                color: theme === "dark" ? "#fff" : "var(--foreground)",
+              }}
             >
               {/* Número de fondo */}
-              <div className="pointer-events-none absolute -right-4 -top-8 font-display text-[10rem] leading-none text-primary/5">
+              <div
+                className="pointer-events-none absolute -right-4 -top-8 font-display text-[10rem] leading-none"
+                style={{ color: `${currentTheme.accent}15` }}
+              >
                 {construction.housingCount}
               </div>
-              <div className="pointer-events-none absolute inset-0 bg-grid opacity-30" />
+              <div className="pointer-events-none absolute inset-0 bg-grid opacity-20" />
 
               <div className="relative">
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary-foreground">
+                  <span
+                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider text-white"
+                    style={{ backgroundColor: currentTheme.accent }}
+                  >
                     <BadgeCheck className="h-3.5 w-3.5" />
-                    {commitment.badgeText}
+                    {currentPhrase.text}
                   </span>
-                  <span className="font-display text-2xl tabular-nums text-accent-foreground" style={{ color: "#B45309" }}>
+                  <span
+                    className="font-display text-2xl tabular-nums"
+                    style={{ color: currentTheme.accent }}
+                  >
                     {progress}%
                   </span>
                 </div>
 
-                <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                <p
+                  className="text-xs font-bold uppercase tracking-widest"
+                  style={{ color: theme === "dark" ? "rgba(255,255,255,0.6)" : "var(--muted-foreground)" }}
+                >
                   Voluntarix
                 </p>
-                <h3 className="font-display text-3xl uppercase leading-none text-foreground">
+                <h3
+                  className="font-display text-3xl uppercase leading-none"
+                  style={{ color: theme === "dark" ? "#fff" : "var(--foreground)" }}
+                >
                   {name || "Voluntarix nuevx"}
                 </h3>
 
-                <div className="my-4 h-px bg-border" />
+                <div
+                  className="my-4 h-px"
+                  style={{ backgroundColor: theme === "dark" ? "rgba(255,255,255,0.15)" : "var(--border)" }}
+                />
 
-                <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                <p
+                  className="text-xs font-bold uppercase tracking-widest"
+                  style={{ color: theme === "dark" ? "rgba(255,255,255,0.6)" : "var(--muted-foreground)" }}
+                >
                   Construcción Colectiva
                 </p>
-                <h4 className="font-display text-xl uppercase leading-tight text-primary">
+                <h4
+                  className="font-display text-xl uppercase leading-tight"
+                  style={{ color: currentTheme.accent }}
+                >
                   {construction.barrioName}
                 </h4>
-                <p className="text-sm text-foreground">{construction.subtitle}</p>
-                <p className="text-sm text-muted-foreground">
+                <p
+                  className="text-sm"
+                  style={{ color: theme === "dark" ? "rgba(255,255,255,0.9)" : "var(--foreground)" }}
+                >
+                  {construction.subtitle}
+                </p>
+                <p
+                  className="text-sm"
+                  style={{ color: theme === "dark" ? "rgba(255,255,255,0.6)" : "var(--muted-foreground)" }}
+                >
                   {construction.sede} · {construction.province}
                 </p>
 
-                <div className="my-4 h-px bg-border" />
+                <div
+                  className="my-4 h-px"
+                  style={{ backgroundColor: theme === "dark" ? "rgba(255,255,255,0.15)" : "var(--border)" }}
+                />
 
                 <div className="flex items-center gap-2">
-                  <Heart className="h-4 w-4 fill-accent text-accent" />
-                  <span className="text-xs font-medium text-muted-foreground">
+                  <Heart
+                    className="h-4 w-4 fill-current"
+                    style={{ color: currentTheme.border }}
+                  />
+                  <span
+                    className="text-xs font-medium"
+                    style={{ color: theme === "dark" ? "rgba(255,255,255,0.7)" : "var(--muted-foreground)" }}
+                  >
                     Construyendo vivienda digna junto a las familias
                   </span>
                 </div>
