@@ -19,6 +19,7 @@ export function WeekendTimeline() {
     <SectionShell id="fin-de-semana" className="bg-muted/40">
       <SectionHeader
         id="fin-de-semana-title"
+        sectionId="fin-de-semana"
         kicker="Paso a paso"
         title={<>Tu fin de semana, paso a paso</>}
         subtitle="Tres días de construcción, convivencia y encuentro. Estos son los momentos clave. Los horarios exactos se confirman con tu Jefx de Cuadrilla."

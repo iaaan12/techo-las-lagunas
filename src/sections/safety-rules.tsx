@@ -21,6 +21,7 @@ export function SafetyRules() {
     <SectionShell id="seguridad" className="bg-muted/40">
       <SectionHeader
         id="seguridad-title"
+        sectionId="seguridad"
         kicker="No negociable"
         title={<>Seguridad en construcción</>}
         subtitle="Estas normas existen para que volvamos a casa enterxs. No son sugerencias: son condiciones para participar."

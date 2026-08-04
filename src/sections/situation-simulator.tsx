@@ -31,6 +31,7 @@ export function SituationSimulator() {
     <SectionShell id="simulador" className="bg-background">
       <SectionHeader
         id="simulador-title"
+        sectionId="simulador"
         kicker="Probá cómo reaccionarías"
         title={<>Mini simulador de situaciones</>}
         subtitle="Situaciones reales que pueden pasarte. Elegí cómo actuarías y mirá la respuesta correcta y a quién acudir."

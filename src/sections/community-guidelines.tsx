@@ -13,6 +13,7 @@ export function CommunityGuidelines() {
     <SectionShell id="familias" className="bg-muted/40">
       <SectionHeader
         id="familias-title"
+        sectionId="familias"
         kicker="Lo más importante"
         title={
           <>

@@ -64,6 +64,7 @@ export function PreArrivalChecklist() {
     <SectionShell id="antes-de-venir" className="bg-background">
       <SectionHeader
         id="antes-de-venir-title"
+        sectionId="antes-de-venir"
         kicker="Preparación previa"
         title={<>Antes de venir</>}
         subtitle="Lo que tenés que hacer antes de salir de casa. Marcá cada tarea a medida que la completás. Se guarda en tu navegador."

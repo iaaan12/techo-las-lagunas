@@ -31,6 +31,7 @@ export function EmergencyContacts() {
     <SectionShell id="acudir" className="bg-background">
       <SectionHeader
         id="acudir-title"
+        sectionId="acudir"
         kicker="No estás solx"
         title={<>A quién acudir</>}
         subtitle="Para cada situación hay una persona responsable. Conocé a quién buscar según lo que necesites."

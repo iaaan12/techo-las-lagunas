@@ -19,6 +19,7 @@ export function WhatYouWillLive() {
     <SectionShell id="que-vas-a-vivir" className="bg-background">
       <SectionHeader
         id="que-vas-a-vivir-title"
+        sectionId="que-vas-a-vivir"
         kicker="Empezá por acá"
         title={<>¿Qué vas a vivir?</>}
         subtitle="Una Construcción Colectiva no es una jornada de voluntariado tradicional. Es un fin de semana donde construimos viviendas junto a las familias, compartimos el territorio y nos organizamos en colectivo."

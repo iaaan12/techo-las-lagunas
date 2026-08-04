@@ -4,7 +4,7 @@ import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   LayoutDashboard, X, Trophy, Backpack, Shield, BookOpen, Heart,
-  CheckCircle2, Circle, ArrowRight, TrendingUp, Award,
+  CheckCircle2, Circle, ArrowRight, TrendingUp, Award, Share2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { constructionConfig } from "@/data/constructionConfig";
@@ -291,9 +291,28 @@ export function ProgressDashboard({
                   </div>
                 </div>
 
+                {/* Compartir progreso */}
+                <div className="mt-6 flex gap-2">
+                  <Button
+                    variant="outline"
+                    className="flex-1 border-green-600/40 text-green-700 dark:text-green-400"
+                    onClick={() => {
+                      vibrate(15);
+                      const text = `🏗️ Mi preparación para la Construcción Colectiva Las Lagunas:\n\n` +
+                        `📊 Progreso general: ${overallProgress}%\n\n` +
+                        stats.map((s) => `• ${s.label}: ${s.value} (${s.progress}%)`).join("\n") +
+                        `\n\n${overallProgress === 100 ? "¡Estoy listx! 🎉" : "¡Me estoy preparando! 💪"}`;
+                      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+                    }}
+                  >
+                    <Share2 className="mr-1.5 h-4 w-4" />
+                    Compartir progreso
+                  </Button>
+                </div>
+
                 {/* CTA */}
                 {overallProgress < 100 && (
-                  <div className="mt-6 rounded-2xl border-2 border-dashed border-primary/30 bg-primary/5 p-4 text-center">
+                  <div className="mt-4 rounded-2xl border-2 border-dashed border-primary/30 bg-primary/5 p-4 text-center">
                     <p className="text-sm text-foreground">
                       <strong className="font-bold">¿Te falta algo?</strong> Revisá las
                       secciones que no visitaste aún.
@@ -303,7 +322,6 @@ export function ProgressDashboard({
                       onClick={() => {
                         vibrate(12);
                         setOpen(false);
-                        // Encontrar primera sección no visitada
                         document.getElementById("inicio")?.scrollIntoView({ behavior: "smooth" });
                       }}
                     >

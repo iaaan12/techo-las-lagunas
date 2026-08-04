@@ -2,7 +2,10 @@
 
 import * as React from "react";
 import { motion, useInView } from "framer-motion";
+import { StickyNote } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useSectionNotes } from "@/hooks/use-section-notes";
+import { useVibrate } from "@/hooks/use-vibrate";
 
 /** Wrapper de sección con espaciado consistente e id para navegación. */
 export function SectionShell({
@@ -36,12 +39,14 @@ export function SectionHeader({
   subtitle,
   align = "left",
   id,
+  sectionId,
 }: {
   kicker?: string;
   title: React.ReactNode;
   subtitle?: React.ReactNode;
   align?: "left" | "center";
   id?: string;
+  sectionId?: string;
 }) {
   return (
     <div
@@ -61,12 +66,15 @@ export function SectionHeader({
           {kicker}
         </div>
       )}
-      <h2
-        id={id}
-        className="font-display text-4xl uppercase leading-[0.95] text-foreground sm:text-5xl md:text-6xl"
-      >
-        {title}
-      </h2>
+      <div className={cn("flex items-start gap-3", align === "center" && "justify-center")}>
+        <h2
+          id={id}
+          className="font-display text-4xl uppercase leading-[0.95] text-foreground sm:text-5xl md:text-6xl"
+        >
+          {title}
+        </h2>
+        {sectionId && <NoteIndicator sectionId={sectionId} />}
+      </div>
       {subtitle && (
         <p className="mt-4 text-base text-muted-foreground sm:text-lg">{subtitle}</p>
       )}
@@ -124,5 +132,25 @@ export function Reveal({
     >
       {children}
     </motion.div>
+  );
+}
+
+/** Indicador visual de que hay una nota guardada en esta sección. */
+function NoteIndicator({ sectionId }: { sectionId: string }) {
+  const { sectionsWithNotes, hydrated } = useSectionNotes();
+  const vibrate = useVibrate();
+  const hasNote = hydrated && sectionsWithNotes.includes(sectionId);
+
+  if (!hasNote) return null;
+
+  return (
+    <button
+      onClick={() => vibrate(10)}
+      aria-label={`Tenés una nota guardada en esta sección`}
+      title="Tenés una nota guardada en esta sección"
+      className="mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-black shadow-sm transition-transform hover:scale-110 sm:mt-2"
+    >
+      <StickyNote className="h-3.5 w-3.5" />
+    </button>
   );
 }

@@ -142,6 +142,7 @@ export function SmartPackingChecklist() {
     <SectionShell id="checklist" className="bg-background">
       <SectionHeader
         id="checklist-title"
+        sectionId="checklist"
         kicker="Checklist inteligente"
         title={<>Qué llevar</>}
         subtitle="Marcá lo que ya tenés listo. Se guarda solo en tu navegador, así podés volver a consultarlo cuando quieras."

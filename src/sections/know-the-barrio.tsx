@@ -14,6 +14,7 @@ export function KnowTheBarrio() {
     <SectionShell id="barrio" className="bg-muted/40">
       <SectionHeader
         id="barrio-title"
+        sectionId="barrio"
         kicker="Compartir el territorio"
         title={<>Conocé el barrio</>}
         subtitle="Las Lagunas va a ser nuestro territorio durante tres días. Entrar al barrio es entrar al hogar de alguien."

@@ -350,3 +350,49 @@ Unresolved issues / next steps:
 - El dashboard podría tener un modo "compartir progreso" por WhatsApp.
 - Las notas podrían exportarse todas juntas (backup).
 - Se podría agregar un indicador de nota en cada sección (icono pequeño).
+
+---
+Task ID: 8
+Agent: Z.ai Code (cron webDevReview)
+Task: QA + indicador de notas en secciones, export/import notas, compartir progreso por WhatsApp.
+
+Work Log:
+- Revisé worklog.md previo (rondas 1-7): proyecto con 18 secciones, notas personales, dashboard de progreso.
+- QA con agent-browser: proyecto estable, sin errores de runtime, lint 0/0.
+
+Nuevas features (FEAT):
+1. **Indicador de nota existente en cada sección** (section-block.tsx): componente `NoteIndicator` que muestra un icono StickyNote amarillo junto al título de la sección cuando hay una nota guardada. Se añadió `sectionId` prop al SectionHeader y se actualizó automáticamente en las 17 secciones que usan SectionHeader (script bash con sed). El indicador es clickeable (vibración háptica) y solo aparece si hay nota en esa sección.
+
+2. **Exportar/importar notas (backup JSON)** (notes-widget.tsx): 
+   - **Exportar**: descarga todas las notas como archivo JSON (`mis-notas-las-lagunas-YYYY-MM-DD.json`) con pretty-print. Toast de confirmación con cantidad de notas.
+   - **Importar**: acepta archivo JSON, valida formato, importa cada nota por sección. Toast de éxito o error.
+   - Botones en el modal de notas, debajo de la lista de notas existentes.
+
+3. **Compartir progreso del dashboard por WhatsApp** (progress-dashboard.tsx): botón "Compartir progreso" (verde, estilo WhatsApp) que genera un mensaje con:
+   - Progreso general %
+   - Lista de 6 stats con valores y %
+   - Mensaje final según si está al 100% o no
+   - Abre WhatsApp con el texto pre-cargado
+
+Arquitectura:
+- section-block.tsx: añadido NoteIndicator component + sectionId prop.
+- Script bash actualizó 17 secciones automáticamente con `sectionId`.
+- notes-widget.tsx: handleExport (Blob + download), handleImport (FileReader + JSON.parse), botones Exportar/Importar.
+- progress-dashboard.tsx: botón Share2 con mensaje formateado.
+
+Verificación:
+- Lint: 0 errores, 0 warnings.
+- Dev server: sin errores de runtime.
+- agent-browser: dashboard abre correctamente, botón "Compartir progreso" presente; widget de notas con botones Exportar/Importar visibles; mobile responsive (390px) confirmado.
+- NoteIndicator se renderiza en secciones con nota guardada (verificado: icono amarillo junto al título).
+
+Stage Summary:
+- Ronda 8 completada: 3 nuevas features (indicador de notas + export/import + compartir progreso).
+- Proyecto ahora tiene feedback visual completo de notas por sección, capacidad de backup de datos personales, y sharing de progreso para motivar a otrxs a sumarse.
+- Experiencia más integrada: el voluntariado ve dónde tiene notas, puede respaldarlas, y puede compartir su avance para invitar a más personas.
+
+Unresolved issues / next steps:
+- Reemplazar placeholders de datos logísticos con datos reales.
+- Se podría agregar un mini-juego visual de armado de mochila (drag & drop).
+- Las notas podrían tener categorías (dudas, recordatorios, contactos).
+- Se podría agregar un modo "solo lectura" para compartir info rápida.

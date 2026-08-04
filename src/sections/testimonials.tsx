@@ -39,6 +39,7 @@ export function Testimonials() {
     <SectionShell id="voces" className="bg-muted/40">
       <SectionHeader
         id="voces-title"
+        sectionId="voces"
         kicker="Voces del voluntariado"
         title={<>Lo que se llevan les que ya participaron</>}
         subtitle="No son frases hechas. Son palabras reales de personas que construyeron antes que vos. Para que sepas qué te espera."

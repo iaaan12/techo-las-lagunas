@@ -43,6 +43,7 @@ export function Glossary() {
     <SectionShell id="glosario" className="bg-muted/40">
       <SectionHeader
         id="glosario-title"
+        sectionId="glosario"
         kicker="Para no perderte"
         title={<>Glosario del voluntariado</>}
         subtitle="Los términos que vas a escuchar durante el fin de semana. Si alguien te dice algo que no entendés, consultá acá."

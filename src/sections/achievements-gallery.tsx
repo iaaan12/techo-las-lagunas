@@ -40,6 +40,7 @@ export function AchievementsGallery() {
     <SectionShell id="logros" className="bg-background">
       <SectionHeader
         id="logros-title"
+        sectionId="logros"
         kicker="Tu recorrido"
         title={<>Logros desbloqueados</>}
         subtitle="A medida que recorrés la guía y te preparás, vas sumando logros. Es una forma de acompañarte en el camino hacia Las Lagunas."

@@ -14,6 +14,7 @@ export function WhatNotToBring() {
     <SectionShell id="no-llevar" className="bg-background">
       <SectionHeader
         id="no-llevar-title"
+        sectionId="no-llevar"
         kicker="Antes de armar la mochila"
         title={
           <>

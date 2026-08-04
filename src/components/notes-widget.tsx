@@ -4,6 +4,7 @@ import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   StickyNote, X, Save, Trash2, Check, Clock, FileText,
+  Download, Upload, FileJson,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -15,7 +16,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
 export function NotesWidget() {
-  const { getNote, setNote, deleteNote, notesCount, sectionsWithNotes, hydrated } =
+  const { notes, getNote, setNote, deleteNote, notesCount, sectionsWithNotes, hydrated } =
     useSectionNotes();
   const activeSection = useActiveSection(NAV_IDS);
   const [open, setOpen] = React.useState(false);
@@ -60,8 +61,52 @@ export function NotesWidget() {
     setOpen(false);
   };
 
+  const handleExport = () => {
+    vibrate(15);
+    const data = JSON.stringify(notes, null, 2);
+    const blob = new Blob([data], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `mis-notas-las-lagunas-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast.success("Notas exportadas", {
+      description: `${notesCount} nota(s) descargada(s) como JSON`,
+    });
+  };
+
+  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+    vibrate(15);
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const imported = JSON.parse(ev.target?.result as string);
+        if (typeof imported !== "object" || imported === null) {
+          throw new Error("Formato inválido");
+        }
+        // Importar cada nota
+        Object.entries(imported).forEach(([sectionId, note]) => {
+          if (typeof sectionId === "string" && note && typeof note === "object" && "text" in note) {
+            setNote(sectionId, (note as { text: string }).text);
+          }
+        });
+        toast.success("Notas importadas", {
+          description: `${Object.keys(imported).length} nota(s) cargada(s)`,
+        });
+      } catch {
+        toast.error("Archivo inválido", {
+          description: "No se pudo leer el archivo JSON",
+        });
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  };
+
   const hasNote = activeSection ? sectionsWithNotes.includes(activeSection) : false;
-  const updatedAt = activeSection ? undefined : undefined;
 
   if (!hydrated) return null;
 
@@ -202,6 +247,32 @@ export function NotesWidget() {
                     </div>
                   </div>
                 )}
+
+                {/* Exportar / Importar */}
+                <div className="mt-4 flex gap-2 border-t-2 border-dashed border-border pt-3">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={handleExport}
+                    disabled={notesCount === 0}
+                    className="flex-1 border-primary/30 text-primary"
+                  >
+                    <Download className="mr-1.5 h-3.5 w-3.5" />
+                    Exportar
+                  </Button>
+                  <label className="flex-1">
+                    <input
+                      type="file"
+                      accept="application/json"
+                      onChange={handleImport}
+                      className="hidden"
+                    />
+                    <span className="flex h-9 w-full cursor-pointer items-center justify-center rounded-md border border-primary/30 bg-background px-3 text-xs font-medium text-primary transition-colors hover:bg-primary/5">
+                      <Upload className="mr-1.5 h-3.5 w-3.5" />
+                      Importar
+                    </span>
+                  </label>
+                </div>
               </div>
             </motion.div>
           </motion.div>

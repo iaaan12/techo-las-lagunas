@@ -14,6 +14,7 @@ export function CoexistenceRules() {
     <SectionShell id="convivencia" className="bg-background">
       <SectionHeader
         id="convivencia-title"
+        sectionId="convivencia"
         kicker="Para cuidarnos entre todxs"
         title={<>Normas de convivencia</>}
         subtitle="Estas normas no son un código policial. Son acuerdos para que todes podamos vivir el fin de semana de forma segura, digna y cuidada."

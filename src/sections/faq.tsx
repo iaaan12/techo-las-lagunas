@@ -45,6 +45,7 @@ export function FAQ() {
     <SectionShell id="faq" className="bg-muted/40">
       <SectionHeader
         id="faq-title"
+        sectionId="faq"
         kicker="Dudas frecuentes"
         title={<>Preguntas frecuentes</>}
         subtitle="Lo que casi todos se preguntan antes de su primera construcción. Si te falta algo, preguntá a tu JC."

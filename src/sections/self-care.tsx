@@ -15,6 +15,7 @@ export function SelfCare() {
     <SectionShell id="cuidado" className="bg-background">
       <SectionHeader
         id="cuidado-title"
+        sectionId="cuidado"
         kicker="Cuidarte es cuidar a la cuadrilla"
         title={<>Cómo cuidarte durante el fin de semana</>}
         subtitle="Tres días intensos exigen que te cuides. No te bancés nada solo por parecer fuerte. Pedir ayuda es parte de construir en colectivo."
