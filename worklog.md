@@ -481,3 +481,55 @@ Unresolved issues / next steps:
 - Se podría agregar un mini-juego visual de armado de mochila (drag & drop).
 - Se podría agregar una sección de "herramientas básicas" con visualización.
 - El modo alto contraste podría tener un indicador más visible cuando está activo.
+
+---
+Task ID: 11
+Agent: Z.ai Code (main, user request)
+Task: Implementar sección de video de presentación de roles + sección de la vivienda con imagen real.
+
+Work Log:
+- Procesé archivos subidos por el usuario:
+  - Video: ZIP con 276 frames webp (720x1280, 24fps, ~11.5s) → renombrados a patrón simple → encodeados a MP4 (H.264, 4.1MB) y WebM (VP9, 1.3MB) con ffmpeg.
+  - Imagen vivienda: "Untitled design (1).png" (3402x6048) → optimizada con sharp a WebP (800px ancho, 200KB) y PNG (320KB) fallback.
+  - Poster frame: copié frame_000000.webp como poster del video.
+- Creé 2 nuevas secciones:
+
+Nuevas features (FEAT):
+1. **Sección 'Presentación de les titulares'** (roles-video.tsx): reproductor de video con:
+   - Video MP4 + WebM (fallback) de 11.5s mostrando les titulares de la construcción
+   - Poster frame (primer frame) mientras carga
+   - Botón play grande overlay cuando está pausado
+   - Controles: play/pausa, mute/unmute, reiniciar
+   - Barra de progreso amarilla
+   - Caption contextual explicando quiénes son les titulares
+   - Nota sobre por qué les llamamos "titulares" (no "beneficiarixs")
+   - Formato vertical 9:16 (ideal para móvil, viene del video original)
+   - Ubicada después de "Qué vas a vivir" (roles)
+
+2. **Sección 'La vivienda'** (vivienda-section.tsx): muestra la imagen real de una vivienda de emergencia con:
+   - Imagen optimizada (WebP) con caption overlay
+   - 4 specs en tarjetas: Dimensiones (~18m²), Tiempo (3 días), Manos necesarias (8-10 por cuadrilla), Materiales (madera + chapa)
+   - Cierre conceptual: "No es dar una casa. Es construir dignidad." con mensaje sobre que la vivienda es un paso, lo importante es el proceso colectivo
+   - Layout 2 columnas (imagen + specs) en desktop, apilado en móvil
+   - Ubicada después de "Qué no llevar"
+
+Arquitectura:
+- Nuevo asset: public/videos/presentacion-roles.mp4 (4.1MB), presentacion-roles.webm (1.3MB), frame-000.jpg (poster).
+- Nuevo asset: public/images/vivienda-ejemplo.webp (200KB), vivienda-ejemplo.png (320KB).
+- Nueva sección: src/sections/roles-video.tsx (reproductor custom con controles).
+- Nueva sección: src/sections/vivienda-section.tsx (imagen + specs + cierre conceptual).
+- page.tsx: ahora 20 secciones (RolesVideo después de WhatYouWillLive, ViviendaSection después de WhatNotToBring).
+- nav-items.ts: 20 items (agregué "Video roles" y "La vivienda").
+- global-search.tsx: agregué iconos para "video-roles" y "vivienda".
+
+Verificación:
+- Lint: 0 errores, 0 warnings.
+- Dev server: sin errores de runtime.
+- agent-browser: sección de video carga con poster + botón play; video se reproduce correctamente (verificado: playing=true, time=8.8/11.5s); sección de vivienda muestra imagen real + specs; mobile responsive (390px) confirmado.
+- VLM confirmó: "reproductor con botón play amarillo"; "imagen de vivienda de madera + specs de dimensiones y tiempo".
+
+Stage Summary:
+- 2 nuevas secciones implementadas con contenido real del usuario (video + imagen).
+- La sección de video refuerza el mensaje anti-asistencialista mostrando a les verdaderos titulares (las familias).
+- La sección de vivienda da contexto visual sobre qué se construye, con specs claras y un cierre conceptual sobre el sentido de la construcción colectiva.
+- Proyecto ahora tiene 20 secciones.

@@ -28,10 +28,12 @@ function buildIndex(): SearchEntry[] {
     const icons: Record<string, React.ReactNode> = {
       inicio: <Hash className="h-4 w-4" />,
       "que-vas-a-vivir": <Users className="h-4 w-4" />,
+      "video-roles": <Users className="h-4 w-4" />,
       "fin-de-semana": <Hammer className="h-4 w-4" />,
       checklist: <FileText className="h-4 w-4" />,
       "antes-de-venir": <Clock className="h-4 w-4" />,
       "no-llevar": <X className="h-4 w-4" />,
+      vivienda: <Heart className="h-4 w-4" />,
       seguridad: <Shield className="h-4 w-4" />,
       cuidado: <Heart className="h-4 w-4" />,
       familias: <Heart className="h-4 w-4" />,

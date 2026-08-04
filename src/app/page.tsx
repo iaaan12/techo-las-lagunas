@@ -13,10 +13,12 @@ import { HideInReadingMode } from "@/components/hide-in-reading-mode";
 import { ReadingModeBanner } from "@/components/reading-mode-banner";
 import { Hero } from "@/sections/hero";
 import { WhatYouWillLive } from "@/sections/what-you-will-live";
+import { RolesVideo } from "@/sections/roles-video";
 import { WeekendTimeline } from "@/sections/weekend-timeline";
 import { SmartPackingChecklist } from "@/sections/smart-packing-checklist";
 import { PreArrivalChecklist } from "@/sections/pre-arrival-checklist";
 import { WhatNotToBring } from "@/sections/what-not-to-bring";
+import { ViviendaSection } from "@/sections/vivienda-section";
 import { SafetyRules } from "@/sections/safety-rules";
 import { SelfCare } from "@/sections/self-care";
 import { CommunityGuidelines } from "@/sections/community-guidelines";
@@ -38,10 +40,12 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <WhatYouWillLive />
+        <RolesVideo />
         <WeekendTimeline />
         <SmartPackingChecklist />
         <PreArrivalChecklist />
         <WhatNotToBring />
+        <ViviendaSection />
         <SafetyRules />
         <SelfCare />
         <CommunityGuidelines />
