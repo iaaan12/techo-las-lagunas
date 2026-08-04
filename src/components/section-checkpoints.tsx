@@ -33,7 +33,7 @@ export function SectionCheckpoints() {
   if (!hydrated) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 z-40 hidden sm:block">
+    <div className="fixed bottom-4 left-4 z-40">
       {/* Mini progress circle — abre dashboard */}
       <div className="relative">
         <button
@@ -42,7 +42,7 @@ export function SectionCheckpoints() {
             setDashboardOpen(true);
           }}
           aria-label={`Progreso de lectura: ${visitedCount} de ${totalCount} secciones (${progress}%). Clic para ver dashboard.`}
-          className="group relative grid h-14 w-14 place-items-center rounded-full border-2 border-primary bg-card shadow-lg transition-transform hover:scale-105"
+          className="group relative grid h-11 w-11 place-items-center rounded-full border-2 border-primary bg-card shadow-lg transition-transform hover:scale-105 sm:h-14 sm:w-14"
         >
         <svg className="absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 56 56">
           <circle

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import type { LucideIcon } from "lucide-react";
 import {
   X, Hammer, Users, Shield, Heart, ArrowRight, Check, MapPin, Calendar,
 } from "lucide-react";
@@ -13,32 +14,42 @@ import { constructionConfig } from "@/data/constructionConfig";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { useVibrate } from "@/hooks/use-vibrate";
 
-const STEPS = [
+interface Step {
+  icon: LucideIcon;
+  title: string;
+  text: string;
+  color: string;
+  /** Si el fondo es claro (amarillo), usar texto negro */
+  isLight?: boolean;
+}
+
+const STEPS: Step[] = [
   {
-    icon: "hammer",
+    icon: Hammer,
     title: "Vas a construir",
     text: "Tres días levantando viviendas de emergencia junto a las familias del barrio Las Lagunas. No hace falta experiencia.",
     color: "#1B3A8C",
   },
   {
-    icon: "users",
+    icon: Users,
     title: "En colectivo",
     text: "Trabajás en una cuadrilla con un Jefx de Cuadrilla y Monitorxs que te enseñan todo. Nadie queda solx.",
     color: "#F5B800",
+    isLight: true,
   },
   {
-    icon: "shield",
+    icon: Shield,
     title: "Con cuidado",
     text: "Hay normas de seguridad y convivencia que existen para cuidarnos entre todes. Esta guía te las explica.",
     color: "#0EA5E9",
   },
   {
-    icon: "heart",
+    icon: Heart,
     title: "A la par",
     text: "No venimos a ayudar. Venimos a construir junto a las familias. Compartimos el territorio y el saber.",
     color: "#10B981",
   },
-] as const;
+];
 
 export function WelcomeModal() {
   const [seen, setSeen] = useLocalStorage<boolean>(
@@ -52,7 +63,8 @@ export function WelcomeModal() {
 
   React.useEffect(() => {
     if (!seen) {
-      const t = setTimeout(() => setOpen(true), 1200);
+      // Retrasar a 3.5s para no bloquear el hero inmediatamente
+      const t = setTimeout(() => setOpen(true), 3500);
       return () => clearTimeout(t);
     }
   }, [seen]);
@@ -74,6 +86,10 @@ export function WelcomeModal() {
   };
 
   const current = STEPS[step];
+  const StepIcon = current.icon;
+  const textColorClass = current.isLight ? "text-black" : "text-white";
+  const subTextOpacity = current.isLight ? "text-black/70" : "text-white/70";
+  const subTextBoldOpacity = current.isLight ? "text-black/80" : "text-white/80";
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && close()}>
@@ -83,15 +99,15 @@ export function WelcomeModal() {
           Onboarding de 4 pasos para preparar al voluntariado nuevo.
         </DialogDescription>
 
-        {/* Header con color dinámico */}
+        {/* Header con color dinámico — texto adaptado para contraste WCAG AA */}
         <div
-          className="relative overflow-hidden p-6 text-white transition-colors duration-500"
+          className={`relative overflow-hidden p-6 transition-colors duration-500 ${textColorClass}`}
           style={{ backgroundColor: current.color }}
         >
           <button
             onClick={close}
             aria-label="Cerrar"
-            className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-white/20 text-white transition-colors hover:bg-white/30"
+            className={`absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-white/20 transition-colors hover:bg-white/30 ${textColorClass}`}
           >
             <X className="h-4 w-4" />
           </button>
@@ -101,17 +117,17 @@ export function WelcomeModal() {
             className="pointer-events-none absolute inset-0 opacity-10"
             style={{
               backgroundImage:
-                "repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 1px, transparent 12px)",
+                "repeating-linear-gradient(45deg, currentColor 0, currentColor 1px, transparent 1px, transparent 12px)",
             }}
             aria-hidden="true"
           />
 
           <div className="relative">
-            <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/80">
+            <div className={`mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest ${subTextBoldOpacity}`}>
               <MapPin className="h-3.5 w-3.5" />
               {construction.barrioName} · {construction.sede}
             </div>
-            <div className="mb-4 flex items-center gap-1.5 text-xs text-white/70">
+            <div className={`mb-4 flex items-center gap-1.5 text-xs ${subTextOpacity}`}>
               <Calendar className="h-3.5 w-3.5" />
               {construction.subtitle}
             </div>
@@ -123,7 +139,7 @@ export function WelcomeModal() {
               transition={{ type: "spring", stiffness: 200, damping: 15 }}
               className="grid h-16 w-16 place-items-center rounded-2xl bg-white/20 backdrop-blur-sm"
             >
-              <Hammer className="h-8 w-8" />
+              <StepIcon className="h-8 w-8" />
             </motion.div>
 
             <h2 className="mt-3 font-display text-3xl uppercase leading-none">
@@ -173,13 +189,13 @@ export function WelcomeModal() {
           <div className="mt-6 flex items-center justify-between gap-3">
             <button
               onClick={close}
-              className="text-xs font-medium text-muted-foreground underline-offset-2 hover:underline"
+              className="grid h-11 min-w-[140px] place-items-center rounded-lg text-xs font-medium text-muted-foreground underline-offset-2 transition-colors hover:bg-muted hover:text-foreground hover:underline"
             >
               Saltar introducción
             </button>
             <Button
               onClick={next}
-              className="h-11 px-5 text-white"
+              className={`h-11 px-5 ${current.isLight ? "text-black" : "text-white"}`}
               style={{ backgroundColor: current.color }}
             >
               {step === STEPS.length - 1 ? (

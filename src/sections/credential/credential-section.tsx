@@ -18,7 +18,7 @@ export function CredentialSection() {
   const [data, setData] = useLocalStorage<CredentialData>(STORAGE_KEY, DEFAULT_DATA);
   const { progress } = usePackingChecklist();
   const [introComplete, setIntroComplete] = React.useState(false);
-  const [showEditor, setShowEditor] = React.useState(false);
+  const [showEditor, setShowEditor] = React.useState(true);
   const [side, setSide] = React.useState<CredentialSide>("front");
   const vibrate = useVibrate();
 
@@ -110,9 +110,9 @@ export function CredentialSection() {
                       vibrate(10);
                       setShowEditor((v) => !v);
                     }}
-                    className="mb-4 w-full rounded-xl border-2 border-accent/40 bg-accent/10 px-4 py-3 text-left text-sm font-bold uppercase tracking-wider text-accent transition-colors hover:bg-accent/20"
+                    className="mb-4 w-full rounded-xl bg-accent px-4 py-3 text-left text-sm font-bold uppercase tracking-wider text-black transition-colors hover:bg-accent/90"
                   >
-                    {showEditor ? "▲ Ocultar editor" : "▼ Personalizar credencial"}
+                    {showEditor ? "▲ Ocultar editor" : "▼ Crear mi credencial"}
                   </button>
 
                   {/* Editor */}

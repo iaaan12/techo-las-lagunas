@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Menu, X, Hammer, Moon, Sun, BookOpen, Contrast } from "lucide-react";
+import { Menu, X, Hammer, Moon, Sun, BookOpen, Contrast, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useScrollProgress, useActiveSection } from "@/hooks/use-scroll-progress";
@@ -111,9 +111,9 @@ export function SiteNav() {
               <span className="hidden border-l border-border pl-2 sm:inline">Las Lagunas</span>
             </Link>
 
-            {/* Nav desktop — scroll horizontal */}
-            <nav className="hidden flex-1 items-center gap-1 overflow-x-auto scroll-area-techo lg:flex">
-              {NAV_ITEMS.slice(1, 9).map((item) => (
+            {/* Nav desktop — secciones principales + dropdown "Más" */}
+            <nav className="hidden flex-1 items-center gap-1 lg:flex">
+              {NAV_ITEMS.slice(1, 8).map((item) => (
                 <Link
                   key={item.id}
                   href={`#${item.id}`}
@@ -127,6 +127,8 @@ export function SiteNav() {
                   {item.label}
                 </Link>
               ))}
+              {/* Dropdown "Más" con secciones restantes incluyendo Compromiso */}
+              <MoreMenu active={active} />
             </nav>
 
             <div className="flex items-center gap-1">
@@ -234,5 +236,52 @@ function ReadingModeToggle() {
     >
       <BookOpen className="h-4 w-4" />
     </Button>
+  );
+}
+
+/** Dropdown "Más" con las secciones restantes (8-17) incluyendo Compromiso. */
+function MoreMenu({ active }: { active: string }) {
+  const [open, setOpen] = React.useState(false);
+  const ref = React.useRef<HTMLDivElement>(null);
+  const moreItems = NAV_ITEMS.slice(8);
+
+  React.useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, []);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        onClick={() => setOpen((v) => !v)}
+        className={cn(
+          "flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
+          open ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+        )}
+      >
+        Más
+        <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", open && "rotate-180")} />
+      </button>
+      {open && (
+        <div className="absolute right-0 top-full z-50 mt-1 w-52 overflow-hidden rounded-xl border-2 border-border bg-[#1a1a2e] shadow-2xl">
+          {moreItems.map((item) => (
+            <Link
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={() => setOpen(false)}
+              className={cn(
+                "block px-4 py-2 text-sm transition-colors hover:bg-white/10",
+                active === item.id ? "font-bold text-accent" : "text-white/80"
+              )}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ChevronDown, PackageCheck, Hammer, MapPin, CalendarDays } from "lucide-react";
+import { ChevronDown, PackageCheck, Hammer, MapPin, CalendarDays, BadgeCheck, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCountdown } from "@/hooks/use-countdown";
 import { useVibrate } from "@/hooks/use-vibrate";
@@ -218,6 +218,30 @@ export function Hero() {
               <PackageCheck className="mr-2 h-5 w-5" />
               Ver qué tengo que llevar
             </Button>
+          </motion.div>
+
+          {/* CTA secundario: credencial + indicador de duración */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.3, duration: 0.6 }}
+            className="mt-4 flex flex-wrap items-center gap-3"
+          >
+            <button
+              onClick={() => {
+                vibrate(15);
+                document.getElementById("compromiso")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline"
+            >
+              <BadgeCheck className="h-4 w-4" />
+              Generar mi credencial →
+            </button>
+            <span className="hidden text-white/30 sm:inline">·</span>
+            <span className="inline-flex items-center gap-1.5 text-xs text-white/50">
+              <Clock className="h-3.5 w-3.5" />
+              17 secciones · ~10 min de lectura
+            </span>
           </motion.div>
 
           {/* Stats animadas */}

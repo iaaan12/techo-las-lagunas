@@ -730,3 +730,45 @@ Verificación:
 - Lint: 0 errores, 0 warnings.
 - agent-browser: logo TECHO visible en credencial; bordes redondeados; foto de fondo sutil; dropdown con fondo oscuro y texto visible; mobile buttons apilados verticalmente sin overflow; sección oculta de exportación existe en DOM.
 - VLM confirmó: "logo TECHO visible"; "bordes redondeados"; "botones apilados verticalmente sin desbordar"; "dropdown fondo oscuro con texto blanco".
+
+---
+Task ID: 17
+Agent: Z.ai Code (main, UX audit implementation)
+Task: Implementación de mejoras P1 y P2 de auditoría UX/UI.
+
+Mejoras implementadas (P1 — Alto impacto / Bajo esfuerzo):
+
+1. **P1.1 Contraste amarillo corregido** (welcome-modal.tsx): El paso 2 ("En colectivo") tiene fondo amarillo #F5B800. Antes el texto era blanco (ratio 1.4:1, incumplía WCAG AA). Ahora detecta si el color es claro (`isLight: true`) y usa `text-black` dinámicamente. Aplicado a: header, botón cerrar, labels, y botón "Siguiente". Verificado por VLM: "texto NEGRO sobre amarillo (correcto)".
+
+2. **P1.2 Editor de credencial abierto por defecto** (credential-section.tsx): Cambié `useState(false)` a `useState(true)` en `showEditor`. El formulario (Nombre, Apellido, Rol, etc.) ahora se ve inmediatamente al llegar a la sección, sin requerir un clic exploratorio. Verificado: "editor ABIERTO por defecto".
+
+3. **P1.3 Checkpoint de progreso visible en móvil** (section-checkpoints.tsx): Quité `hidden sm:block` del contenedor. El círculo de progreso con % ahora se ve en móvil (390px). Reduje el tamaño a `h-11 w-11` en móvil (era h-14) para no ocupar demasiado espacio.
+
+4. **P1.4 Ícono dinámico en WelcomeModal** (welcome-modal.tsx): Cambié el objeto STEPS para usar componentes de icono directamente (`LucideIcon`) en lugar de strings. Cada paso ahora muestra su ícono correcto: Hammer (Vas a construir), Users (En colectivo), Shield (Con cuidado), Heart (A la par). Antes todos mostraban Hammer estático. Verificado: "ícono de Usuarios, no Hammer".
+
+5. **P1.5 Modal de onboarding retrasado** (welcome-modal.tsx): Cambié el `setTimeout` de 1200ms a 3500ms. El usuario ahora tiene 3.5 segundos para ver el hero sin obstrucciones antes de que aparezca el modal.
+
+6. **P1.6 CTA 'Generar mi credencial' en el hero** (hero.tsx): Añadí un link "Generar mi credencial →" con ícono BadgeCheck debajo de los botones principales. Hace scroll suave a #compromiso. Verificado: "se ve como enlace con flecha".
+
+7. **P1.7 Botón de credencial sólido + texto emocional** (credential-section.tsx): Cambié el botón de `border-accent/40 bg-accent/10 text-accent` (outline) a `bg-accent text-black` (sólido amarillo). Cambié el texto de "Personalizar credencial" a "Crear mi credencial". Verificado: "botón AMARILLO SÓLIDO".
+
+8. **P1.8 Indicador de duración** (hero.tsx): Añadí "17 secciones · ~10 min de lectura" con ícono Clock junto al CTA de credencial. Setea expectativas de duración desde el inicio. Verificado: "visible junto al enlace".
+
+Mejoras implementadas (P2 — Alto impacto / Medio esfuerzo):
+
+9. **P2.1 Nav con dropdown 'Más'** (site-nav.tsx): Reemplacé el `slice(1, 9)` (que ocultaba 9 secciones) por `slice(1, 8)` + un dropdown "Más" que muestra las 9 secciones restantes (Seguridad, Cuidate, Familias, Convivencia, Barrio, A quién acudir, Simulador, Logros, **Compromiso**). El dropdown tiene fondo oscuro (`bg-[#1a1a2e]`) con texto blanco. Verificado: "Seguridad | Cuidate | ... | Compromiso".
+
+10. **P2.2 Sticky CTA de credencial al 80%** (sticky-credential-cta.tsx): Nuevo componente que aparece cuando el usuario leyó ≥80% de las secciones. Muestra "¡Ya estás casi listx! Generá tu credencial de voluntarix." con botón "Crear" que hace scroll a #compromiso. Dismissible (persistido en localStorage). Animación con Framer Motion (slide up + spring). Verificado en mobile: "toast de 'Ya estás casi listo'".
+
+Verificación:
+- Lint: 0 errores, 0 warnings.
+- agent-browser + VLM: todas las mejoras verificadas visualmente.
+  - Hero: "Generar mi credencial →" + "17 secciones · ~10 min" visibles.
+  - Modal: retrasado 3.5s, ícono dinámico por paso, texto negro sobre amarillo.
+  - Nav: dropdown "Más" con todas las secciones incluyendo Compromiso.
+  - Credencial: editor abierto por defecto, botón amarillo sólido "Crear mi credencial".
+  - Mobile: checkpoint visible, hero sin overflow, sticky CTA funciona.
+
+Pendiente (P3):
+- Consolidar botones flotantes en móvil (FAB unificado).
+- Aumentar tamaño mínimo de texto a 12px en credencial.

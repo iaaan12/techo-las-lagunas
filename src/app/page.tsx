@@ -11,6 +11,7 @@ import { QuickAccessWidget } from "@/components/quick-access-widget";
 import { NotesWidget } from "@/components/notes-widget";
 import { HideInReadingMode } from "@/components/hide-in-reading-mode";
 import { ReadingModeBanner } from "@/components/reading-mode-banner";
+import { StickyCredentialCTA } from "@/components/sticky-credential-cta";
 import { Hero } from "@/sections/hero";
 import { WhatYouWillLive } from "@/sections/what-you-will-live";
 import { RolesVideo } from "@/sections/roles-video";
@@ -60,6 +61,7 @@ export default function Home() {
         <SectionCheckpoints />
         <QuickAccessWidget />
         <NotesWidget />
+        <StickyCredentialCTA />
       </HideInReadingMode>
       <WelcomeModal />
       <ServiceWorkerRegister />
