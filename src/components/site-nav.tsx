@@ -2,12 +2,13 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Menu, X, Hammer, Moon, Sun, BookOpen } from "lucide-react";
+import { Menu, X, Hammer, Moon, Sun, BookOpen, Contrast } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useScrollProgress, useActiveSection } from "@/hooks/use-scroll-progress";
 import { usePackingChecklist } from "@/hooks/use-packing-checklist";
 import { useReadingMode } from "@/hooks/use-reading-mode";
+import { useHighContrast } from "@/hooks/use-high-contrast";
 import { CheckpointList } from "@/components/section-checkpoints";
 import { GlobalSearch } from "@/components/global-search";
 import { NAV_ITEMS, NAV_IDS } from "@/data/nav-items";
@@ -30,6 +31,27 @@ function ThemeToggle() {
       className="h-9 w-9"
     >
       {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+    </Button>
+  );
+}
+
+function HighContrastToggle() {
+  const { enabled, toggle, mounted } = useHighContrast();
+  if (!mounted) return <div className="h-9 w-9" />;
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={toggle}
+      aria-label={enabled ? "Desactivar alto contraste" : "Activar alto contraste"}
+      aria-pressed={enabled}
+      className={cn(
+        "h-9 w-9",
+        enabled && "bg-accent/20 text-accent-foreground hover:bg-accent/30"
+      )}
+      title={enabled ? "Alto contraste activo" : "Activar alto contraste"}
+    >
+      <Contrast className="h-4 w-4" />
     </Button>
   );
 }
@@ -112,6 +134,7 @@ export function SiteNav() {
               <ChecklistProgressBadge />
               <GlobalSearch />
               <ReadingModeToggle />
+              <HighContrastToggle />
               <ThemeToggle />
               {/* Menú móvil */}
               <Sheet open={open} onOpenChange={setOpen}>
