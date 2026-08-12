@@ -36,11 +36,14 @@ export function CompetitiveResults({ session, summary, onPlayAgain }: Props) {
   const [allTrophies, setAllTrophies] = React.useState<string[]>([]);
   const [rank, setRank] = React.useState(0);
   const [isPersonalBest, setIsPersonalBest] = React.useState(false);
-  const [submitted, setSubmitted] = React.useState(false);
+
+  // Guard con useRef para ser robusto frente a la doble invocación de efectos
+  // en React Strict Mode (el state-based guard puede capturar un valor stale).
+  const submittedRef = React.useRef(false);
 
   React.useEffect(() => {
-    if (submitted) return;
-    setSubmitted(true);
+    if (submittedRef.current) return;
+    submittedRef.current = true;
 
     const prevStats = loadGlobalStats();
     const calculatedScore = calculateScore(session, summary);
@@ -72,7 +75,7 @@ export function CompetitiveResults({ session, summary, onPlayAgain }: Props) {
     if (calculatedScore > 800) vibrate([30, 50, 30, 50, 60]);
     else if (calculatedScore > 500) vibrate([20, 40, 20]);
     else vibrate(30);
-  }, [session, summary, vibrate, submitted]);
+  }, [session, summary]);
 
   if (!globalStats) return null;
 

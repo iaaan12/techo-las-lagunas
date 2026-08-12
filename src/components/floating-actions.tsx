@@ -17,6 +17,7 @@ export function FloatingActions() {
   const { canInstall, promptInstall } = usePWAInstall();
   const vibrate = useVibrate();
   const { links } = constructionConfig;
+  const hasWhatsAppGroup = Boolean(links.whatsappGroup?.trim());
 
   React.useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 600);
@@ -79,31 +80,27 @@ export function FloatingActions() {
         )}
       </AnimatePresence>
 
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8, x: 20 }}
-        animate={{ opacity: 1, scale: 1, x: 0 }}
-      >
-        <Button
-          asChild
-          size="icon"
-          aria-label="Abrir grupo de WhatsApp"
-          className="h-12 w-12 rounded-full bg-green-600 text-white shadow-lg hover:bg-green-700"
+      {hasWhatsAppGroup && (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8, x: 20 }}
+          animate={{ opacity: 1, scale: 1, x: 0 }}
         >
-          <a
-            href={links.whatsappGroup.startsWith("[") ? undefined : links.whatsappGroup}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => {
-              if (links.whatsappGroup.startsWith("[")) {
-                e.preventDefault();
-                toast.info("Link del grupo a confirmar");
-              }
-            }}
+          <Button
+            asChild
+            size="icon"
+            aria-label="Abrir grupo de WhatsApp"
+            className="h-12 w-12 rounded-full bg-green-600 text-white shadow-lg hover:bg-green-700"
           >
-            <MessageCircle className="h-5 w-5" />
-          </a>
-        </Button>
-      </motion.div>
+            <a
+              href={links.whatsappGroup}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle className="h-5 w-5" />
+            </a>
+          </Button>
+        </motion.div>
+      )}
 
       <motion.div
         initial={{ opacity: 0, scale: 0.8, x: 20 }}

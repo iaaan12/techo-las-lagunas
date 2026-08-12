@@ -1091,3 +1091,101 @@ Cómo agregar nuevos eventos:
 2. Definir id, chapter, title, description, options (cada una con effects y outcome)
 3. Opcional: conditions, role, once, weighted outcomes
 4. El engine los detecta automáticamente
+
+---
+
+Task ID: 10-minigame-audit
+Agent: Sub-agent (general-purpose, minigame events audit)
+Task: Segunda pasada blocker release sobre PR #1 (branch fix/production-readiness-ccago26). Auditar eventos del minijuego en quickEvents.ts y careerEvents.ts: (A) quitar cantidades específicas ficticias presentadas como datos operativos reales; (B) auditar opciones peligrosas para que queden marcadas como mala decisión sin recompensa neta positiva.
+
+Work Log:
+
+### PART A — Cantidades específicas ficticias reemplazadas
+
+**src/data/minigame/quickEvents.ts (11 ediciones):**
+
+1. `q-constr-marco` / cortar: `"Cortaste 12 listones. El Monitorx aprobó cada corte."` → `"Cortaste los listones. El Monitorx aprobó cada corte."`
+2. `q-constr-chapa` / subir: `"Subiste 8 chapas sin doblar ninguna. Pro."` → `"Subiste las chapas sin doblar ninguna. Pro."`
+3. `q-logistica-descarga` / cadena: `"Cadena humana perfecta. 80 listones en 15 minutos."` → `"Cadena humana perfecta. Todo descargado en un toque."`
+4. `q-intend-comida` (título): `"Preparar el almuerzo para 40"` → `"Preparar el almuerzo para el grupo"`
+5. `q-intend-comida` (descripción): `"Hay que alimentar a 40 voluntarixs. …"` → `"Hay que alimentar a un grupo grande de voluntarixs. …"`
+6. `q-intend-comida` / estaciones: `"... Fluido en 20 min."` → `"... Fluido y rápido."` (se conserva "3 estaciones: arroz, pollo, ensalada" porque es estructural del choice)
+7. `q-intend-comida` / platos: `"Tardó 45 minutos."` → `"Tardó bastante."`
+8. `q-intend-comida` / delegar: `"Almuerzo servido en 15 min."` → `"Almuerzo servido al toque."` (se conserva "3 ayudantes, 3 tareas" porque replica el choice)
+9. `q-intend-limpieza` / cuadrillas: `"Escuela impecable en 10 min."` → `"Escuela impecable al toque."`
+10. `q-intend-limpieza` / intendencia-sola: `"Tardaron 25 minutos. …"` → `"Tardaron bastante. …"`
+11. `q-intend-limpieza` / voluntarixs: `"5 voluntarixs se sumaron. …"` → `"Varios voluntarixs se sumaron. …"`
+
+**src/data/minigame/careerEvents.ts (12 ediciones):**
+
+12. `c2-materiales` / contar: `"Contaste 120 listones y 40 chapas. Faltaban 5 listones. Buen catch."` → `"Contaste todos los listones y chapas. Faltaban algunos listones. Buen catch."`
+13. `c2-transporte` (descripción): `"Hay que mover a 40 voluntarixs + herramientas + madera …"` → `"Hay que mover a un grupo grande de voluntarixs + herramientas + madera …"`
+14. `c2-transporte` / planificar: `"Tres viajes coordinados. …"` → `"Viajes coordinados por turno. …"`
+15. `c3-corte-madera` (descripción): `"Hay que cortar 40 listones de madera …"` → `"Hay que cortar varios listones de madera …"`
+16. `c3-corte-madera` / aprender: `"Después de 3 listones le agarraste la mano. …"` → `"Después de practicar un rato le agarraste la mano. …"`
+17. `c3-corte-madera` / solo: `"Cortaste 2 listones mal. El Monitorx te corrigió con paciencia."` → `"Cortaste mal un par de listones y por poco te lastimás. El Monitorx te corrigió con paciencia: la sierra se usa con guía, no a las apuradas."` (ver también Part B #6)
+18. `c3-armado-paneles` / clavar: `"Clavaste 20 listones. …"` → `"Clavaste los listones del panel. …"`
+19. `c3-armado-paneles` / coordinar: `"Organizaste 3 paneles en paralelo. …"` → `"Organizaste varios paneles en paralelo. …"` (alinee con el label "Coordinar el armado de varios paneles")
+20. `c3-techo` / subir: `"Subiste 10 chapas. …"` → `"Subiste las chapas. …"`
+21. `c3-aislante` / rapido: `"… te hizo rehacer dos paneles."` → `"… te hizo rehacer un par de paneles."`
+22. `c3-piso` / nivelar: `"Encontraste 2 vigas desleveladas. …"` → `"Encontraste un par de vigas desleveladas. …"`
+23. `c3-imprevisto` / logistica: `"Logística trajo 20 listones en 30 minutos. …"` → `"Logística trajo más listones al rato. …"`
+24. `c3-imprevisto` / otra-cuadrilla: `"Te prestaron 10. …"` → `"Te prestaron algunos. …"`
+
+**Criterio aplicado:** se conservaron números estructurales del game mechanic (3 estaciones = arroz/pollo/ensalada; 3 ayudantes = replica del choice; "2 cuadrillas" estructural; "pausa de 10"; "media hora"/"2 minutos" como textura narrativa breve). Se generalizaron: conteos de voluntarixs, listones, chapas, vigas, paneles, herramientas, y tiempos operativos largos inventados (45/25/20/15 minutos en contextos logísticos).
+
+### PART B — Auditoría de opciones peligrosas
+
+Para cada opción peligrosa se verificó: (a) la stat neta NO sea positiva; (b) el outcome marque claramente que fue mala decisión. Todas las opciones peligrosas ya tenían stat neto ≤ 0 (no se modificó ningún `effects` — sólo textos). Se reforzaron textos de outcome para que el mensaje "fue riesgoso / el JC te frenó a tiempo" quede explícito:
+
+**quickEvents.ts (8 opciones auditadas, 8 con texto reforzado):**
+
+1. `q-llegas-tarde` / **ir-solo** (ir solx al barrio): neto -15. Texto nuevo aclara que el JC te retó por ir por tu cuenta.
+2. `q-perdiste-cinta` / **marcar-ojo** (improvisar medida): neto -5. Texto nuevo aclara "por improvisar la medida".
+3. `q-cambio-clima` / **seguir** (trabajar bajo lluvia): neto -15. Texto nuevo: "El JC te frenó a tiempo: trabajar bajo lluvia es riesgoso."
+4. `q-almuerzo` / **continuar** (comer al paso): neto -10. Texto nuevo elimina el ambiguo "Bien hecho" y aclara consecuencia ("Comer al paso te deja sin energía").
+5. `q-rotura-chapa` / **usar-igual** (manipular chapa dañada): neto -2. Texto nuevo explica por qué es mala idea ("una chapa doblada filtra agua y puede lastimar").
+6. `q-astilla` / **ignorar** (ignorar lesión): neto -8. Texto nuevo: "ignorar una herida por mínima que sea es riesgoso."
+7. `q-fotos` / **sacar-igual** (sacar fotos sin permiso a la familia): neto -13. Texto nuevo: "El JC te frenó a tiempo … Pedir permiso siempre." (elimina el ambiguo "Bien hecho").
+8. `q-mareo-calor` / **bancar** (mareo/riesgo de desmayo): neto -20. Texto nuevo: "ignorar el mareo es peligroso, menos mal que no pasó a mayor."
+
+**Opciones peligrosas YA correctas (no requirieron cambio), quickEvents.ts:**
+- `q-nivel-faltante` / **ojo** (improvisar medida): neto -3, type "negative", texto ya señala consecuencia ("El Monitorx lo notó").
+- `q-duda-medida` / **cortar-plano**: neto -2, type "negative", texto claro ("… el listón quedó chico. Mal.").
+- `q-olvido-guantes` / `q-herramienta-rota` / `q-escalera-corta`: las tres opciones en cada uno son seguras (no hay opción peligrosa).
+- `q-protector-solar`: todas las opciones son seguras.
+
+**careerEvents.ts (1 opción con texto reforzado — combinada con Part A #17):**
+
+9. `c3-corte-madera` / **solo** (usar sierra sin preguntar): neto -10. Texto nuevo: "por poco te lastimás … la sierra se usa con guía, no a las apuradas." Refuerza tanto el riesgo físico como la regla de uso seguro de la sierra.
+
+**Opciones peligrosas YA correctas (no requirieron cambio), careerEvents.ts:**
+- `c1-normas` / **distraer** (no atender briefing de seguridad): neto -7, texto señala consecuencia.
+- `c2-materiales` / **rapido** (contar a ojo): neto -1, texto señala consecuencia.
+- `c2-clima` / **ignorar** (ignorar pronóstico de lluvia): neto -4, texto señala consecuencia.
+- `c2-seguridad` / **distraer** (no atender briefing de seguridad): neto -9, texto señala consecuencia.
+- `c3-aislante` / **rapido** (aislante mal puesto): neto -1, texto señala consecuencia.
+- `c3-almuerzo-familia` / **trabajar** (no compartir con familia): neto -2, no es peligro físico sino vínculo territorial.
+- `c3-cierre-dia` / **dejar** (dejar herramientas tiradas): neto 0 (neutral, permitido por regla 3), texto señala consecuencia.
+- `c4-despedida` / **rapido**: neto +1, type "negative" — NO es opción peligrosa en sentido de seguridad, es pérdida de oportunidad emocional. La regla 3 (no recompensa neta positiva) aplica sólo a comportamiento peligroso; igual dejo nota para futura revisión de balance si se quiere ajustar.
+- `q-guitarra` / **seguir-trabajando**: neto +1, type "negative" — ídem, no es opción peligrosa.
+
+### Typecheck
+
+Ejecutado `bunx tsc --noEmit 2>&1 | grep -E "quickEvents|careerEvents"` → **0 errores** en los dos archivos editados. (Existen errores preexistentes en constructionConfig.ts, credential-*.tsx y emergency-contacts.tsx, pero son ajenos a esta tarea y no fueron introducidos por estos cambios.)
+
+### Constraints respetadas
+
+- ✅ Sólo se editaron quickEvents.ts y careerEvents.ts.
+- ✅ No se modificaron tipos, interfaces, ni la estructura de los objetos GameEvent.
+- ✅ Se conservaron todos los IDs existentes y la estructura general.
+- ✅ Se mantuvo voseo argentino + lenguaje inclusivo con "x".
+- ✅ Las narrativas siguen siendo divertidas y memorables (se cuidó no secarlas).
+- ✅ No se modificaron `effects.stats` numéricos (sólo textos) — el balance de stats ya estaba correcto: todas las opciones peligrosas tenían neto ≤ 0.
+
+Stage Summary:
+- 24 cantidades ficticias generalizadas (11 en quickEvents.ts, 13 en careerEvents.ts — incluyendo descripciones, títulos y outcomes).
+- 9 opciones peligrosas auditadas con texto reforzado (8 en quickEvents.ts, 1 en careerEvents.ts).
+- 8 opciones peligrosas verificadas como ya correctas (sin cambios).
+- 0 errores de tipo introducidos en los dos archivos editados.
+- Listo para segunda pasada blocker release sobre PR #1.

@@ -10,7 +10,7 @@ export const QUICK_EVENTS: GameEvent[] = [
     options: [
       { id: "correr", label: "Correr como nunca", effects: { stats: { energia: -10, trabajoEquipo: 5 }, energy: -10 }, outcome: { type: "mixed", text: "Llegás justo, sofocadx y feliz. El equipo te recibe con aplausos." } },
       { id: "avisar", label: "Avisar y pedir que te esperen 5", effects: { stats: { comunicacion: 8, organizacion: 5 } }, outcome: { type: "positive", text: "El equipo te espera con café servido. Avisar a tiempo suma puntos." } },
-      { id: "ir-solo", label: "Ir por tu cuenta al barrio", effects: { stats: { energia: -15, organizacion: -5, vinculoTerritorial: 5 } }, outcome: { type: "negative", text: "Llegás media hora después. Mala leche, pero conocés otra línea de colectivo." } },
+      { id: "ir-solo", label: "Ir por tu cuenta al barrio", effects: { stats: { energia: -15, organizacion: -5, vinculoTerritorial: 5 } }, outcome: { type: "negative", text: "Llegás media hora después, descolgadx del equipo. El JC te retó por ir por tu cuenta. Mala leche, pero al menos conociste otra línea de colectivo." } },
     ],
     once: true,
   },
@@ -21,7 +21,7 @@ export const QUICK_EVENTS: GameEvent[] = [
     description: "Estás por medir los listones de madera y la cinta métrica desapareció. ¿Qué hacés?",
     options: [
       { id: "pedir-prestada", label: "Pedir prestada a otra cuadrilla", effects: { stats: { comunicacion: 6, trabajoEquipo: 4 } }, outcome: { type: "positive", text: "Apareció en 2 minutos. Buen vínculo entre cuadrillas." } },
-      { id: "marcar-ojo", label: "Marcar a ojo y rezar", effects: { stats: { organizacion: -8, experiencia: 3 } }, outcome: { type: "negative", text: "El corte quedó chico. Tu JC te mira con paciencia infinita." } },
+      { id: "marcar-ojo", label: "Marcar a ojo y rezar", effects: { stats: { organizacion: -8, experiencia: 3 } }, outcome: { type: "negative", text: "El corte quedó chico por improvisar la medida. Tu JC te mira con paciencia infinita." } },
       { id: "buscar", label: "Buscarla bien antes de pedir", effects: { stats: { organizacion: 5, energia: -3 } }, outcome: { type: "neutral", text: "Estaba debajo de la lona. Cinco minutos perdidos pero lección aprendida." } },
     ],
     once: true,
@@ -69,7 +69,7 @@ export const QUICK_EVENTS: GameEvent[] = [
     description: "El cielo se puso negro. Parece que va a llover fuerte en cualquier momento y la madera está afuera. ¿Qué hacés?",
     options: [
       { id: "cubrir-madera", label: "Cubrir la madera con lonas ya", effects: { stats: { organizacion: 8, trabajoEquipo: 6 }, achievements: ["plan-b"] }, outcome: { type: "positive", text: "Apenas terminaron de cubrir empezó a llover. Madera a salvo." } },
-      { id: "seguir", label: "Seguir trabajando bajo la lluvia", effects: { stats: { energia: -15, experiencia: 5, organizacion: -5 } }, outcome: { type: "negative", text: "Te empapaste, la madera se resbaló de las manos. El JC te hizo parar." } },
+      { id: "seguir", label: "Seguir trabajando bajo la lluvia", effects: { stats: { energia: -15, experiencia: 5, organizacion: -5 } }, outcome: { type: "negative", text: "Te empapaste, la madera se resbaló de las manos. El JC te frenó a tiempo: trabajar bajo lluvia es riesgoso." } },
       { id: "reorganizar", label: "Reorganizar tareas para bajo techo", effects: { stats: { organizacion: 10, liderazgo: 6, comunicacion: 4 } }, outcome: { type: "positive", text: "Moviste el corte de madera a la galería. Cero tiempo perdido." } },
     ],
     once: true,
@@ -166,7 +166,7 @@ export const QUICK_EVENTS: GameEvent[] = [
     options: [
       { id: "por-cuadrilla", label: "Almorzar por cuadrilla en turnos", effects: { stats: { organizacion: 8, liderazgo: 5 }, achievements: ["organizacion-total"] }, outcome: { type: "positive", text: "Nunca se detuvo la obra. Turno A almuerza, Turno B sigue, y viceversa." } },
       { id: "todos-juntos", label: "Parar todos y almorzar juntos", effects: { stats: { trabajoEquipo: 8, confianzaEquipo: 6, energia: 10 }, achievements: ["fin-de-semana-inolvidable"] }, outcome: { type: "positive", text: "Pararon todos, compartieron la mesa con la familia. Momento hermoso." } },
-      { id: "continuar", label: "Seguir trabajando y comer al paso", effects: { stats: { energia: -10, organizacion: -5, experiencia: 5 } }, outcome: { type: "negative", text: "El JC te frenó: 'Acá se almuerza sentado'. Bien hecho." } },
+      { id: "continuar", label: "Seguir trabajando y comer al paso", effects: { stats: { energia: -10, organizacion: -5, experiencia: 5 } }, outcome: { type: "negative", text: "El JC te frenó: 'Acá se almuerza sentado'. Comer al paso te deja sin energía." } },
     ],
     once: true,
   },
@@ -250,7 +250,7 @@ export const QUICK_EVENTS: GameEvent[] = [
     options: [
       { id: "enderezar", label: "Enderezarla con cuidado", effects: { stats: { experiencia: 7, organizacion: 4 } }, outcome: { type: "positive", text: "Con paciencia y un mazo de goma quedó usable. Buen ahorro de material." } },
       { id: "descartar", label: "Descartarla y pedir otra", effects: { stats: { organizacion: 3, comunicacion: 4 } }, outcome: { type: "neutral", text: "Logística la reemplazó pero perdiste 15 minutos." } },
-      { id: "usar-igual", label: "Usarla igual y arreglar después", effects: { stats: { organizacion: -5, experiencia: 3 } }, outcome: { type: "negative", text: "El Monitorx la vio y te hizo cambiarla. Peor que antes." } },
+      { id: "usar-igual", label: "Usarla igual y arreglar después", effects: { stats: { organizacion: -5, experiencia: 3 } }, outcome: { type: "negative", text: "El Monitorx la vio y te hizo cambiarla: una chapa doblada filtra agua y puede lastimar. Peor que antes." } },
     ],
     once: true,
   },
@@ -262,7 +262,7 @@ export const QUICK_EVENTS: GameEvent[] = [
     options: [
       { id: "sacar", label: "Sacarla con pinzas y seguir", effects: { stats: { energia: -3, experiencia: 3 } }, outcome: { type: "neutral", text: "La sacaste, te pusiste curita, seguiste. Profesional." } },
       { id: "avisar-jc", label: "Avisar al JC", effects: { stats: { comunicacion: 5, organizacion: 3 } }, outcome: { type: "positive", text: "El JC tenía kit de primeros auxilios. Astilla fuera en 2 minutos." } },
-      { id: "ignorar", label: "Ignorarla y seguir trabajando", effects: { stats: { energia: -5, organizacion: -3 } }, outcome: { type: "negative", text: "Se infectó al día siguiente. Tu JC te retó con razón." } },
+      { id: "ignorar", label: "Ignorarla y seguir trabajando", effects: { stats: { energia: -5, organizacion: -3 } }, outcome: { type: "negative", text: "Se infectó al día siguiente. Tu JC te retó con razón: ignorar una herida por mínima que sea es riesgoso." } },
     ],
     once: true,
   },
@@ -286,7 +286,7 @@ export const QUICK_EVENTS: GameEvent[] = [
     options: [
       { id: "pedir-permiso", label: "Pedir permiso a la familia primero", effects: { stats: { vinculoTerritorial: 10, comunicacion: 6 }, achievements: ["vinculo-familia"] }, outcome: { type: "positive", text: "La familia dijo que sí y se sumó a la foto. Momento hermoso y respetuoso." } },
       { id: "sin-familia", label: "Sacar fotos solo del equipo, sin la vivienda", effects: { stats: { comunicacion: 4, trabajoEquipo: 3 } }, outcome: { type: "neutral", text: "Foto grupal sin incluir a la familia ni la vivienda. Respetuoso." } },
-      { id: "sacar-igual", label: "Sacar fotos sin preguntar", effects: { stats: { comunicacion: -5, vinculoTerritorial: -8 } }, outcome: { type: "negative", text: "El JC te frenó: 'Sin permiso no hay fotos'. Bien hecho." } },
+      { id: "sacar-igual", label: "Sacar fotos sin preguntar", effects: { stats: { comunicacion: -5, vinculoTerritorial: -8 } }, outcome: { type: "negative", text: "El JC te frenó a tiempo: 'Sin permiso no hay fotos'. Pedir permiso siempre." } },
     ],
     once: true,
   },
@@ -297,7 +297,7 @@ export const QUICK_EVENTS: GameEvent[] = [
     description: "El sol de Salta pegó fuerte y sentís que te mareás. ¿Qué hacés?",
     options: [
       { id: "avisar-descansar", label: "Avisar al JC y descansar en sombra", effects: { stats: { comunicacion: 6, energia: 15 }, achievements: ["cuidar-energia"] }, outcome: { type: "positive", text: "Descansaste 15 min con agua y sombra. Vuelta al trabajo fresco." } },
-      { id: "bancar", label: "Bancarte y seguir", effects: { stats: { energia: -15, organizacion: -5 } }, outcome: { type: "negative", text: "Te desmayaste 20 minutos después. El JC te hizo parar igual." } },
+      { id: "bancar", label: "Bancarte y seguir", effects: { stats: { energia: -15, organizacion: -5 } }, outcome: { type: "negative", text: "Te desmayaste al rato. El JC te hizo parar igual: ignorar el mareo es peligroso, menos mal que no pasó a mayor." } },
       { id: "ir-escuela", label: "Ir a la escuela a reponerte", effects: { stats: { energia: 10, trabajoEquipo: -3 } }, outcome: { type: "neutral", text: "Te fuiste a la escuela, te hidrataste, volviste en 30 min." } },
     ],
     once: true,
@@ -314,7 +314,7 @@ export const QUICK_EVENTS: GameEvent[] = [
     role: "construccion-voluntarix",
     options: [
       { id: "medir", label: "Medir y marcar con tiza antes de cortar", effects: { stats: { organizacion: 8, experiencia: 5 } }, outcome: { type: "positive", text: "Mediste perfecto. Cero desperdicio de madera." } },
-      { id: "cortar", label: "Cortar los listones con la sierra", effects: { stats: { experiencia: 7, energia: -5 }, achievements: ["mano-a-mano"] }, outcome: { type: "positive", text: "Cortaste 12 listones. El Monitorx aprobó cada corte." } },
+      { id: "cortar", label: "Cortar los listones con la sierra", effects: { stats: { experiencia: 7, energia: -5 }, achievements: ["mano-a-mano"] }, outcome: { type: "positive", text: "Cortaste los listones. El Monitorx aprobó cada corte." } },
       { id: "atornillar", label: "Atornillar el marco ya armado", effects: { stats: { trabajoEquipo: 6, experiencia: 4 } }, outcome: { type: "neutral", text: "Atornillaste el marco al piso. Firme y nivelado." } },
     ],
     once: true,
@@ -326,7 +326,7 @@ export const QUICK_EVENTS: GameEvent[] = [
     description: "Llegó el momento de subir las chapas al techo. Están calientes por el sol. ¿Qué hacés?",
     role: "construccion-voluntarix",
     options: [
-      { id: "subir", label: "Subir las chapas con cuidado", effects: { stats: { trabajoEquipo: 7, energia: -8, experiencia: 5 } }, outcome: { type: "positive", text: "Subiste 8 chapas sin doblar ninguna. Pro." } },
+      { id: "subir", label: "Subir las chapas con cuidado", effects: { stats: { trabajoEquipo: 7, energia: -8, experiencia: 5 } }, outcome: { type: "positive", text: "Subiste las chapas sin doblar ninguna. Pro." } },
       { id: "pasar", label: "Pasar chapas desde abajo", effects: { stats: { trabajoEquipo: 6, comunicacion: 4 } }, outcome: { type: "neutral", text: "Coordinaste el pasamano. Trabajo de equipo." } },
       { id: "fijar", label: "Fijar las chapas con tornillos", effects: { stats: { experiencia: 6, organizacion: 4 } }, outcome: { type: "positive", text: "Atornillaste cada chapa. Techo seguro contra el viento." } },
     ],
@@ -341,7 +341,7 @@ export const QUICK_EVENTS: GameEvent[] = [
     description: "Llegó el camión con los listones de madera. Hay que descargar rápido. ¿Cómo lo organizás?",
     role: "logistica-voluntarix",
     options: [
-      { id: "cadena", label: "Armar cadena humana para descargar", effects: { stats: { trabajoEquipo: 9, organizacion: 6, energia: -5 }, achievements: ["organizacion-total"] }, outcome: { type: "positive", text: "Cadena humana perfecta. 80 listones en 15 minutos." } },
+      { id: "cadena", label: "Armar cadena humana para descargar", effects: { stats: { trabajoEquipo: 9, organizacion: 6, energia: -5 }, achievements: ["organizacion-total"] }, outcome: { type: "positive", text: "Cadena humana perfecta. Todo descargado en un toque." } },
       { id: "grupos", label: "Dividir en grupos de descarga", effects: { stats: { organizacion: 8, liderazgo: 5 } }, outcome: { type: "positive", text: "Tres grupos, cada uno con su zona. Eficiente." } },
       { id: "solo", label: "Descargar vos solx lo que podés", effects: { stats: { energia: -10, organizacion: -3 } }, outcome: { type: "negative", text: "Cansancio innecesario. Logística es coordinar, no cargar todo solx." } },
     ],
@@ -365,13 +365,13 @@ export const QUICK_EVENTS: GameEvent[] = [
   {
     id: "q-intend-comida",
     chapter: 0,
-    title: "Preparar el almuerzo para 40",
-    description: "Hay que alimentar a 40 voluntarixs. Hay arroz, pollo y ensalada. ¿Cómo lo organizás?",
+    title: "Preparar el almuerzo para el grupo",
+    description: "Hay que alimentar a un grupo grande de voluntarixs. Hay arroz, pollo y ensalada. ¿Cómo lo organizás?",
     role: "intendencia-voluntarix",
     options: [
-      { id: "estaciones", label: "Armar estaciones de servido", effects: { stats: { organizacion: 9, liderazgo: 5 }, achievements: ["organizacion-total"] }, outcome: { type: "positive", text: "3 estaciones: arroz, pollo, ensalada. Fluido en 20 min." } },
-      { id: "platos", label: "Armar platos individuales", effects: { stats: { trabajoEquipo: 7, energia: -6 } }, outcome: { type: "neutral", text: "Serviste platos uno por uno. Tardó 45 minutos." } },
-      { id: "delegar", label: "Pedir ayuda a 3 voluntarixs", effects: { stats: { liderazgo: 8, comunicacion: 5, trabajoEquipo: 6 }, achievements: ["motor-del-equipo"] }, outcome: { type: "positive", text: "3 ayudantes, 3 tareas. Almuerzo servido en 15 min." } },
+      { id: "estaciones", label: "Armar estaciones de servido", effects: { stats: { organizacion: 9, liderazgo: 5 }, achievements: ["organizacion-total"] }, outcome: { type: "positive", text: "3 estaciones: arroz, pollo, ensalada. Fluido y rápido." } },
+      { id: "platos", label: "Armar platos individuales", effects: { stats: { trabajoEquipo: 7, energia: -6 } }, outcome: { type: "neutral", text: "Serviste platos uno por uno. Tardó bastante." } },
+      { id: "delegar", label: "Pedir ayuda a 3 voluntarixs", effects: { stats: { liderazgo: 8, comunicacion: 5, trabajoEquipo: 6 }, achievements: ["motor-del-equipo"] }, outcome: { type: "positive", text: "3 ayudantes, 3 tareas. Almuerzo servido al toque." } },
     ],
     once: true,
   },
@@ -382,9 +382,9 @@ export const QUICK_EVENTS: GameEvent[] = [
     description: "Después del almuerzo, la escuela queda hecha un desastre. Hay que limpiar antes de volver al barrio. ¿Qué proponés?",
     role: "intendencia-voluntarix",
     options: [
-      { id: "cuadrillas", label: "Asignar zonas de limpieza por cuadrilla", effects: { stats: { organizacion: 8, liderazgo: 6, trabajoEquipo: 5 } }, outcome: { type: "positive", text: "Cada cuadrilla una zona. Escuela impecable en 10 min." } },
-      { id: "intendencia-sola", label: "Hacerlo entre Intendencia", effects: { stats: { trabajoEquipo: 5, energia: -8 } }, outcome: { type: "neutral", text: "Tardaron 25 minutos. Cansancio extra pero cumplen." } },
-      { id: "voluntarixs", label: "Pedir voluntarixs que ayuden", effects: { stats: { comunicacion: 7, trabajoEquipo: 6 } }, outcome: { type: "positive", text: "5 voluntarixs se sumaron. Trabajo en equipo." } },
+      { id: "cuadrillas", label: "Asignar zonas de limpieza por cuadrilla", effects: { stats: { organizacion: 8, liderazgo: 6, trabajoEquipo: 5 } }, outcome: { type: "positive", text: "Cada cuadrilla una zona. Escuela impecable al toque." } },
+      { id: "intendencia-sola", label: "Hacerlo entre Intendencia", effects: { stats: { trabajoEquipo: 5, energia: -8 } }, outcome: { type: "neutral", text: "Tardaron bastante. Cansancio extra pero cumplen." } },
+      { id: "voluntarixs", label: "Pedir voluntarixs que ayuden", effects: { stats: { comunicacion: 7, trabajoEquipo: 6 } }, outcome: { type: "positive", text: "Varios voluntarixs se sumaron. Trabajo en equipo." } },
     ],
     once: true,
   },

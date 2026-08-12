@@ -152,7 +152,11 @@ export interface ConstructionConfig {
     sede: string;
     province: string;
     dates: DateInfo[];
-    /** Fecha/hora de inicio en ISO para la cuenta regresiva */
+    /** Fecha/hora de inicio del operativo en ISO con offset -03:00 */
+    eventStart: string;
+    /** Fecha/hora de fin del operativo en ISO con offset -03:00 */
+    eventEnd: string;
+    /** Alias de eventStart, mantenido por compatibilidad */
     countdownTarget: string;
     heroImage: string;
     heroPhrase: string;
@@ -260,6 +264,10 @@ export const constructionConfig: ConstructionConfig = {
       { iso: "2026-08-16", dayName: "Domingo", fullLabel: "Domingo 16 de agosto" },
     ],
     /** Inicio del operativo: Viernes 14 de agosto de 2026, 19:00 hs Argentina (UTC-03:00) */
+    eventStart: "2026-08-14T19:00:00-03:00",
+    /** Fin del operativo: Domingo 16 de agosto de 2026, 19:00 hs Argentina (UTC-03:00) — 48 horas reales */
+    eventEnd: "2026-08-16T19:00:00-03:00",
+    /** Alias de eventStart para compatibilidad con useCountdown */
     countdownTarget: "2026-08-14T19:00:00-03:00",
     heroImage: "/images/hero-construccion.png",
     heroPhrase: "No venimos a ayudar. Venimos a construir a la par.",
@@ -505,9 +513,9 @@ export const constructionConfig: ConstructionConfig = {
     {
       id: "jc",
       role: "Jefx de Cuadrilla (JC)",
-      name: "Te lo informan el sábado a la mañana",
+      name: "Se comunica al armar las cuadrillas",
       situations: ["Dudas constructivas", "Tareas de tu cuadrilla", "Seguridad en obra"],
-      placeholder: true,
+      placeholder: false,
     },
     {
       id: "monitorx",
@@ -662,11 +670,12 @@ export const constructionConfig: ConstructionConfig = {
       items: [
         { id: "p1", label: "Protector solar", hint: "Reaplicá varias veces durante el día", required: true },
         { id: "p2", label: "Botella de agua reutilizable", hint: "Hidratarse es fundamental", required: true },
-        { id: "p3", label: "Medicación habitual", hint: "Mantenela identificada y no la compartas" },
-        { id: "p4", label: "Anteojos recetados si corresponde" },
-        { id: "p5", label: "Elementos personales de higiene" },
-        { id: "p6", label: "Alcohol en gel" },
-        { id: "p7", label: "Curitas personales si suele necesitarlas" },
+        { id: "p3", label: "Guantes de trabajo", hint: "Protegen tus manos al manipular madera, chapa y herramientas", required: true },
+        { id: "p4", label: "Medicación habitual", hint: "Mantenela identificada y no la compartas" },
+        { id: "p5", label: "Anteojos recetados si corresponde" },
+        { id: "p6", label: "Elementos personales de higiene" },
+        { id: "p7", label: "Alcohol en gel" },
+        { id: "p8", label: "Curitas personales si suele necesitarlas" },
       ],
     },
     {
@@ -1449,53 +1458,10 @@ export const constructionConfig: ConstructionConfig = {
     badgeText: "Listx para Las Lagunas",
   },
 
-  testimonials: [
-    {
-      id: "t1",
-      quote:
-        "Llegué sin saber agarrar un martillo. Me tocó una cuadrilla con un Jefx que tenía paciencia de oro. Al final del domingo, la familia nos invitó a compartir un locro. Ese locro pesó más que la casa.",
-      author: "Lucía",
-      role: "Voluntaria nueva",
-      construction: "Construcción Colectiva — Salta",
-      year: 2024,
-    },
-    {
-      id: "t2",
-      quote:
-        "Lo que más me marcó fue el viernes a la noche, cuando nos juntamos todes en la escuela y entendí que no veníamos a 'ayudar'. Veníamos a construir a la par. Ese cambio de cabeza lo sentí acá, en el pecho.",
-      author: "Mateo",
-      role: "Voluntario — Jefatura de Escuela",
-      construction: "Construcción Colectiva — Jujuy",
-      year: 2023,
-    },
-    {
-      id: "t3",
-      quote:
-        "Yo era de la familia. Al principio tenía miedo de que viniera gente que no conocía a mi casa. Pero mi Monitora me preguntaba todo: si quería la puerta acá, si el color iba así. Construimos entre todes. No me olvido más.",
-      author: "Rosa",
-      role: "Vecina del barrio",
-      construction: "Construcción Colectiva — Salta",
-      year: 2024,
-    },
-    {
-      id: "t4",
-      quote:
-        "El sábado al mediodía, el calor apretaba y un compañero se marea. No dijo nada hasta que casi se desmaya. Ahí entendí que ocultar para no parecer débil es lo más peligroso. Pedir relevo es cuidar a la cuadrilla.",
-      author: "Florencia",
-      role: "Monitora",
-      construction: "Construcción Colectiva — Tucumán",
-      year: 2023,
-    },
-    {
-      id: "t5",
-      quote:
-        "El domingo, cuando entregamos la vivienda, la señora lloraba y nos agradecía. Mi JC nos frenó y nos dijo: 'No le hicimos un favor. Construimos juntxs.' Esa frase me cambió para siempre cómo entiendo el voluntariado.",
-      author: "Joaquín",
-      role: "Voluntario — 3ra construcción",
-      construction: "Construcción Colectiva — Salta",
-      year: 2024,
-    },
-  ],
+  // Las historias ilustrativas fueron removidas para no presentar textos ficticios
+  // como si fueran testimonios reales de personas identificadas. Si en el futuro
+  // se quieren incorporar citas reales, agregarlas acá con autorización explícita.
+  testimonials: [],
 
   glossary: [
     {
@@ -1744,5 +1710,3 @@ export const constructionConfig: ConstructionConfig = {
     },
   ],
 };
-
-export type { ConstructionConfig, DateInfo, ScheduleDay, RoleInfo, PackingCategory, SafetyRule, QuizQuestion, SelfCareTip, WeatherAlert, CommunityPair, CoexistenceRule, ContactInfo, FAQItem, Scenario, BarrioPhoto, Testimonial, GlossaryTerm, Achievement, PreArrivalTask };

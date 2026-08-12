@@ -22,6 +22,8 @@ import { CommunityGuidelines } from "@/sections/community-guidelines";
 import { CoexistenceRules } from "@/sections/coexistence-rules";
 import { KnowTheBarrio } from "@/sections/know-the-barrio";
 import { EmergencyContacts } from "@/sections/emergency-contacts";
+import { FAQ } from "@/sections/faq";
+import { Glossary } from "@/sections/glossary";
 import { SituationSimulator } from "@/sections/situation-simulator";
 import { AchievementsGallery } from "@/sections/achievements-gallery";
 import { MinigameAccessCard } from "@/components/minigame-access-card";
@@ -47,6 +49,8 @@ export default function Home() {
         <CoexistenceRules />
         <KnowTheBarrio />
         <EmergencyContacts />
+        <FAQ />
+        <Glossary />
         <SituationSimulator />
         <AchievementsGallery />
         <MinigameAccessCard />

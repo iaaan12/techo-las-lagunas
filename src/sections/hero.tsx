@@ -26,7 +26,7 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
 
 export function Hero() {
   const { construction } = constructionConfig;
-  const time = useCountdown(construction.countdownTarget);
+  const time = useCountdown(construction.eventStart, construction.eventEnd);
   const vibrate = useVibrate();
   const typewriterText = useTypewriter(construction.heroPhrase, 35, 1200);
   const sectionRef = React.useRef<HTMLElement>(null);

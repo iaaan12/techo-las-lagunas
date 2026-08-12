@@ -73,7 +73,7 @@ export const CAREER_EVENTS: GameEvent[] = [
     id: "c2-materiales", chapter: 2, title: "Inventario de madera",
     description: "Llegaron los listones de madera y las chapas. Hay que contar y verificar. ¿Qué hacés?",
     options: [
-      { id: "contar", label: "Contar todo detalladamente", effects: { stats: { organizacion: 9, trabajoEquipo: 4 }, achievements: ["organizacion-total"] }, outcome: { type: "positive", text: "Contaste 120 listones y 40 chapas. Faltaban 5 listones. Buen catch." } },
+      { id: "contar", label: "Contar todo detalladamente", effects: { stats: { organizacion: 9, trabajoEquipo: 4 }, achievements: ["organizacion-total"] }, outcome: { type: "positive", text: "Contaste todos los listones y chapas. Faltaban algunos listones. Buen catch." } },
       { id: "rapido", label: "Contar rápido a ojo", effects: { stats: { organizacion: -4, energia: 3 } }, outcome: { type: "negative", text: "A mitad de mañana faltaron listones. Tu conteo fue impreciso." } },
       { id: "organizar", label: "Organizar por tamaño y tipo", effects: { stats: { organizacion: 8, liderazgo: 5 } }, outcome: { type: "positive", text: "Separaste listones largos, cortos y chapas. Todo a mano." } },
     ], once: true,
@@ -89,9 +89,9 @@ export const CAREER_EVENTS: GameEvent[] = [
   },
   {
     id: "c2-transporte", chapter: 2, title: "Coordinar el transporte al barrio",
-    description: "Hay que mover a 40 voluntarixs + herramientas + madera desde la escuela hasta el barrio. ¿Qué proponés?",
+    description: "Hay que mover a un grupo grande de voluntarixs + herramientas + madera desde la escuela hasta el barrio. ¿Qué proponés?",
     options: [
-      { id: "planificar", label: "Planificar turnos de salida", effects: { stats: { organizacion: 9, liderazgo: 6 }, achievements: ["plan-b"] }, outcome: { type: "positive", text: "Tres viajes coordinados. Todos llegaron a tiempo al barrio." } },
+      { id: "planificar", label: "Planificar turnos de salida", effects: { stats: { organizacion: 9, liderazgo: 6 }, achievements: ["plan-b"] }, outcome: { type: "positive", text: "Viajes coordinados por turno. Todos llegaron a tiempo al barrio." } },
       { id: "todos-juntos", label: "Ir todos juntos en un viaje", effects: { stats: { trabajoEquipo: 5, organizacion: -4 } }, outcome: { type: "mixed", text: "Viaje apretado pero divertido. Las herramientas fueron arriba." } },
       { id: "delegar", label: "Delegar en Logística", effects: { stats: { comunicacion: 5, liderazgo: 4 } }, outcome: { type: "neutral", text: "Logística lo resolvió. Tuviste tiempo de preparar otra cosa." } },
     ], once: true,
@@ -145,20 +145,20 @@ export const CAREER_EVENTS: GameEvent[] = [
   },
   {
     id: "c3-corte-madera", chapter: 3, title: "Corte de listones",
-    description: "Hay que cortar 40 listones de madera a distintas medidas. El Monitorx te enseña. ¿Cómo arrancás?",
+    description: "Hay que cortar varios listones de madera a distintas medidas. El Monitorx te enseña. ¿Cómo arrancás?",
     options: [
-      { id: "aprender", label: "Pedir que te enseñen y practicar", effects: { stats: { experiencia: 8, comunicacion: 5, energia: -5 }, achievements: ["mano-a-mano"] }, outcome: { type: "positive", text: "Después de 3 listones le agarraste la mano. Cortabas preciso." } },
+      { id: "aprender", label: "Pedir que te enseñen y practicar", effects: { stats: { experiencia: 8, comunicacion: 5, energia: -5 }, achievements: ["mano-a-mano"] }, outcome: { type: "positive", text: "Después de practicar un rato le agarraste la mano. Cortabas preciso." } },
       { id: "medir", label: "Encargarte de medir y marcar", effects: { stats: { organizacion: 9, trabajoEquipo: 5 } }, outcome: { type: "positive", text: "Mediste y marcaste con tiza. Otro cortaba. Dúo dinámico." } },
-      { id: "solo", label: "Intentar solx sin preguntar", effects: { stats: { experiencia: 3, organizacion: -5, energia: -8 } }, outcome: { type: "negative", text: "Cortaste 2 listones mal. El Monitorx te corrigió con paciencia." } },
+      { id: "solo", label: "Intentar solx sin preguntar", effects: { stats: { experiencia: 3, organizacion: -5, energia: -8 } }, outcome: { type: "negative", text: "Cortaste mal un par de listones y por poco te lastimás. El Monitorx te corrigió con paciencia: la sierra se usa con guía, no a las apuradas." } },
     ], once: true,
   },
   {
     id: "c3-armado-paneles", chapter: 3, title: "Armado de paneles",
     description: "Con los listones cortados, hay que armar los paneles de las paredes. ¿Qué rol tomás?",
     options: [
-      { id: "clavar", label: "Clavar los listones al marco", effects: { stats: { trabajoEquipo: 8, energia: -5, experiencia: 6 } }, outcome: { type: "positive", text: "Clavaste 20 listones. El panel quedó firme y nivelado." } },
+      { id: "clavar", label: "Clavar los listones al marco", effects: { stats: { trabajoEquipo: 8, energia: -5, experiencia: 6 } }, outcome: { type: "positive", text: "Clavaste los listones del panel. Quedó firme y nivelado." } },
       { id: "sostener", label: "Sostener los listones mientras otrx clava", effects: { stats: { trabajoEquipo: 7, comunicacion: 4 } }, outcome: { type: "neutral", text: "Sostuviste todo el panel. Trabajo invisible pero esencial." } },
-      { id: "coordinar", label: "Coordinar el armado de varios paneles", effects: { stats: { liderazgo: 8, organizacion: 7, trabajoEquipo: 5 } }, outcome: { type: "positive", text: "Organizaste 3 paneles en paralelo. Eficiencia máxima." } },
+      { id: "coordinar", label: "Coordinar el armado de varios paneles", effects: { stats: { liderazgo: 8, organizacion: 7, trabajoEquipo: 5 } }, outcome: { type: "positive", text: "Organizaste varios paneles en paralelo. Eficiencia máxima." } },
     ], once: true,
   },
   {
@@ -174,7 +174,7 @@ export const CAREER_EVENTS: GameEvent[] = [
     id: "c3-techo", chapter: 3, title: "Instalación del techo",
     description: "Hay que subir las chapas al techo. Es trabajo en altura. ¿Qué hacés?",
     options: [
-      { id: "subir", label: "Subir las chapas al techo", effects: { stats: { energia: -8, trabajoEquipo: 7, experiencia: 5 }, achievements: ["primera-pared"] }, outcome: { type: "positive", text: "Subiste 10 chapas. El JC verificó que estuvieran bien fijadas." } },
+      { id: "subir", label: "Subir las chapas al techo", effects: { stats: { energia: -8, trabajoEquipo: 7, experiencia: 5 }, achievements: ["primera-pared"] }, outcome: { type: "positive", text: "Subiste las chapas. El JC verificó que estuvieran bien fijadas." } },
       { id: "pasar", label: "Pasar las chapas desde abajo", effects: { stats: { trabajoEquipo: 6, comunicacion: 4 } }, outcome: { type: "neutral", text: "Pasaste chapas a los que estaban arriba. Coordinación clave." } },
       { id: "asegurar", label: "Asegurar las chapas con tornillos desde abajo", effects: { stats: { experiencia: 4, organizacion: 5 } }, outcome: { type: "positive", text: "Fijaste las chapas desde la estructura interior. Trabajo seguro." } },
     ], once: true,
@@ -184,7 +184,7 @@ export const CAREER_EVENTS: GameEvent[] = [
     description: "Entre la chapa y la estructura de madera hay que colocar el aislante térmico. ¿Cómo lo hacés?",
     options: [
       { id: "cuidadoso", label: "Colocarlo con cuidado, sin huecos", effects: { stats: { organizacion: 8, experiencia: 6, trabajoEquipo: 4 } }, outcome: { type: "positive", text: "Aislante bien puesto, sin huecos. La familia va a sentir la diferencia." } },
-      { id: "rapido", label: "Hacerlo rápido para avanzar", effects: { stats: { organizacion: -4, energia: 3 } }, outcome: { type: "negative", text: "Quedaron huecos. El Monitorx te hizo rehacer dos paneles." } },
+      { id: "rapido", label: "Hacerlo rápido para avanzar", effects: { stats: { organizacion: -4, energia: 3 } }, outcome: { type: "negative", text: "Quedaron huecos. El Monitorx te hizo rehacer un par de paneles." } },
       { id: "enserrar", label: "Enserrar el perímetro antes", effects: { stats: { organizacion: 7, liderazgo: 4 } }, outcome: { type: "positive", text: "Marcaste el perímetro con tiza antes de colocar. Precisión." } },
     ], once: true,
   },
@@ -193,7 +193,7 @@ export const CAREER_EVENTS: GameEvent[] = [
     description: "Hay que instalar el piso de madera sobre las vigas. ¿Qué hacés?",
     options: [
       { id: "clavar", label: "Clavar las tablas de piso", effects: { stats: { experiencia: 7, trabajoEquipo: 5, energia: -6 } }, outcome: { type: "positive", text: "Piso firme y nivelado. Caminó la familia encima y sonrió." } },
-      { id: "nivelar", label: "Verificar el nivel antes de clavar", effects: { stats: { organizacion: 9, experiencia: 4 } }, outcome: { type: "positive", text: "Encontraste 2 vigas desleveladas. Las ajustaste antes de clavar." } },
+      { id: "nivelar", label: "Verificar el nivel antes de clavar", effects: { stats: { organizacion: 9, experiencia: 4 } }, outcome: { type: "positive", text: "Encontraste un par de vigas desleveladas. Las ajustaste antes de clavar." } },
       { id: "cortar", label: "Cortar las tablas a medida", effects: { stats: { experiencia: 6, organizacion: 5 } }, outcome: { type: "neutral", text: "Cortaste las tablas a la medida justa. Trabajo de precisión." } },
     ], once: true,
   },
@@ -201,8 +201,8 @@ export const CAREER_EVENTS: GameEvent[] = [
     id: "c3-imprevisto", chapter: 3, title: "Faltan listones",
     description: "A mitad de la tarde se acabaron los listones largos. Hay que conseguir más. ¿Qué hacés?",
     options: [
-      { id: "logistica", label: "Pedir a Logística más listones", effects: { stats: { comunicacion: 6, organizacion: 5 }, achievements: ["plan-b"] }, outcome: { type: "positive", text: "Logística trajo 20 listones en 30 minutos. Vuelta al trabajo." } },
-      { id: "otra-cuadrilla", label: "Pedir prestados a otra cuadrilla", effects: { stats: { comunicacion: 7, trabajoEquipo: 5 } }, outcome: { type: "neutral", text: "Te prestaron 10. Después les devolviste el favor con chapas." } },
+      { id: "logistica", label: "Pedir a Logística más listones", effects: { stats: { comunicacion: 6, organizacion: 5 }, achievements: ["plan-b"] }, outcome: { type: "positive", text: "Logística trajo más listones al rato. Vuelta al trabajo." } },
+      { id: "otra-cuadrilla", label: "Pedir prestados a otra cuadrilla", effects: { stats: { comunicacion: 7, trabajoEquipo: 5 } }, outcome: { type: "neutral", text: "Te prestaron algunos. Después les devolviste el favor con chapas." } },
       { id: "reusar", label: "Reusar listones de recortes", effects: { stats: { organizacion: 8, experiencia: 6 }, achievements: ["plan-b"] }, outcome: { type: "positive", text: "Uniste recortes con empalmes. El Monitorx aprobó la solución." } },
     ], once: true,
   },

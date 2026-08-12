@@ -111,7 +111,7 @@ export function CredentialEditor({ data, onChange }: Props) {
         <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-white/60">
           Foto <span className="text-white/30">(opcional · se convierte a B&N)</span>
         </label>
-        <PhotoCropper photo={data.photo} onChange={(photo) => onChange({ photo })} />
+        <PhotoCropper photo={data.photo ?? ""} onChange={(photo) => onChange({ photo })} />
       </div>
 
       {/* Frase */}

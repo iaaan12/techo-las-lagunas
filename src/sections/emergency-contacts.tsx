@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 export function EmergencyContacts() {
   const { contacts, emergencyPhones, whoToTurnTo, links } = constructionConfig;
   const vibrate = useVibrate();
+  const hasWhatsAppGroup = Boolean(links.whatsappGroup?.trim());
 
   const copyContact = async (name: string, phone: string) => {
     vibrate(10);
@@ -120,7 +121,7 @@ export function EmergencyContacts() {
                     <Button
                       size="sm"
                       variant="ghost"
-                      onClick={() => copyContact(c.role, c.phone)}
+                      onClick={() => copyContact(c.role, c.phone!)}
                     >
                       <Copy className="mr-1 h-3.5 w-3.5" /> Copiar
                     </Button>
@@ -183,18 +184,18 @@ export function EmergencyContacts() {
         <div className="flex-1">
           <h3 className="font-display text-lg uppercase">Grupo del voluntariado</h3>
           <p className="text-sm text-muted-foreground">
-            Sumate al grupo de WhatsApp para estar al tanto de novedades.
+            {hasWhatsAppGroup
+              ? "Sumate al grupo de WhatsApp para estar al tanto de novedades."
+              : "Pedí el enlace del grupo a tu equipo de roles (JT, JE o JC)."}
           </p>
         </div>
-        <Button
-          asChild
-          className="bg-green-600 hover:bg-green-700"
-          disabled={links.whatsappGroup.startsWith("[")}
-        >
-          <a href={links.whatsappGroup} target="_blank" rel="noopener noreferrer">
-            <MessageCircle className="mr-2 h-4 w-4" /> Unirme al grupo
-          </a>
-        </Button>
+        {hasWhatsAppGroup ? (
+          <Button asChild className="bg-green-600 hover:bg-green-700">
+            <a href={links.whatsappGroup} target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="mr-2 h-4 w-4" /> Unirme al grupo
+            </a>
+          </Button>
+        ) : null}
       </Reveal>
     </SectionShell>
   );

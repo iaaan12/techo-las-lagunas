@@ -62,7 +62,7 @@ export function CredentialFront({ data, ref }: Props) {
           <p className="font-mono text-[9px]" style={{ color: data.variant === "obra" ? "#000" : "#fff" }}>
             #{data.firstName.slice(0, 3).toUpperCase().padEnd(3, "X")}
             {String(data.checklistProgress).padStart(2, "0")}
-            {constructionConfig.housingCount}
+            {constructionConfig.construction.housingCount}
           </p>
         </div>
       </div>
@@ -73,10 +73,10 @@ export function CredentialFront({ data, ref }: Props) {
           Construcción Colectiva
         </p>
         <p className="font-display text-2xl font-black uppercase leading-none" style={{ color: s.accent }}>
-          {constructionConfig.barrioName}
+          {constructionConfig.construction.barrioName}
         </p>
         <p className="text-[10px] font-medium" style={{ color: s.textSecondary }}>
-          {constructionConfig.sede} · {constructionConfig.subtitle}
+          {constructionConfig.construction.sede} · {constructionConfig.construction.subtitle}
         </p>
       </div>
 

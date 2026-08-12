@@ -13,6 +13,8 @@ export const NAV_ITEMS = [
   { id: "convivencia", label: "Convivencia" },
   { id: "barrio", label: "Barrio" },
   { id: "acudir", label: "A quién acudir" },
+  { id: "faq", label: "FAQ" },
+  { id: "glosario", label: "Glosario" },
   { id: "simulador", label: "Simulador" },
   { id: "logros", label: "Logros" },
   { id: "minijuego", label: "Minijuego" },
