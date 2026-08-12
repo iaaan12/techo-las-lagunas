@@ -51,5 +51,15 @@ test
 prompt
 
 server.log
+
+# Agent-generated artifacts
+tool-results/
+upload/Pasted Content*
+
+# Local databases (SQLite generated locally, never versioned)
+*.db
+*.sqlite
+*.sqlite3
+
 # Skills directory
 /skills/
