@@ -59,10 +59,9 @@ export function SelfCare() {
               <Thermometer className="h-6 w-6" />
             </div>
             <div>
-              <h3 className="font-display text-2xl uppercase">Preparate para el clima</h3>
+              <h3 className="font-display text-2xl uppercase">Guía según las condiciones</h3>
               <p className="text-sm text-muted-foreground">
-                Salta puede tener sol fuerte de día y frío de noche. Activá las
-                tarjetas según el pronóstico.
+                Estas recomendaciones son generales y no representan un pronóstico en vivo. Revisá el clima antes de salir y seguí cualquier indicación del equipo.
               </p>
             </div>
           </div>

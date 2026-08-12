@@ -199,10 +199,7 @@ export function SiteFooter() {
             Construido con <Heart className="h-3.5 w-3.5 fill-accent text-accent" /> por el voluntariado de TECHO Salta
           </p>
           <p className="text-xs text-white/40">
-            Esta guía es editable. Configurá los datos en{" "}
-            <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono">
-              src/data/constructionConfig.ts
-            </code>
+            Guía interna · CCAGO26 · Construcción Colectiva Las Lagunas
           </p>
         </div>
       </div>

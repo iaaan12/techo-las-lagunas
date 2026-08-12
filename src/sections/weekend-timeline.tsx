@@ -22,7 +22,7 @@ export function WeekendTimeline() {
         sectionId="fin-de-semana"
         kicker="Paso a paso"
         title={<>Tu fin de semana, paso a paso</>}
-        subtitle="Tres días de construcción, convivencia y encuentro. Estos son los momentos clave. Los horarios exactos se confirman con tu Jefx de Cuadrilla."
+        subtitle="Tres días de construcción, convivencia y encuentro. Cronograma orientativo: los horarios pueden tener ajustes operativos durante el fin de semana. Siempre prevalece lo comunicado por el equipo de roles y los canales oficiales."
       />
 
       {/* Selector de día con flechas de conexión */}

@@ -358,3 +358,9 @@
   outline-offset: 3px;
 }
 
+
+/* Safe area para móviles */
+body {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+

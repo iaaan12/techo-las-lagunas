@@ -21,18 +21,21 @@ const anton = Anton({
 export const metadata: Metadata = {
   title: "Construcción Colectiva Las Lagunas — TECHO Salta",
   description:
-    "Guía interactiva para el voluntariado nuevo de la Construcción Colectiva Las Lagunas, Salta. 14, 15 y 16 de agosto de 2026. Preparate para construir a la par de las familias.",
+    "Guía interna de preparación para el voluntariado de la Construcción Colectiva Las Lagunas · CCAGO26 · TECHO Salta.",
   keywords: [
     "TECHO",
     "Construcción Colectiva",
     "Las Lagunas",
     "Salta",
     "voluntariado",
-    "vivienda digna",
-    "2026",
+    "CCAGO26",
   ],
   authors: [{ name: "TECHO Argentina — Sede Salta" }],
   manifest: "/manifest.webmanifest",
+  robots: {
+    index: false,
+    follow: false,
+  },
   icons: {
     icon: [
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },

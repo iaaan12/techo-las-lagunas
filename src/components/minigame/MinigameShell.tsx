@@ -148,9 +148,7 @@ export function MinigameShell({ className }: MinigameShellProps) {
           aria-hidden="true"
         />
         <p className="text-xs leading-relaxed text-muted-foreground">
-          Esta es una experiencia ficticia creada para entretener. Las
-          actividades, decisiones y roles reales se desarrollan con
-          acompañamiento y formación de cada sede.
+          Este es un juego narrativo. Los números, situaciones y resultados son ficticios y no reemplazan instrucciones de seguridad ni decisiones operativas. Durante la CC, siempre seguí las indicaciones de tu JC, Monitorxs, JE y JT.
         </p>
       </aside>
 

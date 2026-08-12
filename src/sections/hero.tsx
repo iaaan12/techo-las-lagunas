@@ -181,8 +181,13 @@ export function Hero() {
             className="mt-8"
           >
             <p className="mb-3 text-xs font-bold uppercase tracking-widest text-white/70">
-              {time.isOver ? "¡Estamos construyendo!" : "Falta para la construcción"}
+              {time.phase === "before"
+                ? "Falta para la construcción"
+                : time.phase === "during"
+                  ? "¡Estamos construyendo!"
+                  : "Construcción finalizada 💙"}
             </p>
+            {time.phase === "before" && (
             <div className="flex items-center gap-3 sm:gap-4">
               <CountdownUnit value={time.days} label="Días" />
               <span className="font-display text-3xl text-accent sm:text-4xl">:</span>
@@ -192,6 +197,7 @@ export function Hero() {
               <span className="font-display text-3xl text-accent sm:text-4xl">:</span>
               <CountdownUnit value={time.seconds} label="Seg" />
             </div>
+            )}
           </motion.div>
 
           {/* Botones */}
